@@ -1,6 +1,6 @@
 # TropeTrain
 
-**v0.114.0 — locally accepted; publication pending.** Adds an optional Tiberian vowel-quality comparison beneath unchanged Hebrew words, alongside the existing consonant research text. Source syllables, branches, ranges and musical settings are preserved. Vowel quality, phonemic alternatives, length, source silence and epenthesis remain distinct; this adds no singing voice or complete reviewed grammar.
+**v0.114.0 — published and browser tested.** Adds an optional Tiberian vowel-quality comparison beneath unchanged Hebrew words, alongside the existing consonant research text. Source syllables, branches, ranges and musical settings are preserved. Vowel quality, phonemic alternatives, length, source silence and epenthesis remain distinct; this adds no singing voice or complete reviewed grammar.
 
 **1,065 original checks verified.** The full run passed1,064; one timed-out original-packet regeneration check passed unchanged on isolated retry in8.6seconds. Normal/portable interfaces compare 12 cases across both source text styles, all eight reader-source choices and independent melody/range/key/tempo. [Verification and limits](docs/VERIFICATION-0.114.md).
 
