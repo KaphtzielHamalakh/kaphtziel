@@ -4,16 +4,17 @@
   "objective": "Complete the full independently reconstructed trainer; retain all brief features.",
   "status": "active",
   "publishedCommit": "84e927d1162908c5ebbb6cdd21c0c291afea7157",
-  "nextTask": "Continue sourced/reviewed whole-Torah melody systems and independent pronunciation/singing. Partial Tiberian consonants still need vowel/contextual-phonetic rules, MAM-to-Tiberian lexical/variant comparison and qualified review. Current v0.113 deployment and canonical finalization receipts are saved outside the app in outputs/Development-v0.113/RESUME.md and work/audits/tiberian-consonant-proposals-0.113/CHECKPOINT.json; consult those before repeating publication. Preserve all21features/sixrequirements; printing deferred/privatevoice labs frozen.",
+  "nextTask": "Publish locally accepted114 app-only with connected GitHub/fresh expected-head lease; verify Pages/live files, both public editions and15timingdrafts/2fittings/7spans; save complete canonical114 and four final metadata overlays. Then continue complete sourced/reviewed Torah melody grammars and independent pronunciation/singing. Vowel quality is not complete Tiberian realization: lexical/phonemic choice, length, shewa context and qualified review remain pending. Preserve all21features/sixrequirements; printing deferred/privatevoice labs frozen.",
   "lastPassingTests": {
-    "version": "0.113.0",
-    "command": "npm run check (build passed, four stale count assertions failed); corrected entire npm test",
-    "tests": 1055,
-    "pass": 1055,
+    "version": "0.114.0",
+    "command": "npm run check (1064 pass, one60s child-process timeout); unchanged isolated regeneration test retry",
+    "tests": 1065,
+    "pass": 1065,
     "fail": 0,
-    "fullSuite": true,
-    "receipt": "docs/VERIFICATION-0.113.md",
-    "firstCheckCorrection": "Four old embedded-evidence count assertions95→97; runtime and compiled artifact bytes unchanged. Original check failure retained, corrected whole npm test passes."
+    "fullSuite": false,
+    "allOriginalCasesVerified": true,
+    "singleFullRunPassing": false,
+    "receipt": "docs/VERIFICATION-0.114.md"
   },
   "completionRequires": [
     "All roadmap features complete and tested",
@@ -52,7 +53,7 @@
     {
       "id": "pronunciations",
       "description": "Six historical Accent profiles with independent reviewed phonemes",
-      "status": "Two MAM text styles, two incomplete regional profiles, modern inventory with optional final loss, two bounded published Tiberian streams and a partial Torah Tiberian consonant inventory. Six complete reviewed historical grammars and singing voices remain pending."
+      "status": "Two MAM text styles, regional/modern research, two bounded published Tiberian streams and partial Tiberian consonants with separate vowel-quality/phonemic-alternative evidence. Six complete reviewed historical grammars and singing voices remain pending."
     },
     {
       "id": "melodies",
@@ -191,7 +192,7 @@
     "originalCommit": "c8540eae1c5e07138aafc89afb571b71326d13dd",
     "coverageAudit": "docs/TORAH-REFERENCE-AUDIT.json"
   },
-  "workingIteration": "0.113.0",
+  "workingIteration": "0.114.0",
   "sourceAnalysisIssue": {
     "example": "Genesis 1:7 word 2",
     "codepoint": "U+05AE",
@@ -6945,5 +6946,342 @@
       "allExact": true,
       "connectedCommit": "43bf815a8e519a538beb72b44e575e77785afe10"
     }
+  },
+  "privateV114Development": {
+    "phase": "source_model_and_focused_tests_passed_full_build_pending",
+    "newLayer": "Tiberian vowel-quality and literal phonemic-alternative research at existing source words/syllables; separate from unchanged consonant candidates, source silence, quantity, notes and accepted sound",
+    "sourcePackBytes": 489169,
+    "sourcePackSha256": "f2749e234c4b456046e686bb2d6782a428102a825b704b242c82f86c43a4d002",
+    "completeSourcePages": 5,
+    "sourcePixelsExact": true,
+    "audit": {
+      "session": 42582,
+      "exit": 0,
+      "readerWordsPerStyle": 79985,
+      "groupsPerStyle": 68504,
+      "vowelReferencesPerStyle": 212360,
+      "qualityCandidateReferencesPerStyle": 174058,
+      "conditionalShewaReferencesPerStyle": 35329,
+      "unassignedReferencesPerStyle": 2973,
+      "oldConsonantAndEventBindingHashesExact": true
+    },
+    "focused": {
+      "session": 25361,
+      "exit": 0,
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "durationMs": 1233.438583
+    },
+    "playablePronunciation": false,
+    "singingVoice": null,
+    "qualifiedReview": null,
+    "fullGrammar": false,
+    "localAcceptance": {
+      "version": "0.114.0",
+      "layer": "Tiberian vowel-quality and literal phonemic-alternative research at unchanged source word/syllable/category bindings",
+      "readerWordsPerSourceStyle": 79985,
+      "allCategoryReferencesPerStyle": 518726,
+      "vowelReferencesPerStyle": 212360,
+      "qualityCandidateReferencesPerStyle": 174058,
+      "conditionalShewaReferencesPerStyle": 35329,
+      "unassignedReferencesPerStyle": 2973,
+      "sourceSilentShewaReferencesPerStyle": 15772,
+      "sourceOnlyVowelReferencesPerStyle": 8107,
+      "collectiveVowelReferencesPerStyle": 6,
+      "epentheticCaseReferencesPerStyle": 45087,
+      "phonemicAlternativeReferencesPerStyle": 134358,
+      "normalAndPortableAccepted": true,
+      "wordCasesPerEdition": 12,
+      "sourceStylesPerCase": 2,
+      "nativeCompleteWordExportsPerEdition": 18,
+      "existingReaderSources": 8,
+      "existingConsonantAndEventBindingDigestsExact": true,
+      "epentheticAudibleVowelDistinctFromSilence": true,
+      "sourceShewaClassificationNotPromotedToTiberianVocality": true,
+      "selectedPhonemes": null,
+      "acceptedPhoneticRealization": null,
+      "quantity": null,
+      "singingVoice": null,
+      "qualifiedReview": null,
+      "fullGrammar": false,
+      "kinnorPreset": null,
+      "newMelodySystem": null,
+      "allFiveCompleteSourcePagesRgbPixelExact": true,
+      "sourcePackBytes": 489169,
+      "sourcePackSha256": "f2749e234c4b456046e686bb2d6782a428102a825b704b242c82f86c43a4d002",
+      "optionalQualityDisplayAndPreviewNativeBindingsExact": true,
+      "melodyRangeKeyTempoIndependent": true,
+      "retainedGen24PlaybackAndFollowingPassed": true,
+      "normalServedEvidence": {
+        "count": 4,
+        "bytes": 514131,
+        "allExact": true
+      },
+      "stoppedPreview": {
+        "session": 36680,
+        "terminalExit": 0,
+        "connectionRefusedCurlExit": 7,
+        "port": 55414
+      },
+      "cacheChecks": {
+        "normal": {
+          "sameCachedUrlReloaded": true,
+          "case": "gen-13-3-13",
+          "qualityAndPreviewSourceBindingsExact": true,
+          "newEvidenceCanonicalHrefs": true,
+          "gen24Following": true,
+          "end": {
+            "noErrors": true,
+            "noOuterHorizontalOverflow": true,
+            "allMediaPaused": true,
+            "allFiveVolumesZero": true
+          }
+        },
+        "portable": {
+          "sameCachedUrlReloaded": true,
+          "case": "gen-1-2-9",
+          "qualityAndPreviewSourceBindingsExact": true,
+          "allFourEmbeddedEvidenceBodiesExact": true,
+          "gen24Following": true,
+          "end": {
+            "noErrors": true,
+            "noOuterHorizontalOverflow": true,
+            "allMediaPaused": true,
+            "allFiveVolumesZero": true
+          }
+        },
+        "limits": "Owned55414server stopped0/nativecurl7before exact cached URLs reloaded. Normal new evidence hrefs inspected; no cached normal ZIP download byte verification or public network-off claim."
+      },
+      "preservation": {
+        "base": "c6dc46aff7064698c5d226421d078694a556234d",
+        "allPriorAssetsDataVendorExact": 713,
+        "allPriorSemanticReportsExactExcludingInputPins": 125,
+        "currentInputPinsExact": 499,
+        "unchangedRootRuntimeFiles": 217,
+        "all21FeatureIdentitiesAndSixCompletionRequirementsExact": true,
+        "priorPrintedProfiles": 14,
+        "priorEvents": 894,
+        "allPriorPlansXmlMidiAnd197SvgExact": true,
+        "newIndependentMusicalReviews": 0,
+        "newSingingVoices": 0
+      },
+      "artifacts": [
+        {
+          "path": "app.bundle.js",
+          "bytes": 32494705,
+          "sha256": "63a1f19f38ee6896cd259f76916fc5ae9fcef0bfbf57ba603035c6a4516ef68c"
+        },
+        {
+          "path": "TropeTrain.html",
+          "bytes": 99945057,
+          "sha256": "67fb724328d6089b56f2975d1644f1da4cc000a629cf3abf3a7d89341e0cfc32"
+        }
+      ],
+      "portableHeadroomBytes": 4912543,
+      "unchangedPortableReserveBytes": 4194304,
+      "fullCheck": {
+        "session": 80983,
+        "exit": 0,
+        "command": "npm run check (1064 pass, one60s child-process timeout); unchanged isolated regeneration test retry",
+        "aggregateVerification": true,
+        "singleFullRunPassing": false,
+        "allOriginalCasesVerified": true,
+        "tests": 1065,
+        "pass": 1065,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "durationMs": 5747248.024623999,
+        "initialFullRun": {
+          "session": 45154,
+          "exit": 1,
+          "command": "npm run check",
+          "buildSucceeded": true,
+          "failures": [
+            "not ok 676 - the pinned GPL3 computation and both full style projections reproducibly regenerate the entire factual packet"
+          ],
+          "tests": 1065,
+          "pass": 1064,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "durationMs": 5738651.379333
+        },
+        "isolatedRetry": {
+          "session": 80983,
+          "exit": 0,
+          "command": "node --test --test-concurrency=1 --test-name-pattern='the pinned GPL3 computation and both full style projections reproducibly regenerate the entire factual packet' tests/pronunciation-underlay.test.mjs",
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "durationMs": 8596.645291
+        },
+        "all44AuthoredSourceAndTestFilesUnchanged": true,
+        "compiledArtifactsUnchanged": true,
+        "scope": "1064 passing full-run cases plus the same timed-out check passing unchanged in isolation. This does not claim a single all-green npm run check invocation."
+      },
+      "browserPreparedFilePcmBytesVerified": false,
+      "heardMusicalReview": false,
+      "publication": "pending",
+      "fullGoal": "active_incomplete",
+      "printing": "deferred",
+      "privateVoiceLabs": "frozen"
+    }
+  },
+  "currentCandidate114": {
+    "version": "0.114.0",
+    "layer": "Tiberian vowel-quality and literal phonemic-alternative research at unchanged source word/syllable/category bindings",
+    "readerWordsPerSourceStyle": 79985,
+    "allCategoryReferencesPerStyle": 518726,
+    "vowelReferencesPerStyle": 212360,
+    "qualityCandidateReferencesPerStyle": 174058,
+    "conditionalShewaReferencesPerStyle": 35329,
+    "unassignedReferencesPerStyle": 2973,
+    "sourceSilentShewaReferencesPerStyle": 15772,
+    "sourceOnlyVowelReferencesPerStyle": 8107,
+    "collectiveVowelReferencesPerStyle": 6,
+    "epentheticCaseReferencesPerStyle": 45087,
+    "phonemicAlternativeReferencesPerStyle": 134358,
+    "normalAndPortableAccepted": true,
+    "wordCasesPerEdition": 12,
+    "sourceStylesPerCase": 2,
+    "nativeCompleteWordExportsPerEdition": 18,
+    "existingReaderSources": 8,
+    "existingConsonantAndEventBindingDigestsExact": true,
+    "epentheticAudibleVowelDistinctFromSilence": true,
+    "sourceShewaClassificationNotPromotedToTiberianVocality": true,
+    "selectedPhonemes": null,
+    "acceptedPhoneticRealization": null,
+    "quantity": null,
+    "singingVoice": null,
+    "qualifiedReview": null,
+    "fullGrammar": false,
+    "kinnorPreset": null,
+    "newMelodySystem": null,
+    "allFiveCompleteSourcePagesRgbPixelExact": true,
+    "sourcePackBytes": 489169,
+    "sourcePackSha256": "f2749e234c4b456046e686bb2d6782a428102a825b704b242c82f86c43a4d002",
+    "optionalQualityDisplayAndPreviewNativeBindingsExact": true,
+    "melodyRangeKeyTempoIndependent": true,
+    "retainedGen24PlaybackAndFollowingPassed": true,
+    "normalServedEvidence": {
+      "count": 4,
+      "bytes": 514131,
+      "allExact": true
+    },
+    "stoppedPreview": {
+      "session": 36680,
+      "terminalExit": 0,
+      "connectionRefusedCurlExit": 7,
+      "port": 55414
+    },
+    "cacheChecks": {
+      "normal": {
+        "sameCachedUrlReloaded": true,
+        "case": "gen-13-3-13",
+        "qualityAndPreviewSourceBindingsExact": true,
+        "newEvidenceCanonicalHrefs": true,
+        "gen24Following": true,
+        "end": {
+          "noErrors": true,
+          "noOuterHorizontalOverflow": true,
+          "allMediaPaused": true,
+          "allFiveVolumesZero": true
+        }
+      },
+      "portable": {
+        "sameCachedUrlReloaded": true,
+        "case": "gen-1-2-9",
+        "qualityAndPreviewSourceBindingsExact": true,
+        "allFourEmbeddedEvidenceBodiesExact": true,
+        "gen24Following": true,
+        "end": {
+          "noErrors": true,
+          "noOuterHorizontalOverflow": true,
+          "allMediaPaused": true,
+          "allFiveVolumesZero": true
+        }
+      },
+      "limits": "Owned55414server stopped0/nativecurl7before exact cached URLs reloaded. Normal new evidence hrefs inspected; no cached normal ZIP download byte verification or public network-off claim."
+    },
+    "preservation": {
+      "base": "c6dc46aff7064698c5d226421d078694a556234d",
+      "allPriorAssetsDataVendorExact": 713,
+      "allPriorSemanticReportsExactExcludingInputPins": 125,
+      "currentInputPinsExact": 499,
+      "unchangedRootRuntimeFiles": 217,
+      "all21FeatureIdentitiesAndSixCompletionRequirementsExact": true,
+      "priorPrintedProfiles": 14,
+      "priorEvents": 894,
+      "allPriorPlansXmlMidiAnd197SvgExact": true,
+      "newIndependentMusicalReviews": 0,
+      "newSingingVoices": 0
+    },
+    "artifacts": [
+      {
+        "path": "app.bundle.js",
+        "bytes": 32494705,
+        "sha256": "63a1f19f38ee6896cd259f76916fc5ae9fcef0bfbf57ba603035c6a4516ef68c"
+      },
+      {
+        "path": "TropeTrain.html",
+        "bytes": 99945057,
+        "sha256": "67fb724328d6089b56f2975d1644f1da4cc000a629cf3abf3a7d89341e0cfc32"
+      }
+    ],
+    "portableHeadroomBytes": 4912543,
+    "unchangedPortableReserveBytes": 4194304,
+    "fullCheck": {
+      "session": 80983,
+      "exit": 0,
+      "command": "npm run check (1064 pass, one60s child-process timeout); unchanged isolated regeneration test retry",
+      "aggregateVerification": true,
+      "singleFullRunPassing": false,
+      "allOriginalCasesVerified": true,
+      "tests": 1065,
+      "pass": 1065,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 5747248.024623999,
+      "initialFullRun": {
+        "session": 45154,
+        "exit": 1,
+        "command": "npm run check",
+        "buildSucceeded": true,
+        "failures": [
+          "not ok 676 - the pinned GPL3 computation and both full style projections reproducibly regenerate the entire factual packet"
+        ],
+        "tests": 1065,
+        "pass": 1064,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "durationMs": 5738651.379333
+      },
+      "isolatedRetry": {
+        "session": 80983,
+        "exit": 0,
+        "command": "node --test --test-concurrency=1 --test-name-pattern='the pinned GPL3 computation and both full style projections reproducibly regenerate the entire factual packet' tests/pronunciation-underlay.test.mjs",
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "durationMs": 8596.645291
+      },
+      "all44AuthoredSourceAndTestFilesUnchanged": true,
+      "compiledArtifactsUnchanged": true,
+      "scope": "1064 passing full-run cases plus the same timed-out check passing unchanged in isolation. This does not claim a single all-green npm run check invocation."
+    },
+    "browserPreparedFilePcmBytesVerified": false,
+    "heardMusicalReview": false,
+    "publication": "pending",
+    "fullGoal": "active_incomplete",
+    "printing": "deferred",
+    "privateVoiceLabs": "frozen"
   }
 }

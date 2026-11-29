@@ -1,6 +1,6 @@
 {
   "format": "tropetrain-portable-pitch-packet-audit-v1",
-  "version": "0.113.0",
+  "version": "0.114.0",
   "packet": {
     "format": "tropetrain-source-pitch-packets-v1",
     "encoding": "gzip+html-base93",
@@ -1537,7 +1537,7 @@
     },
     {
       "path": "scripts/build.mjs",
-      "sha256": "c2614e38aca09dddda452d5440ce319a3c85cd3c1665e5e8df1d873075092029"
+      "sha256": "b2051b15c8c645e0a4dfa547de0c4058f2ae90c800ecb1e3533dcb9e2f0ff277"
     },
     {
       "path": "data/pitch/manifest.json",

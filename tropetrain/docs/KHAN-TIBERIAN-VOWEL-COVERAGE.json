@@ -1,0 +1,211 @@
+{
+  "format": "tropetrain-khan-tiberian-vowel-coverage-v1",
+  "revision": 1,
+  "source": {
+    "id": "khan-2020-tiberian-vowel-evidence",
+    "author": "Geoffrey Khan",
+    "year": 2020,
+    "title": "The Tiberian Pronunciation Tradition of Biblical Hebrew, Volume I: vowel qualities and phonemic alternatives",
+    "url": "https://doi.org/10.11647/OBP.0163.02",
+    "summaryUrl": "https://doi.org/10.11647/OBP.0163.05",
+    "publisherPage": "https://www.openbookpublishers.com/books/10.11647/OBP.0163",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "originalPdfBytes": 9857295,
+    "originalPdfSha256": "bcab644037f62795041c3c6e6e37f1c1eb28f29d147b6d2c4409fd6bc3c0da24",
+    "printedPages": [
+      244,
+      611,
+      612,
+      613
+    ],
+    "attribution": "Geoffrey Khan (2020), The Tiberian Pronunciation Tradition of Biblical Hebrew, Volume I, Open Book Publishers. https://doi.org/10.11647/OBP.0163 . Text copyright Geoffrey Khan; CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . No endorsement implied.",
+    "scope": "Vowel-quality inventory and literal phonemic alternatives attached to unchanged Torah source categories. Neither full Tiberian lexical/phonetic realization, vocality, length, acoustic times, notes, Kinnor identity nor singing is selected."
+  },
+  "sourcePack": {
+    "file": "assets/pronunciation/khan-tiberian-vowels-sources.zip",
+    "bytes": 489169,
+    "sha256": "f2749e234c4b456046e686bb2d6782a428102a825b704b242c82f86c43a4d002",
+    "excerptBytes": 518709,
+    "excerptSha256": "f29d66ad6b9b6d515024500ff7fcaab907ee79af7c0f0ffc23785efad2744a5f",
+    "originalPdfPages": [
+      5,
+      261,
+      628,
+      629,
+      630
+    ]
+  },
+  "results": [
+    {
+      "sourceStyle": "sephardic",
+      "groups": 68504,
+      "readerWords": 79985,
+      "routes": 68719,
+      "units": 194272,
+      "allCategoryReferences": 518726,
+      "vowelReferences": 212360,
+      "qualityCandidateReferences": 174058,
+      "conditionalShewaReferences": 35329,
+      "unassignedReferences": 2973,
+      "sourceSilentShewaReferences": 15772,
+      "sourceOnlyVowelReferences": 8107,
+      "collectiveVowelReferences": 6,
+      "epentheticCaseReferences": 45087,
+      "phonemicAlternativeReferences": 134358,
+      "categories": {
+        "SHEVA_NA": 19557,
+        "TSERE": 15824,
+        "XIRIQ_G": 11293,
+        "QAMATS_G": 37446,
+        "XSEGOL": 1127,
+        "XOLAM_HASER": 14960,
+        "PATAX": 30124,
+        "XIRIQ_Q": 14316,
+        "SEGOL_V": 22534,
+        "SHURUQ": 7762,
+        "SHEVA_NAX": 15772,
+        "VAV_XOLAM": 6994,
+        "FPP_PATAX_XET": 410,
+        "FPP_PATAX_AYIN": 194,
+        "XPATAX": 8449,
+        "QAMATS_Q": 1975,
+        "QUBUTS": 1072,
+        "YOD_0DAG_PART2_OF_DIPHTHONG": 2316,
+        "XQAMATS": 182,
+        "VAV_XOLAM_PART1_OF_YOD_DIPHTHONG": 31,
+        "SHURUQ_PART1_OF_YOD_DIPHTHONG": 13,
+        "FPP_PATAX_MAPIQ_HE": 3,
+        "ALEF_SHURUQ_VOWEL": 6
+      },
+      "unseenEvidenceCategories": [
+        "VARIKA_WITH_GENERIC_SHEVA",
+        "VARIKA_WITH_VOCAL_SHEVA"
+      ],
+      "vowelBindingSha256": "f3f6eaa54117f22f56430da6fcb5adf5cc1be28f9ece02124f485733eb87211c",
+      "originalConsonantAndEventBindingSha256": "849143dd9763042d2b3124fed01b90ca4b69b2cf5bbb76519fb64b38716e1a1b"
+    },
+    {
+      "sourceStyle": "ashkenazic",
+      "groups": 68504,
+      "readerWords": 79985,
+      "routes": 68719,
+      "units": 194272,
+      "allCategoryReferences": 518726,
+      "vowelReferences": 212360,
+      "qualityCandidateReferences": 174058,
+      "conditionalShewaReferences": 35329,
+      "unassignedReferences": 2973,
+      "sourceSilentShewaReferences": 15772,
+      "sourceOnlyVowelReferences": 8107,
+      "collectiveVowelReferences": 6,
+      "epentheticCaseReferences": 45087,
+      "phonemicAlternativeReferences": 134358,
+      "categories": {
+        "SHEVA_NA": 19557,
+        "TSERE": 15824,
+        "XIRIQ_G": 11293,
+        "QAMATS_G": 37446,
+        "XSEGOL": 1127,
+        "XOLAM_HASER": 14960,
+        "PATAX": 30124,
+        "XIRIQ_Q": 14316,
+        "SEGOL_V": 22534,
+        "SHURUQ": 7762,
+        "SHEVA_NAX": 15772,
+        "VAV_XOLAM": 6994,
+        "FPP_PATAX_XET": 410,
+        "FPP_PATAX_AYIN": 194,
+        "XPATAX": 8449,
+        "QAMATS_Q": 1975,
+        "QUBUTS": 1072,
+        "YOD_0DAG_PART2_OF_DIPHTHONG": 2316,
+        "XQAMATS": 182,
+        "VAV_XOLAM_PART1_OF_YOD_DIPHTHONG": 31,
+        "SHURUQ_PART1_OF_YOD_DIPHTHONG": 13,
+        "FPP_PATAX_MAPIQ_HE": 3,
+        "ALEF_SHURUQ_VOWEL": 6
+      },
+      "unseenEvidenceCategories": [
+        "VARIKA_WITH_GENERIC_SHEVA",
+        "VARIKA_WITH_VOCAL_SHEVA"
+      ],
+      "vowelBindingSha256": "25baf58c51c1a86c3d7142e140f33afb8fed73aeb79494bbc60efc9813914add",
+      "originalConsonantAndEventBindingSha256": "d979e72c4b1f7173bea8d620b41af90afaf64d92cc3b5a96e5fef86da015160e"
+    }
+  ],
+  "method": "Both source text styles, every Torah source group and all original Hebrew/source branches. Quality candidates and literal phonemic alternatives remain separate from phoneme choices, source silence, Tiberian vocality, length, sound times and accepted pronunciation. Original consonant/source-event binding digests match accepted113 exactly.",
+  "invariants": {
+    "all79985ReaderWordsRetained": true,
+    "allBranchesAnd518726CategoryReferencesPerStyleRetained": true,
+    "allOriginalSourceStudiesUnchanged": true,
+    "allOriginalConsonantPhonemesAndSourceEventBindingsExact": true,
+    "sourceOnlyRangesStayNull": true,
+    "collectiveOwnershipUnsplit": true,
+    "epentheticAudibleVowelDistinctFromSilence": true,
+    "phonemicAlternativesUnselected": true,
+    "sourceShewaClassificationNotPromotedToTiberianVocality": true,
+    "selectedPhonemes": null,
+    "acceptedPhoneticRealization": null,
+    "quantity": null,
+    "acousticTiming": null,
+    "newSingingVoices": 0,
+    "newMelodySystems": 0,
+    "qualifiedReview": null
+  },
+  "pending": "Tiberian lexical/source-edition comparison, shewa vocality/context, vowel length and phonemic disambiguation, varika/special alef/diphthong/whole-compound comparison, qualified linguistic/cantorial review and reusable aligned singing.",
+  "inputs": [
+    {
+      "path": "assets/pronunciation/khan-tiberian-vowels-sources.zip",
+      "sha256": "f2749e234c4b456046e686bb2d6782a428102a825b704b242c82f86c43a4d002"
+    },
+    {
+      "path": "data/phonology/khan-tiberian-vowels.json",
+      "sha256": "8bc56d1ea652df18e10f37bf103e90ce38db8005c229186c8edd87e708dca146"
+    },
+    {
+      "path": "data/pronunciation/torah-display.json.gz",
+      "sha256": "a1a0590524bd5545a24a1bb405f4e26d7a8a0412f87fb37ce9b14c0cb2c880c2"
+    },
+    {
+      "path": "data/pronunciation/torah-segments.json.gz",
+      "sha256": "c008e04eb4edef3fbb9fed2bed8e09b879a74cdad72d43b4b9f69e53731e1094"
+    },
+    {
+      "path": "data/pronunciation/torah-underlay.json.gz",
+      "sha256": "03960b75990d08f16c016234e4e4f03155023834249cfac2819da94ea2cd9153"
+    },
+    {
+      "path": "historical-pronunciation-categories.js",
+      "sha256": "52920ee006d48dc038989ff4d5ac91312c4df787fdce780c66ddefba0e5c9bbd"
+    },
+    {
+      "path": "pronunciation-phonology-reader.js",
+      "sha256": "4113fa4ed3cf6cc1d3a4f0b4322fc7449ad301f2d32e8a4c1f66ecfac739cc70"
+    },
+    {
+      "path": "pronunciation-phonology.js",
+      "sha256": "7436f633eb1e68abcf1ca73c8efc2dfefecfe028b7c3146ba9b0e3dbe331143d"
+    },
+    {
+      "path": "pronunciation-reader.js",
+      "sha256": "42a8377ad7a0a8bc6af9891f642f2035884b305d6116a18d0f41c455f72d9f4b"
+    },
+    {
+      "path": "scripts/audit-inputs.mjs",
+      "sha256": "16512b506c93aa566ba85673d43e821746bb95ca03c4799a9aa047c3e14c621b"
+    },
+    {
+      "path": "scripts/audit-tiberian-vowels.mjs",
+      "sha256": "361edce3eb8a0a7d93dc5a0e203a25ad0bb33d865bd60091ab925f9b3d6bf031"
+    },
+    {
+      "path": "tiberian-vowel-data.js",
+      "sha256": "115804cdd701dddb0f7267fb71c1f271182d1d8bcf6b873e6c681fc96b9913cc"
+    },
+    {
+      "path": "tiberian-vowels.js",
+      "sha256": "9eada347c4ed744df9bbff270a7b5de8dbce1551eb1a5183477c2c9666c288d4"
+    }
+  ]
+}

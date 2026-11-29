@@ -1,0 +1,9 @@
+Tiberian vowel-quality and phonemic-alternative evidence
+
+Geoffrey Khan (2020), The Tiberian Pronunciation Tradition of Biblical Hebrew, Volume I, Open Book Publishers. https://doi.org/10.11647/OBP.0163 . Text copyright Geoffrey Khan; CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . No endorsement implied.
+
+vowel-sources.pdf contains complete original PDF pages5,261,628-630: copyright; printed244 (basic vowel qualities); printed611-613 (full-vowel, shewa and hataf summaries, including all footnotes). Page extraction only; no retyping or glyph repair. Pinned original9857295bytes/SHA256bcab644037f62795041c3c6e6e37f1c1eb28f29d147b6d2c4409fd6bc3c0da24.
+
+The project attaches original research bindings to unchanged Phonetic MAM categories, words, source syllables, alternatives and marked-Hebrew ranges. These bindings are not independently reviewed Tiberian lexical assignments. Vowel quality, literal printed phonemic alternatives, and acoustic length are distinct. No phonemic choice is made from a MAM qamats-gadol/qatan or hiriq label. An epenthetic audible vowel with no phonological representation is not source silence. Vocal/silent shewa classification and context remain unreviewed for Tiberian; source MAM classifications are preserved without being promoted to Tiberian decisions. Varika, special alef, diphthong constituents and complete vowel-consonant pairs remain unassigned. Neither the existing consonant phoneme proposals nor musical events/times are changed.
+
+The optional reader line shows quality candidates only, in brackets; it is not a full IPA word, accepted pronunciation, quantity assignment, note allocation or singing voice. Original source recordings keep their own melody and pronunciation. No speech or model is substituted for chanting. Existing source materials, published Genesis streams, regional/modern research profiles and the full roadmap remain separate.

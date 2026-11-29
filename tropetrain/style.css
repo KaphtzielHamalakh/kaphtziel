@@ -169,3 +169,7 @@
 .word-pattern-results>li{margin:1rem 0;padding:.9rem;border:1px solid var(--line,#ddd);border-radius:4px;overflow-wrap:anywhere}.word-pattern-results p{margin:.45rem 0}.word-pattern-results .sign-result-word{font-family:'Noto Hebrew',serif;font-size:1.4rem;text-align:start}
 
 #word-recording-choice-label[hidden]{display:none}
+
+.reader-vowel-evidence{display:block;color:var(--muted);font:11px/1.55 system-ui,sans-serif;white-space:normal}.reader-vowel-evidence bdi{unicode-bidi:isolate}.tiberian-vowel-reference{padding:12px 0;border-bottom:1px solid var(--line)}.tiberian-vowel-reference p{margin:4px 0}
+
+#reader-vowel-evidence-control[hidden]{display:none}

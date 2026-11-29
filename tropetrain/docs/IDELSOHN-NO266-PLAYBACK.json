@@ -57,11 +57,11 @@
     },
     {
       "path": "app.js",
-      "sha256": "613b2fc4a1c59e717da321ab5c8e2d27979d0ecd56b03f09d3296432877d713b"
+      "sha256": "7b865b07cbe499aa34a5892a46c49b26b969cf21373d89e0b3fd938f8294f053"
     },
     {
       "path": "index.html",
-      "sha256": "ce882d023c91b8fc0d541827495a164d9becee38002f0b7ee16a406b7e3dc350"
+      "sha256": "0cde2921685e6cdac8a9941fa02e706fdfc5288962b5e865cc530dee87e06a7e"
     },
     {
       "path": "docs/PRINTED-MAM-FITTING-SOURCES.json",

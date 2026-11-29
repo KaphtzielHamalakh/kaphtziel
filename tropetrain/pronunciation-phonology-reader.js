@@ -2,6 +2,7 @@ import {validateJointStudy} from './source-joint-syllables.js';
 // Display existing proposals at their exact source word and syllable links.
 // No phonological rule, resyllabification, note or sound time is introduced.
 import {phonologyWordProposal} from './pronunciation-phonology.js';
+import {tiberianVowelQualityText} from './tiberian-vowels.js';
 
 export function readerPhonologyWord(word,study,sourceStyle,profileId,{jointGroup=null}={}){
  if(jointGroup)validateJointStudy(study,jointGroup,sourceStyle);
@@ -38,7 +39,8 @@ export function readerPhonologyWord(word,study,sourceStyle,profileId,{jointGroup
    entry.parts.push({sourceUnitId:unit.sourceUnitId,text:references.map(r=>r.text).join(''),join:entry.parts.length?' · ':'',
     sourceText:unit.sourceText,sourceStress:unit.sourceStress,sourceMarks:structuredClone(unit.sourceLabels),
     hebrewClusterRanges:structuredClone(unit.readerRanges),sourceHebrew:structuredClone(unit.sourceHebrew),
-    letterClusterBindings:structuredClone(unit.letterClusterBindings),references});
+    letterClusterBindings:structuredClone(unit.letterClusterBindings),references,
+    ...(original.vowelEvidence?{vowelEvidenceReferences:unit.fragments.filter(f=>f.vowelEvidence).map(f=>({sourceSegmentId:f.source.id,sourceUnitId:unit.sourceUnitId,text:tiberianVowelQualityText(f.vowelEvidence),evidence:structuredClone(f.vowelEvidence)}))}:{})});
   }
   entry.text=entry.parts.map(p=>p.join+p.text).join('');result.entries.push(entry);
  }
