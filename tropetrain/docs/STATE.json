@@ -4,7 +4,7 @@
   "objective": "Complete the full independently reconstructed trainer; retain all brief features.",
   "status": "active",
   "publishedCommit": "84e927d1162908c5ebbb6cdd21c0c291afea7157",
-  "nextTask": "Publish locally accepted114 app-only with connected GitHub/fresh expected-head lease; verify Pages/live files, both public editions and15timingdrafts/2fittings/7spans; save complete canonical114 and four final metadata overlays. Then continue complete sourced/reviewed Torah melody grammars and independent pronunciation/singing. Vowel quality is not complete Tiberian realization: lexical/phonemic choice, length, shewa context and qualified review remain pending. Preserve all21features/sixrequirements; printing deferred/privatevoice labs frozen.",
+  "nextTask": "Continue complete sourced/reviewed whole-Torah melody systems and independent pronunciation/singing. Tiberian vowel evidence still needs lexical/source-edition comparison, shewa vocality/context, phonemic disambiguation, length and qualified phonological/cantorial review. Current114 deployment/canonical finalization receipts are outside the app in outputs/Development-v0.114/RESUME.md and work/audits/tiberian-vowel-evidence-0.114/CHECKPOINT.json; consult those before repeating publication. Preserve all21features/sixrequirements; printing deferred/privatevoice labs frozen.",
   "lastPassingTests": {
     "version": "0.114.0",
     "command": "npm run check (1064 pass, one60s child-process timeout); unchanged isolated regeneration test retry",
@@ -7279,9 +7279,66 @@
     },
     "browserPreparedFilePcmBytesVerified": false,
     "heardMusicalReview": false,
-    "publication": "pending",
+    "publication": "connected_code_live_browser_verified",
     "fullGoal": "active_incomplete",
     "printing": "deferred",
-    "privateVoiceLabs": "frozen"
+    "privateVoiceLabs": "frozen",
+    "publicAcceptance": {
+      "version": "0.114.0",
+      "bothEditionsAccepted": true,
+      "wordCasesPerEdition": 12,
+      "sourceStylesPerCase": 2,
+      "nativeCompleteWordExportsPerEdition": 18,
+      "independentReaderSourceChoices": 8,
+      "allRenderedVowelQualitySourceUnitsAndPreviewCasesExact": true,
+      "optionalDisplayAndOtherProfileGatePassed": true,
+      "markedHebrewAndPrimaryConsonantTextExact": true,
+      "existingConsonantAndSourceEventBindingDigestsExact": true,
+      "vowelQualityPhonemicChoiceLengthAndSilenceSeparate": true,
+      "allFourNewPortableEvidenceBodiesExact": true,
+      "all378OriginalPitchPacketsActualPortableDomExact": true,
+      "melodyRangeKeyTempoIndependent": true,
+      "retainedGen24PlansSmallNoteGateAndFollowing": true,
+      "fullRawDraftsExactPerEdition": 15,
+      "canonicalFittingsExactPerEdition": 2,
+      "listeningSpansExactPerEdition": 7,
+      "allFiveVolumesZeroAndMediaPaused": true,
+      "noBrowserErrorsOrOuterOverflow": true,
+      "browserPreparedFilePcmBytesVerified": false,
+      "heardMusicalReview": false,
+      "publicNetworkOffClaimed": false,
+      "selectedPhonemes": null,
+      "acceptedPhoneticRealization": null,
+      "quantity": null,
+      "singingVoice": null,
+      "qualifiedReview": null,
+      "fullGoal": "active_incomplete"
+    },
+    "connectedCodePublication": {
+      "connectedCommit": "be29107905cb4d05c1011b0653f9da416e014287",
+      "appTree": "7286dcd7270f4a16e08320f95014135c47515af1",
+      "rootTree": "a31075880e84e4252a40bad2e3236330a6b511be",
+      "privateCodeCommit": "6783d8cb84caf7b2c04effdbce1fa57584d7bb5a",
+      "expectedParent": "525898e25fe19e9b29f507416daf31e85795bfa8",
+      "outsideEntriesPreserved": 42,
+      "all42OutsideEntriesModesTypesAndShasExact": true,
+      "expectedHeadLease": true,
+      "mainRefReadbackVerified": true,
+      "objectUpload": {
+        "session": 66008,
+        "exit": 0,
+        "branch": "codex/tropetrain-v114-upload"
+      },
+      "scope": "tropetrain-only",
+      "pagesAndLive": "pending",
+      "updateRefResponseTransportError": "Transport closed; mutation outcome was not inferred from this reply. Fresh main ref readback matched be29107905cb4d05c1011b0653f9da416e014287, and Pages for that exact head completed."
+    },
+    "codePagesRun": 46228737531,
+    "liveCode": {
+      "count": 71,
+      "bytes": 135889704,
+      "allExact": true,
+      "connectedCommit": "be29107905cb4d05c1011b0653f9da416e014287"
+    }
   }
 }
