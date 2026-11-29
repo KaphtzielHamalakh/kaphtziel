@@ -1,5 +1,14 @@
 # TropeTrain
 
+**v0.114.0 — locally accepted; publication pending.** Adds an optional Tiberian vowel-quality comparison beneath unchanged Hebrew words, alongside the existing consonant research text. Source syllables, branches, ranges and musical settings are preserved. Vowel quality, phonemic alternatives, length, source silence and epenthesis remain distinct; this adds no singing voice or complete reviewed grammar.
+
+**1,065 original checks verified.** The full run passed1,064; one timed-out original-packet regeneration check passed unchanged on isolated retry in8.6seconds. Normal/portable interfaces compare 12 cases across both source text styles, all eight reader-source choices and independent melody/range/key/tempo. [Verification and limits](docs/VERIFICATION-0.114.md).
+
+Try **Genesis1:1–3 → Show pronunciation text under Hebrew words → Reader pronunciation source: Tiberian consonant inventory · partial research → Compare Tiberian vowel qualities**. In the first word, the source shewa stays unknown while tsere/hiriq quality candidates appear separately. Open **Pronunciation rules preview · research**, select the same profile, and inspect its vowel phonemic alternatives. [Open TropeTrain](https://kaphtziel.com/tropetrain/?v=0.114.0#reader).
+
+Run the complete saved folder: `python3 -m http.server 8822 --bind 127.0.0.1`, then open `http://127.0.0.1:8822/tropetrain/`. Full21feature/sixrequirement reconstruction remains active; printing deferred/privatevoice labs frozen.
+
+
 **v0.113.0 — published and browser tested.** Adds a partial Tiberian consonant inventory as an independent research text source throughout Torah word bindings. It preserves source syllables, shared consonants, marked Hebrew and all musical settings. Vowels and contextual phonetics remain unresolved; no new singing voice or complete reviewed grammar is claimed.
 
 **1,055 tests pass in the corrected full suite.** Normal/portable interfaces compare nine cases across all five Torah books, retain all eight reader-source choices and keep pronunciation text, melody, range guide, key and tempo independent. [Verification and limits](docs/VERIFICATION-0.113.md).

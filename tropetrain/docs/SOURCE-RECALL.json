@@ -193,7 +193,7 @@
     },
     {
       "path": "pronunciation-reader.js",
-      "sha256": "75cea22f8d1dd4359cad8a26c88f817cff2cfff09c33650beb107e906e246152"
+      "sha256": "42a8377ad7a0a8bc6af9891f642f2035884b305d6116a18d0f41c455f72d9f4b"
     },
     {
       "path": "pronunciation-ui.js",
@@ -217,23 +217,23 @@
     },
     {
       "path": "app.js",
-      "sha256": "613b2fc4a1c59e717da321ab5c8e2d27979d0ecd56b03f09d3296432877d713b"
+      "sha256": "7b865b07cbe499aa34a5892a46c49b26b969cf21373d89e0b3fd938f8294f053"
     },
     {
       "path": "index.html",
-      "sha256": "ce882d023c91b8fc0d541827495a164d9becee38002f0b7ee16a406b7e3dc350"
+      "sha256": "0cde2921685e6cdac8a9941fa02e706fdfc5288962b5e865cc530dee87e06a7e"
     },
     {
       "path": "style.css",
-      "sha256": "8b4d652c9f697b000f4cd3c1f49b49698ca9fda01b5d82c040a7d5541aa103dc"
+      "sha256": "ace27ab354d2ff2b833e0921eb6bcca07e5373340df68de60c2b775308f26251"
     },
     {
       "path": "sw.js",
-      "sha256": "afdd2ef76c17bbe30e95d70c558bd229024d5ea7ff84c28d1ec2cfa4d477a396"
+      "sha256": "2e4628bbd47a23059d9ea320c7d82c793004299c9070b2f0d0c98d7f396ddb68"
     },
     {
       "path": "scripts/build.mjs",
-      "sha256": "c2614e38aca09dddda452d5440ce319a3c85cd3c1665e5e8df1d873075092029"
+      "sha256": "b2051b15c8c645e0a4dfa547de0c4058f2ae90c800ecb1e3533dcb9e2f0ff277"
     },
     {
       "path": "data/torah/gen.json",

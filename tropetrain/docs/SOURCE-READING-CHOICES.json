@@ -150,11 +150,11 @@
     },
     {
       "path": "pronunciation-reader.js",
-      "sha256": "75cea22f8d1dd4359cad8a26c88f817cff2cfff09c33650beb107e906e246152"
+      "sha256": "42a8377ad7a0a8bc6af9891f642f2035884b305d6116a18d0f41c455f72d9f4b"
     },
     {
       "path": "pronunciation-phonology.js",
-      "sha256": "a17f6c7d9b3d41f86fd5b828f323257ed62697fa3d2aaf82317f05117f4c1314"
+      "sha256": "7436f633eb1e68abcf1ca73c8efc2dfefecfe028b7c3146ba9b0e3dbe331143d"
     },
     {
       "path": "music.js",

@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {restoredPortableHtml,portableFileBytes,portableEvidenceBytes} from './portable-artifact.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url)),sha=b=>createHash('sha256').update(b).digest('hex');
+test('whole-Torah vowel evidence retains every category branch and the exact prior consonant and event bindings',()=>{
+ const r=JSON.parse(read('docs/KHAN-TIBERIAN-VOWEL-COVERAGE.json'));assert.equal(r.results.length,2);for(const input of r.inputs)assert.equal(sha(read(input.path)),input.sha256,input.path);
+ for(const m of r.results){assert.equal(m.groups,68504);assert.equal(m.readerWords,79985);assert.equal(m.routes,68719);assert.equal(m.units,194272);assert.equal(m.allCategoryReferences,518726);assert.equal(m.vowelReferences,212360);assert.equal(m.qualityCandidateReferences,174058);assert.equal(m.conditionalShewaReferences,35329);assert.equal(m.unassignedReferences,2973);assert.equal(m.sourceSilentShewaReferences,15772);assert.equal(m.sourceOnlyVowelReferences,8107);assert.equal(m.collectiveVowelReferences,6);assert.equal(m.epentheticCaseReferences,45087);assert.equal(m.phonemicAlternativeReferences,134358);assert.deepEqual(m.unseenEvidenceCategories,['VARIKA_WITH_GENERIC_SHEVA','VARIKA_WITH_VOCAL_SHEVA']);}
+ for(const k of ['selectedPhonemes','acceptedPhoneticRealization','quantity','acousticTiming','qualifiedReview'])assert.equal(r.invariants[k],null);assert(r.invariants.epentheticAudibleVowelDistinctFromSilence&&r.invariants.sourceShewaClassificationNotPromotedToTiberianVocality);assert.equal(r.invariants.newSingingVoices,0);assert.equal(r.invariants.newMelodySystems,0);
+});
+test('both finished editions contain the optional quality comparison, exact licensed evidence and all original pitch packets within the unchanged reserve',()=>{
+ const raw=read('TropeTrain.html'),normal=read('index.html').toString(),portable=restoredPortableHtml(raw).toString(),bundle=read('app.bundle.js').toString(),worker=read('sw.js').toString();assert(normal.includes('v0.114.0'));assert(normal.includes('id="reader-vowel-evidence-control"'));assert(normal.includes('Compare Tiberian vowel qualities'));assert(bundle.includes('reader-vowel-evidence'));assert(portable.includes('sourceShewaClassification'));assert(portable.includes('epentheticVowelWithoutPhoneme'));
+ for(const path of ['docs/KHAN-TIBERIAN-VOWELS.json','docs/KHAN-TIBERIAN-VOWEL-COVERAGE.json','assets/pronunciation/khan-tiberian-vowels-sources.zip','assets/pronunciation/khan-tiberian-vowels-NOTICE.txt']){const mime=path.endsWith('.json')?'application/json':path.endsWith('.zip')?'application/zip':'text/plain';assert(normal.includes('href="./'+path+'"'));assert(worker.includes('./'+path));assert(portable.includes('data:'+mime+';base64,'+read(path).toString('base64')));assert(!portable.includes('href="./'+path+'"'));}
+ const ev=portableEvidenceBytes(raw);assert.equal(ev.records.length,99);assert.equal(ev.proof.linkCount,102);const pitch=JSON.parse(read('docs/PORTABLE-PITCH-PACKET-AUDIT.json'));assert.equal(pitch.packet.recordCount,378);assert.equal(pitch.packet.packetSha256,'79f13baf49ca823cd3f63cfe6e1bda83e89a737f4b652f5c7ef0f0a5806ffc18');assert(portableFileBytes()<=100*1024*1024-4*1024*1024);
+});

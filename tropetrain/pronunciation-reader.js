@@ -53,7 +53,7 @@ export function readerPronunciationWord(word,study,style,{jointGroup=null}={}){
  return result;
 }
 
-export function appendReaderPronunciation(target,report){
+export function appendReaderPronunciation(target,report,{showVowelEvidence=false}={}){
  target.replaceChildren();target.lang=['tropetrain-published-pronunciation-word-v1','tropetrain-reader-phonology-proposal-v1','tropetrain-reader-phonology-group-proposal-v1'].includes(report.schema)?'und-fonipa':'en';target.dir='ltr';target.className='reader-word-pronunciation';target.dataset.pronunciationStatus=report.status;
  if(report.profile)target.dataset.phonologyProfile=report.profile.id;else delete target.dataset.phonologyProfile;
  if(!['word-linked','group-linked'].includes(report.status)){
@@ -70,6 +70,11 @@ export function appendReaderPronunciation(target,report){
    text.append(document.createTextNode(part.join));const token=document.createElement(part.sourceStress?'strong':'span');token.textContent=part.text;token.dataset.sourceUnit=part.sourceUnitId;if(part.references){token.dataset.phonemicProposal='true';token.title=`Source ${part.sourceText} · ${part.hebrewClusterRanges?'original marked Hebrew ranges':'source form; written range unresolved'}. Candidate phones are displayed once; ↔ retains a shared source reference.`;}text.append(token);
   }
   line.append(text);
+  if(showVowelEvidence&&entry.parts.some(p=>p.vowelEvidenceReferences?.length)){
+   const vowels=document.createElement('small');vowels.className='reader-vowel-evidence';vowels.lang='en';vowels.dir='ltr';vowels.append(document.createTextNode('Vowels: '));
+   vowels.title='Tiberian source vowel-quality candidates only. Brackets show quality, ~ retains alternatives, ? remains unresolved. These are not full IPA words, chosen phonemes, lengths or sound times. Original source syllables and branches are retained.';
+   entry.parts.forEach((part,index)=>{if(index)vowels.append(document.createTextNode(' · '));const token=document.createElement('bdi');token.lang='und-fonipa';token.dir='ltr';token.dataset.vowelSourceUnit=part.sourceUnitId;token.textContent=part.vowelEvidenceReferences?.length?part.vowelEvidenceReferences.map(r=>r.text).join(' '):'—';vowels.append(token);});line.append(vowels);
+  }
   if(entry.labels.length){const labels=document.createElement('small');labels.lang='he';labels.dir='rtl';labels.textContent=entry.labels.join(' / ');line.append(labels);}
   if(entry.sourceForm){const label=document.createElement('small');label.textContent=entry.implicitReadingLink?'Documented source reading':entry.editionWordLink?'Different source spelling':entry.writtenReadVariant?'Written/read source variant':'Source reading form';if(entry.implicitReadingLink)label.title=`Reader ${entry.implicitReadingLink.readerHebrew}; primary MAM ${entry.implicitReadingLink.primaryHebrew}; source reading ${entry.implicitReadingLink.sourceReadingHebrew}. The explicit source rule links this word; original marks and null written syllable ranges remain.`;else if(entry.editionWordLink)label.title=`Reader ${entry.editionWordLink.readerHebrew}; MAM ${entry.editionWordLink.primaryHebrew}. Contextual word correspondence only; the source transcription retains its own spelling and has no written syllable range or sound assignment.`;else if(entry.writtenReadVariant)label.title=`UXLC written ${entry.writtenReadVariant.writtenHebrew}; preferred reading ${entry.writtenReadVariant.readerHebrew}. Source pronunciation retains its own form; written ranges remain unresolved.`;line.append(label);}
   target.append(line);

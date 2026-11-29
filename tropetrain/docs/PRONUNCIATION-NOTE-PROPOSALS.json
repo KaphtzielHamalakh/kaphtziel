@@ -164,11 +164,11 @@
     },
     {
       "path": "pronunciation-phonology-reader.js",
-      "sha256": "45dfeda500da658c023a986b7ef99c9f3fc8c3b02dc5d52098ba7aca4e3f8390"
+      "sha256": "4113fa4ed3cf6cc1d3a4f0b4322fc7449ad301f2d32e8a4c1f66ecfac739cc70"
     },
     {
       "path": "pronunciation-phonology.js",
-      "sha256": "a17f6c7d9b3d41f86fd5b828f323257ed62697fa3d2aaf82317f05117f4c1314"
+      "sha256": "7436f633eb1e68abcf1ca73c8efc2dfefecfe028b7c3146ba9b0e3dbe331143d"
     },
     {
       "path": "source-syllable-underlay.js",

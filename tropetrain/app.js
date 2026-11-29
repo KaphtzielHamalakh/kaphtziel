@@ -80,6 +80,9 @@ const $=id=>document.getElementById(id),VERSE_PAGE=8,NOTE_PAGE=128;
 let readerPronunciation=false;
 try{const saved=JSON.parse(localStorage.getItem('tropetrain-reader-pronunciation-v1'));if(typeof saved?.enabled==='boolean')readerPronunciation=saved.enabled;}catch{}
 $('reader-pronunciation').checked=readerPronunciation;
+let readerVowelEvidence=false;
+try{readerVowelEvidence=JSON.parse(localStorage.getItem('tropetrain-tiberian-vowels-v1'))?.enabled===true;}catch{}
+$('reader-vowel-evidence').checked=readerVowelEvidence;
 let sourceSyllablesEnabled=false,sourceReadingsEnabled=false,sourceJointEnabled=false,sourceReadingChoices=readingChoices(),sourceSyllableAdapter=null,sourceSyllableError=null,sourceSyllableRequest=0;
 try{const saved=JSON.parse(localStorage.getItem('tropetrain-source-syllables-v1'));sourceSyllablesEnabled=saved?.enabled===true;sourceReadingsEnabled=saved?.allowSourceReadings===true;sourceJointEnabled=saved?.allowJointSources===true;sourceReadingChoices=readingChoices(saved?.sourceReadingChoices??{});}catch{}
 function makeReadingModel(value,settings){return createReadingModel(value,{...settings,...(sourceSyllablesEnabled?{sourceUnderlay:sourceSyllableAdapter}:{})});}
@@ -381,6 +384,8 @@ function renderReader(){
 function renderReaderPronunciation(){
   $('reader').querySelectorAll('.reader-source-group').forEach(el=>el.remove());
   const buttons=[...$('reader').querySelectorAll('.hebrew-line .word')],source=pronunciationTools?.readerStatus(),counts={linked:0,sourceForm:0,combined:0,unassigned:0,review:0},seen=new Set();
+  const tiberian=source?.profileId==='khan-2020-tiberian-consonant-inventory';
+  $('reader-vowel-evidence-control').hidden=!tiberian;$('reader-vowel-evidence').disabled=!tiberian||!readerPronunciation;
   for(const [index,button] of buttons.entries()){
     const word=words[Number(button.dataset.index)];
     const oldId=button.dataset.pronunciationDescription;
@@ -399,7 +404,7 @@ function renderReaderPronunciation(){
     try{
       const report=pronunciationTools?.readerText(word);
       if(report){
-        appendReaderPronunciation(label,report);
+        appendReaderPronunciation(label,report,{showVowelEvidence:tiberian&&readerVowelEvidence});
         if(word.sourceJointGroup&&report.status==='combined-source-form'){label.textContent='Shared source reading below';label.title='This source pronunciation belongs jointly to the complete group of written words. No individual syllable owner is assigned.';}
         if(!seen.has(word.id)){seen.add(word.id);if(report.status==='word-linked'){counts.linked++;counts.sourceForm+=report.entries.some(e=>e.sourceForm);}else counts[report.status==='combined-source-form'?'combined':'unassigned']++;}
       }else{label.textContent=source?.error?'Source text unavailable':'Loading source text…';label.lang='en';label.dir='ltr';}
@@ -410,7 +415,7 @@ function renderReaderPronunciation(){
     const panel=document.createElement('section');panel.className='reader-source-group';panel.dataset.jointGroup=group.id;panel.lang='en';panel.dir='ltr';
     const title=document.createElement('h4'),first=words[group.navigationWordIndex],last=words[group.wordIndices.at(-1)];title.textContent=`Shared source pronunciation · ${first.reference}, words ${first.ordinal}–${last.ordinal}`;
     const hebrew=document.createElement('p');hebrew.lang='he';hebrew.dir='rtl';hebrew.textContent=group.readerHebrew.join(' ');
-    const text=document.createElement('div');try{const report=pronunciationTools?.readerGroup(group,words);if(report)appendReaderPronunciation(text,report);else text.textContent=source?.kind==='published-word'?'No joint text in this published transcription.':'Preparing the shared source text…';}catch(error){text.textContent='Shared source link needs review';text.title=error.message;}
+    const text=document.createElement('div');try{const report=pronunciationTools?.readerGroup(group,words);if(report)appendReaderPronunciation(text,report,{showVowelEvidence:tiberian&&readerVowelEvidence});else text.textContent=source?.kind==='published-word'?'No joint text in this published transcription.':'Preparing the shared source text…';}catch(error){text.textContent='Shared source link needs review';text.title=error.message;}
     const note=document.createElement('p');note.className='muted';note.textContent='One complete source pronunciation word; every syllable corresponds to both written words together. The displayed Hebrew and accents are unchanged. Individual word ownership and acoustic timing remain unassigned.';
     const select=document.createElement('button');select.textContent='Select complete shared source word';select.addEventListener('click',()=>{stop('Complete shared source word selected.');state.cursor=group.wordIndices[0];state.anchor=group.wordIndices.at(-1);state.scope='source-unit';state.notePage=0;state.staffPage=0;render();});
     panel.append(title,hebrew,text,note,select);(buttons.find(b=>marksWord(b,group.wordIds[0]))?.closest('.verse')??$('reader')).append(panel);
@@ -1352,6 +1357,7 @@ recordingGroupTimingTools=mountRecordingGroupWordTiming({getWords:()=>words,getC
   }
 });
 $('reader-pronunciation').addEventListener('change',()=>{readerPronunciation=$('reader-pronunciation').checked;try{localStorage.setItem('tropetrain-reader-pronunciation-v1',JSON.stringify({enabled:readerPronunciation}));}catch{}renderReaderPronunciation();recordingGroupTimingTools?.follow();});
+$('reader-vowel-evidence').addEventListener('change',()=>{readerVowelEvidence=$('reader-vowel-evidence').checked;try{localStorage.setItem('tropetrain-tiberian-vowels-v1',JSON.stringify({enabled:readerVowelEvidence}));}catch{}renderReaderPronunciation();});
 voiceStudyTools=mountVoiceStudies({beforePlay:()=>stop('Listening to a source voice study. Bible-word selection is kept.',{preserveVoiceStudy:true}),
   onOpenText:range=>libraryAction(()=>applyRanges([{id:'voice-study-text',...range,label:'Source voice-study passage'}],{readingType:'torah'}))});
 wordRecordingTools=mountWordRecordingNavigation({getWord:()=>words[state.cursor],getNavigator:()=>wordRecordingNavigator,

@@ -342,11 +342,11 @@
     },
     {
       "path": "pronunciation-phonology-reader.js",
-      "sha256": "45dfeda500da658c023a986b7ef99c9f3fc8c3b02dc5d52098ba7aca4e3f8390"
+      "sha256": "4113fa4ed3cf6cc1d3a4f0b4322fc7449ad301f2d32e8a4c1f66ecfac739cc70"
     },
     {
       "path": "pronunciation-reader.js",
-      "sha256": "75cea22f8d1dd4359cad8a26c88f817cff2cfff09c33650beb107e906e246152"
+      "sha256": "42a8377ad7a0a8bc6af9891f642f2035884b305d6116a18d0f41c455f72d9f4b"
     },
     {
       "path": "score-data.js",

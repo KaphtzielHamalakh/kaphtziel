@@ -3,6 +3,7 @@ import {HISTORICAL_CATEGORY_INVENTORY as inventory} from './historical-pronuncia
 import {MAQAF_STRESS_SOURCE,sourceMaqafChain} from './pronunciation-stress.js';
 import {MODERN_PHONOLOGY_SOURCE,MODERN_PHONOLOGY_PROFILE,MODERN_FINAL_SOURCE,MODERN_FINAL_PROFILE,isModernPhonologyProfile,modernFinalCleanupContext,modernCorrespondence,modernVowelYodContext,modernSourceBoundary,modernEvidence,modernMissingSharedConsonant} from './modern-phonology.js';
 import {TIBERIAN_CONSONANT_SOURCE,TIBERIAN_CONSONANT_PROFILE,isTiberianConsonantProfile,tiberianSupportsWord,tiberianConsonantCorrespondence,tiberianMissingSharedConsonant} from './tiberian-consonants.js';
+import {tiberianVowelEvidence,tiberianVowelEvidenceSummary} from './tiberian-vowels.js';
 const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
 export const PHONOLOGY_SOURCE=freeze({id:'katz-1993-phonology',author:'Dovid Katz',title:'The Phonology of Ashkenazic',year:1993,
  book:'Hebrew in Ashkenaz: A Language in Exile, edited by Lewis Glinert',url:'https://www.dovidkatz.net/dovid/PDFLinguistics/1993b.pdf',
@@ -99,7 +100,8 @@ function compileRoute(study,row,cell,column,style,profile){
   for(const segment of variant.segments){
    const category=catalog.get(segment.categoryId);
    if(!category||category.label!==segment.label||category.kind!==segment.kind||!['whole','first-half-shared','second-half-shared'].includes(segment.part)||segment.part!=='whole'&&!category.geminate||records.has(segment.id))throw Error('Source pronunciation category, part or identity changed.');
-   const fragment={source:structuredClone(segment),proposal:realize(segment,context,profile),eventId:null};record.fragments.push(fragment);records.set(segment.id,{fragment,unit:record,category});
+   const vowelEvidence=isTiberianConsonantProfile(profile)?tiberianVowelEvidence(segment):null;
+   const fragment={source:structuredClone(segment),proposal:realize(segment,context,profile),eventId:null,...(vowelEvidence?{vowelEvidence}:{})};record.fragments.push(fragment);records.set(segment.id,{fragment,unit:record,category});
   }
   route.units.push(record);
  }
@@ -160,6 +162,7 @@ export function phonologyWordProposal(study,word,sourceStyle,profileId){
   profile:structuredClone(profile),source:structuredClone(phonologySourceForProfile(profileId)),prosodySources:[structuredClone(MAQAF_STRESS_SOURCE)],sourceCommit:study?.sourceCommit??null,categoryInputSha256:study?.sourceSegments?.inputSha256??null,sourceDataLicense:'CC-BY-SA-4.0',
   ...(study?.sourceSelection?{sourceSelection:structuredClone(study.sourceSelection)}:{}),
   sourceCategoryStatus:study?.sourceSegments?'source-categories-available':'source-categories-unavailable',routes,
+  ...(isTiberianConsonantProfile(profile)?{vowelEvidence:tiberianVowelEvidenceSummary(routes)}:{}),
   ...(outsideTiberianScope?{coverageReason:'torah-only-consonant-research-scope'}:{}),
   counts:{routes:routes.length,categoryReferences:fragments.length,proposedReferences:fragments.filter(f=>f.proposal.candidatePhonemes!==null).length,unassignedReferences:fragments.filter(f=>f.proposal.candidatePhonemes===null).length,
    proposedEvents:routes.reduce((n,r)=>n+r.events.filter(e=>e.candidatePhonemes!==null).length,0),contextGaps:routes.reduce((n,r)=>n+r.gaps.length,0),reviewedRealizations:0},
