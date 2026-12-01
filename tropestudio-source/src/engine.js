@@ -168,7 +168,7 @@ export function contextFor(words,i,system,settings={}) {
   const special=settings.special!==false?system.special_passages.filter(p=>p.loc===w.ref&&w.sourceIndex>=+(p.startword||1)&&w.sourceIndex<=+(p.endword||999)):[];
   const c={before:same(i+1),before_before:same(i+2),after:same(i-1),after_after:same(i-2),trope_group:w.group,
     monosyllabic:w.analysis.syllables.length===1,on_one_word:(w.text.match(/[\u0591-\u05AF]/g)||[]).length>1,
-    end_of_aliyah:Boolean(cadence&&(verseLast.endAliyah||verseLast===words.at(-1))),end_of_book:Boolean(cadence&&verseLast.endBook),end_of_chapter:Boolean(cadence&&verseLast.endChapter),
+    end_of_aliyah:Boolean(cadence&&verseLast.endAliyah),end_of_book:Boolean(cadence&&verseLast.endBook),end_of_chapter:Boolean(cadence&&verseLast.endChapter),
     attrib:special.find(p=>p.type==='ATTRIB')?.value};
   if(settings.special!==false)Object.assign(c,specialPassageContext(w,words.slice(Math.max(0,i-w.verseIndex),i).some(x=>x.ref===w.ref&&x.trope==='ETNACHTA')));
   return {...c,...(settings.contextOverride||{}),special};

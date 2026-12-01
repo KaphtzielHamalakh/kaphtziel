@@ -10,7 +10,8 @@ export async function loadReading(ranges,profile,settings,reading={},systems=[])
   const verses=[];
   for(const range of ranges){const r=parseRef(range.ref);const book=await loadBook(r.book);const section=selectVerses(book,range.ref).map(v=>({...v,book:book.title,translation:settings.translationEdition==='original'?(v.originalTranslation||v.translation):v.translation}));
     section[0]={...section[0],sectionLabel:range.label};
-    const last=section.at(-1);last.endAliyah=true;
+    // Catalog sections explicitly carry a liturgical ending; a study excerpt does not.
+    const last=section.at(-1);last.endAliyah=range.endAliyah===true;
     for(const v of section){const idx=book.verses.findIndex(x=>x.ref===v.ref);v.endBook=idx===book.verses.length-1;v.endChapter=v.endBook||book.verses[idx+1].chapter!==v.chapter;}
     verses.push(...section);
   }
