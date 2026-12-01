@@ -1,3 +1,4 @@
 # Development sources remain in GitHub; Pages serves the built game.
 exclude:
   - shepherdgame-source
+  - tropestudio-source

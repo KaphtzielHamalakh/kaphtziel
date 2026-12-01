@@ -1,0 +1,53 @@
+{
+  "originalVersion": "Kinnor TropeTrainer 3.2, 2005 ISO",
+  "systems": 53,
+  "contexts": 4091,
+  "notes": 14489,
+  "pronunciations": 7,
+  "readingGroups": 85,
+  "readingOptions": 1025,
+  "trainingCourses": 5,
+  "trainingEntries": 165,
+  "books": 39,
+  "verses": 23206,
+  "qere": 1260,
+  "sources": [
+    {
+      "name": "Original 2005 tables",
+      "path": "/Users/benjaminnewman/Desktop/TropeTrainer Extracted/TropeTrainer_extracted"
+    },
+    {
+      "name": "Open Scriptures Hebrew Bible / WLC 4.20",
+      "url": "https://github.com/openscriptures/morphhb",
+      "license": "CC BY 4.0; underlying WLC public domain"
+    },
+    {
+      "name": "JPS 1917 English translation via Sefaria",
+      "url": "https://github.com/Sefaria/Sefaria-Export",
+      "license": "Public domain"
+    }
+  ],
+  "originalHashes": {
+    "tropenames.xml": "f818a1d521c338ff071f62984a1e49c823acc95f8dd28565f9b7690c251bc0e1",
+    "sedrot.xml": "465b500f10c3e4c464eb4c8af6427dd56f372c7c6c27facd410568c85ce24130",
+    "custom_sedrot.xml": "fd90c5c7a75b006cf87312d7ccab79b99d3b85ecc3edc5927160c56e75731861",
+    "training.xml": "2cf3ae13504ff9fd6fb3be57938279d0a38b55dd1792474a526dc2e39ea762c8",
+    "tropedef_megillot.xml": "57e2aea32b03b622890849e3dfcdb5f60f8bd58d9ec7cce140aeb31c7a910869",
+    "tropedef.xml": "cea4e19aa5d99c61801f3244a79037152f7a6ef6a61fa1c104fa2ae5c8391ba0"
+  },
+  "exercisePhrases": 75640,
+  "recoveredArchiveFiles": 239,
+  "recoveredLessons": 94,
+  "recoveredExerciseFiles": 86,
+  "alignedOriginalVerses": 9258,
+  "alignedOriginalWords": 111283,
+  "originalTranslations": 9449,
+  "legacyExerciseSeparators": 37931,
+  "archiveRecovery": {
+    "containerEntries": 239,
+    "validated": "All decompressed sizes, inner signatures, stored names and inner lengths matched",
+    "sourceCipher": "Blowfish ECB (little-endian blocks), then LH5 compression",
+    "missingOriginalLesson": "H20.RTF, referenced twice; original 20.RTF used as explicit fallback"
+  },
+  "specialPassageDispatch": "Reconstructed Song of the Sea bit flags, journey verse lists and Simchas Torah creation-day selectors; source addresses documented in reference/SPECIAL-PASSAGES.md"
+}
