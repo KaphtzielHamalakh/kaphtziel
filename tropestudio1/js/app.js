@@ -51,6 +51,7 @@
     dialect: store.get("dialect", "U.S. Sephardi"),
     systemByType: store.get("systemByType", {}),
     tempo: store.get("tempo", 100), transpose: store.get("transpose", 0), voice: store.get("voice", "low"),
+    voiceTexture: store.get("voiceTexture", "classic") === "warm" ? "warm" : "classic",
     volume: store.get("volume", 80), size: store.get("size", 34),
     show: Object.assign({ vowels: true, tropes: true, names: true, translit: false, color: true, scroll: false, notation: true }, store.get("show", {})),
     verses: [], systemType: "Torah", system: null, vi: 0, ui: 0, repeat: false, tab: "read",
@@ -342,7 +343,7 @@
   function run(items, meta) {
     T.ensure(); T.setVolume(S.volume / 100);
     S.lastRun = meta || {};
-    T.play(items, { tone: S.voice === "tone" });
+    T.play(items, { tone: S.voice === "tone", voiceTexture: S.voiceTexture });
     setPlayIcon(true);
   }
   function playFrom(vi, ui = 0) {
@@ -732,6 +733,14 @@
   $$("#voiceSeg button").forEach((b) => {
     b.classList.toggle("on", b.dataset.voice === S.voice);
     b.addEventListener("click", () => { S.voice = b.dataset.voice; store.set("voice", S.voice); $$("#voiceSeg button").forEach((x) => x.classList.toggle("on", x === b)); });
+  });
+  const textureSelect = $("#selVoiceTexture");
+  textureSelect.value = S.voiceTexture;
+  textureSelect.addEventListener("change", (event) => {
+    S.voiceTexture = event.target.value === "warm" ? "warm" : "classic";
+    store.set("voiceTexture", S.voiceTexture);
+    T.stop(true);
+    setPlayIcon(false);
   });
   $("#volume").value = S.volume;
   $("#volume").addEventListener("input", (e) => { S.volume = +e.target.value; store.set("volume", S.volume); T.setVolume(S.volume / 100); });

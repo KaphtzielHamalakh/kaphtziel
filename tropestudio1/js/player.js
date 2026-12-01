@@ -163,6 +163,7 @@ const PLAYER = (() => {
       this.ensure();
       this.stop(true);
       this.items = items; this.idx = 0; this.opts = opts || {};
+      this.singer.setTexture(this.opts.tone ? "classic" : this.opts.voiceTexture);
       this.t0 = this.ctx.currentTime + 0.12;
       this.playing = true;
       this.lastMarker = null;

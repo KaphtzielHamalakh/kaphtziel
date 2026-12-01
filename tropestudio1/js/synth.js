@@ -113,9 +113,15 @@ const SYNTH = (() => {
     s: { buf: "s", g: 0.09, rg: 1.6, voice: 0 }, ts: { buf: "ts", g: 0.09, rg: 1.5, voice: 0 },
     f: { buf: "f", g: 0.045, rg: 1.45, voice: 0 }, z: { buf: "s", g: 0.06, rg: 0.6, voice: 0.4 }, v: { buf: "f", g: 0.025, rg: 0.6, voice: 0.45 } };
 
-  function glottalWave(ctx) {
+  function glottalWave(ctx, warm = false) {
     const N = 48, re = new Float32Array(N), im = new Float32Array(N);
-    for (let n = 1; n < N; n++) im[n] = Math.pow(n, -1.25) * (n === 1 ? 0.9 : 1);
+    for (let n = 1; n < N; n++) {
+      const strength = Math.pow(n, warm ? -1.68 : -1.25) * (n === 1 ? 0.9 : 1);
+      // Taper the harmonic spectrum and round the closure; no detuning or added oscillator.
+      const phase = warm ? 0.22 * Math.log2(n) : 0;
+      re[n] = strength * Math.sin(phase);
+      im[n] = strength * Math.cos(phase);
+    }
     return ctx.createPeriodicWave(re, im);
   }
 
@@ -129,7 +135,9 @@ const SYNTH = (() => {
       lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.15;
       this.out.connect(lp); lp.connect(lim); lim.connect(dest);
 
-      this.osc = c.createOscillator(); this.osc.setPeriodicWave(glottalWave(c)); this.osc.frequency.value = 150;
+      this.texture = "classic";
+      this.waves = { classic: glottalWave(c), warm: glottalWave(c, true) };
+      this.osc = c.createOscillator(); this.osc.setPeriodicWave(this.waves.classic); this.osc.frequency.value = 150;
       // vibrato
       this.vib = c.createOscillator(); this.vib.frequency.value = 5.3;
       this.vibDepth = c.createGain(); this.vibDepth.gain.value = 0;
@@ -179,6 +187,16 @@ const SYNTH = (() => {
       this.lastF = VOWELS.a;
     }
 
+    setTexture(texture) {
+      const next = texture === "warm" ? "warm" : "classic";
+      if (next === this.texture) return;
+      this.texture = next;
+      this.osc.setPeriodicWave(this.waves[next]);
+      // Broader formants reduce the ringing without changing the vowel targets.
+      const q = next === "warm" ? [4.8, 7.5, 10.5] : [6, 10, 14];
+      this.F.forEach((f, i) => { f.Q.value = q[i]; });
+    }
+
     params() {
       return [this.voice.gain, this.fricGain.gain, this.asp.gain, this.tone.gain, this.osc.frequency,
         this.vibDepth.gain, this.fric.frequency, this.fric.Q, ...this.F.map((f) => f.frequency), ...this.Fg.map((g) => g.gain)];
@@ -214,9 +232,18 @@ const SYNTH = (() => {
       } else {
         this._formants(VOWELS[id] || VOWELS.a, t0, tc);
       }
-      this.voice.gain.setTargetAtTime(amp, t0, 0.012);
+      if (this.texture === "warm") {
+        const length = t1 - t0;
+        this.voice.gain.setTargetAtTime(amp * 0.94, t0, 0.016);
+        if (length >= 0.14) {
+          this.voice.gain.setTargetAtTime(amp * 0.84, t0 + length * 0.70, 0.032);
+        }
+        this.asp.gain.setTargetAtTime(0.022, t0, 0.012);
+      } else {
+        this.voice.gain.setTargetAtTime(amp, t0, 0.012);
+        this.asp.gain.setTargetAtTime(0, t0, 0.01);
+      }
       this.fricGain.gain.setTargetAtTime(0, t0, 0.01);
-      this.asp.gain.setTargetAtTime(0, t0, 0.01);
     }
     _cons(id, t0, dur, nextVowel) {
       const s = CONS[id];
