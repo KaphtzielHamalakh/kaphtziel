@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trope Studio · Voice Experiment</title>
+<meta name="description" content="Read, chant, and practice Hebrew cantillation with Trope Studio 4.5. Explore 53 traditions, seven pronunciation profiles, and the Hebrew Bible.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f5d8a">
+<link rel="canonical" href="https://kaphtziel.com/tropestudioexp/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=45-web1">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="logo">טְ</div>
+      <div><div class="brand-name">Trope Studio</div><div class="brand-sub">Voice experiment · version 4.5</div><a class="studio-home" href="/tropestudio1/">Original Trope Studio</a></div>
+    </div>
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="read" aria-current="page" aria-controls="view-read">Read &amp; Chant</button>
+      <button class="tab" data-tab="tropes" aria-controls="view-tropes">Trope Library</button>
+      <button class="tab" data-tab="practice" aria-controls="view-practice">Practice</button>
+      <button class="tab" data-tab="about" aria-controls="view-about">About</button>
+    </nav>
+    <button id="settingsToggle" class="btn settings-toggle" aria-expanded="false" aria-controls="settingsPanels">Reading &amp; voice settings</button>
+    <div id="settingsPanels">
+    <section class="panel" id="choose">
+      <div class="seg" id="modeSeg">
+        <button data-mode="reading" class="on">Readings</button>
+        <button data-mode="browse">Book &amp; chapter</button>
+      </div>
+      <div id="readingPick">
+        <label>Reading<select id="selReading"></select></label>
+        <label>Version<select id="selOption"></select></label>
+        <label>Section<select id="selSection"></select></label>
+      </div>
+      <div id="browsePick" hidden>
+        <label>Book<select id="selBook"></select></label>
+        <label>Chapter<select id="selChapter"></select></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Chanting</h3>
+      <label>Tradition<select id="selSystem"></select></label>
+      <label>Pronunciation<select id="selDialect"></select></label>
+      <label>Voice texture<select id="selVoiceTexture"><option value="classic">Classic</option><option value="warm" selected>Warmer (experimental)</option></select></label>
+    </section>
+
+    <section class="panel">
+      <h3>Show</h3>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="optVowels" checked> Vowels</label>
+        <label class="chk"><input type="checkbox" id="optTropes" checked> Trope marks</label>
+        <label class="chk"><input type="checkbox" id="optNames" checked> Trope names</label>
+        <label class="chk"><input type="checkbox" id="optTranslit"> Transliteration</label>
+        <label class="chk"><input type="checkbox" id="optColor" checked> Color phrases</label>
+        <label class="chk"><input type="checkbox" id="optScroll"> Scroll view</label>
+        <label class="chk"><input type="checkbox" id="optNotation" checked> Notation</label>
+      </div>
+      <label class="range">Text size<input type="range" id="optSize" min="22" max="56" value="34"></label>
+    </section>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="view" id="view-read">
+      <header class="readhead">
+        <div>
+          <h1 id="title">Opening your reading…</h1>
+          <div id="subtitle" class="muted"></div>
+        </div>
+        <div id="note" class="note" hidden></div>
+      </header>
+      <div id="text" class="text" dir="rtl" lang="he"></div>
+    </div>
+
+    <div class="view" id="view-tropes" hidden>
+      <header class="readhead"><div><h1 id="libTitle">Trope Library</h1><div id="libSub" class="muted"></div></div></header>
+      <p class="muted lead">Click a trope to hear its name sung to its melody. Open it to hear every variant the tradition uses, and where it is used.</p>
+      <div id="tropeGrid" class="grid"></div>
+      <div id="lessonNotes" class="lessons"></div>
+    </div>
+
+    <div class="view" id="view-practice" hidden>
+      <header class="readhead"><div><h1>Practice</h1><div class="muted">Uses the passage and tradition you have open.</div></div>
+        <div class="score"><span id="score">0</span> / <span id="tries">0</span> <span class="muted">· streak</span> <span id="streak">0</span></div></header>
+      <div class="seg wide" id="gameSeg">
+        <button data-game="see" class="on">Name the trope you see</button>
+        <button data-game="hear">Name the trope you hear</button>
+        <button data-game="sing">Sing the word</button>
+      </div>
+      <div id="game" class="game"></div>
+    </div>
+
+    <div class="view" id="view-about" hidden>
+      <header class="readhead"><div><h1>About</h1></div></header>
+      <div class="about">
+        <p><b>Trope Studio 4.5</b> is the web edition of the supplied Mac app, based on <b>TropeTrainer 3.2</b> (Kinnor Software, 2005), rebuilt from that program's own data.</p>
+        <ul>
+          <li><b>Melodies:</b> the original 53 cantillation traditions (Torah, Haftarah, High Holidays, the Megillot, Tehillim), with each tradition's context-dependent variants.</li>
+          <li><b>Pronunciation:</b> the original seven pronunciation tables. The rules for shva na/nach, qamatz gadol/qatan and stress were reconstructed from the original program's machine code.</li>
+          <li><b>Readings:</b> the original calendar of parashot, aliyot, maftirs and haftarot.</li>
+          <li><b>Text:</b> the Westminster Leningrad Codex (public domain), from the Open Scriptures Hebrew Bible (CC BY 4.0). The original program's encrypted text was not used.</li>
+          <li><b>Font:</b> Noto Serif Hebrew (SIL Open Font License).</li>
+        </ul>
+        <p class="muted">The singing voice is a small formant synthesizer, standing in for the DECtalk engine the original used. Blessings and the lesson texts were inside the original program's encrypted files, so they are not included.</p>
+        <p>Readings and singing run in your browser. Your choices are saved on this device, separately from the Mac app and the earlier TropeStudio web edition. Practice recordings stay in this tab and are never uploaded; they are cleared when the page closes or reloads.</p>
+        <p class="muted">This edition preserves the Mac app's pronunciation engine, melody tables, and recorded consonants. The synthetic voice is a practice aid. <a href="https://github.com/KaphtzielHamalakh/kaphtziel/tree/tropestudio1-human-voices/tropestudio1">Source and experiment notes</a> · <a href="fonts/OFL.txt">Font license</a></p>
+        <h3>Keyboard</h3>
+        <table class="keys">
+          <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
+          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Next / previous verse (Hebrew order)</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Repeat the current verse</td></tr>
+          <tr><td>Click a word</td><td>Chant that word</td></tr>
+          <tr><td><kbd>Alt</kbd> / <kbd>⌥</kbd>-click a word</td><td>Chant from that word on</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div id="notation" class="notation" hidden></div>
+    <footer id="transport">
+      <div class="tgroup">
+        <button id="btnPrev" class="icon" title="Previous verse" aria-label="Previous verse">⏮</button>
+        <button id="btnPlay" class="play" title="Play (space)" aria-label="Play reading">▶</button>
+        <button id="btnStop" class="icon" title="Stop" aria-label="Stop playback">⏹</button>
+        <button id="btnNext" class="icon" title="Next verse" aria-label="Next verse">⏭</button>
+        <button id="btnRepeat" class="icon toggle" title="Repeat verse (R)" aria-label="Repeat verse" aria-pressed="false">🔁</button>
+      </div>
+      <div class="now" id="now"><span class="muted">Ready</span></div>
+      <div class="tgroup sliders">
+        <label>Tempo <input type="range" id="tempo" min="50" max="180" value="100"><span id="tempoVal">100%</span></label>
+        <label>Key <input type="range" id="transpose" min="-7" max="7" value="0"><span id="transVal">0</span></label>
+        <div class="seg small" id="voiceSeg">
+          <button data-voice="low" class="on" title="Sing an octave below the written melody">Low voice</button>
+          <button data-voice="high" title="Sing at written pitch">High</button>
+          <button data-voice="tone" title="Melody only">Tune</button>
+        </div>
+        <label class="vol">Volume <input type="range" id="volume" min="0" max="100" value="80"></label>
+      </div>
+    </footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript><p class="noscript">Trope Studio needs JavaScript to display readings and play melodies. Please enable it in your browser.</p></noscript>
+
+<script src="data/core.js?v=45"></script>
+<script src="data/fric.js?v=45"></script>
+<script src="js/hebrew.js?v=45"></script>
+<script src="js/melody.js?v=45"></script>
+<script src="js/synth.js?v=45-voice1"></script>
+<script src="js/notation.js?v=45"></script>
+<script src="js/player.js?v=45-voice1"></script>
+<script src="js/app.js?v=45-voice1"></script>
+</body>
+</html>
