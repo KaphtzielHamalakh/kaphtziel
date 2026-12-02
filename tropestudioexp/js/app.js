@@ -51,7 +51,7 @@
     dialect: store.get("dialect", "U.S. Sephardi"),
     systemByType: store.get("systemByType", {}),
     tempo: store.get("tempo", 100), transpose: store.get("transpose", 0), voice: store.get("voice", "low"),
-    voiceTexture: store.get("voiceTexture", "warm") === "classic" ? "classic" : "warm",
+    voiceTexture: ["classic", "warm", "sampled"].includes(store.get("voiceTexture", "warm")) ? store.get("voiceTexture", "warm") : "warm",
     volume: store.get("volume", 80), size: store.get("size", 34),
     show: Object.assign({ vowels: true, tropes: true, names: true, translit: false, color: true, scroll: false, notation: true }, store.get("show", {})),
     verses: [], systemType: "Torah", system: null, vi: 0, ui: 0, repeat: false, tab: "read",
@@ -735,9 +735,11 @@
     b.addEventListener("click", () => { S.voice = b.dataset.voice; store.set("voice", S.voice); $$("#voiceSeg button").forEach((x) => x.classList.toggle("on", x === b)); });
   });
   const textureSelect = $("#selVoiceTexture");
+  textureSelect.querySelector('option[value="sampled"]').disabled = !SAMPLEVOICE.available;
+  if (S.voiceTexture === "sampled" && !SAMPLEVOICE.available) S.voiceTexture = "warm";
   textureSelect.value = S.voiceTexture;
   textureSelect.addEventListener("change", (event) => {
-    S.voiceTexture = event.target.value === "warm" ? "warm" : "classic";
+    S.voiceTexture = event.target.value;
     store.set("voiceTexture", S.voiceTexture);
     T.stop(true);
     setPlayIcon(false);
