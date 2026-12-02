@@ -204,7 +204,10 @@ export function createTutorials(api) {
     if (hasExample) {
       const examples = h(
         "div",
-        { class: "tutorial-example", "aria-label": "Hebrew exercise" },
+        {
+          class: `tutorial-example ${S.groups ? "phrase-colors" : ""} ${S.special ? "special-lines" : ""}`,
+          "aria-label": "Hebrew exercise",
+        },
         S.verses.flatMap((v, vi) =>
           v.units.map((_, ui) => wordButton(vi, ui, false, t.hidden)),
         ),

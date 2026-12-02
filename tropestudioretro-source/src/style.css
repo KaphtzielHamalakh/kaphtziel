@@ -634,6 +634,47 @@ h3 {
   max-width: 100%;
   width: auto;
 }
+/* The shared SVG renderer supplies geometry; these styles draw its strokes. */
+.staff {
+  display: block;
+  color: #111;
+}
+.staff .sl {
+  stroke: #666;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.staff .stem {
+  stroke: currentColor;
+  stroke-width: 1.3;
+  vector-effect: non-scaling-stroke;
+}
+.staff .head {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.staff .head.open {
+  fill: none;
+  stroke-width: 1.6;
+}
+.staff .flag {
+  fill: currentColor;
+}
+.staff .clef,
+.staff .acc,
+.staff .rest {
+  fill: currentColor;
+  font-family: "Apple Symbols", "Bravura", "Noto Music", serif;
+}
+.staff .lyr {
+  font: 11px Tahoma, Arial, sans-serif;
+  fill: #444;
+}
+.staff .lyr.st {
+  font-weight: bold;
+  fill: #111;
+}
 .statusbar {
   display: flex;
   gap: 3px;

@@ -213,14 +213,16 @@ function menu(name, items) {
       const list = h(
         "div",
         { class: "menu-popup", role: "menu" },
-        items.map(([label, fn, key]) =>
+        items.map(([label, fn, key, checked]) =>
           button(
-            [label, h("small", {}, key || "")],
+            [label, h("small", {}, key || (checked?.() ? "✓" : ""))],
             () => {
               closeMenus();
               fn();
             },
-            { role: "menuitem" },
+            checked
+              ? { role: "menuitemcheckbox", "aria-checked": checked(), "aria-label": label }
+              : { role: "menuitem" },
           ),
         ),
       );
@@ -340,6 +342,9 @@ function frame() {
         ["Modern", () => setView("modern")],
         ["STaM", () => setView("stam")],
         ["Tikkun", () => setView("tikkun")],
+        ["Phrase highlights", () => toggleDisplay("groups"), null, () => S.groups],
+        ["Colored trope symbols", () => toggleDisplay("symbols"), null, () => S.symbols],
+        ["Underline special melodies", () => toggleDisplay("special"), null, () => S.special],
         [
           "Larger Hebrew",
           () => update("fontSize", Math.min(44, S.fontSize + 2)),
