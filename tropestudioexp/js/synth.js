@@ -188,12 +188,12 @@ const SYNTH = (() => {
     }
 
     setTexture(texture) {
-      const next = texture === "warm" ? "warm" : "classic";
+      const next = texture === "sampled" && typeof SAMPLEVOICE !== "undefined" && SAMPLEVOICE.available ? "sampled" : texture === "warm" ? "warm" : "classic";
       if (next === this.texture) return;
       this.texture = next;
-      this.osc.setPeriodicWave(this.waves[next]);
+      this.osc.setPeriodicWave(this.waves[next === "sampled" ? "warm" : next]);
       // Broader formants reduce the ringing without changing the vowel targets.
-      const q = next === "warm" ? [4.8, 7.5, 10.5] : [6, 10, 14];
+      const q = next !== "classic" ? [4.8, 7.5, 10.5] : [6, 10, 14];
       this.F.forEach((f, i) => { f.Q.value = q[i]; });
     }
 
@@ -232,7 +232,7 @@ const SYNTH = (() => {
       } else {
         this._formants(VOWELS[id] || VOWELS.a, t0, tc);
       }
-      if (this.texture === "warm") {
+      if (this.texture !== "classic") {
         const length = t1 - t0;
         this.voice.gain.setTargetAtTime(amp * 0.94, t0, 0.016);
         if (length >= 0.14) {
@@ -244,6 +244,20 @@ const SYNTH = (() => {
         this.asp.gain.setTargetAtTime(0, t0, 0.01);
       }
       this.fricGain.gain.setTargetAtTime(0, t0, 0.01);
+    }
+    _sampleVowel(id, t, dur, notes, amp) {
+      if (this.texture !== "sampled") return false;
+      const rendered = SAMPLEVOICE.render(id, dur, notes, t, amp);
+      if (!rendered) return false;
+      const b = this.ctx.createBuffer(1, rendered.out.length, rendered.sr);
+      b.getChannelData(0).set(rendered.out);
+      const src = this.ctx.createBufferSource();
+      src.buffer = b; src.connect(this.out);
+      for (const p of [this.voice.gain, this.fricGain.gain, this.asp.gain]) p.setTargetAtTime(0, t, .005);
+      src.start(t); src.stop(t + dur);
+      this.live.push(src);
+      src.onended = () => { const i = this.live.indexOf(src); if (i >= 0) this.live.splice(i, 1); };
+      return true;
     }
     _cons(id, t0, dur, nextVowel) {
       const s = CONS[id];
@@ -381,8 +395,9 @@ const SYNTH = (() => {
       const sung = seg.all || seg.notes;
       let firstF = (sung.find((n) => n.f) || {}).f || 0;
       if (firstF) fr.setTargetAtTime(firstF, t0 - 0.01, 0.012);
-      const mutes = [];
+      const mutes = [], scoredNotes = [], sampleWindows = [];
       for (const n of sung) {
+        scoredNotes.push({ f: n.f, start: t, end: t + n.dur });
         if (n.f) {
           fr.setTargetAtTime(n.f, t, 0.022);
           this.vibDepth.gain.setTargetAtTime(0, t, 0.01);
@@ -395,12 +410,16 @@ const SYNTH = (() => {
       const nextV = (i) => { for (let j = i + 1; j < steps.length; j++) if (steps[j].v) return steps[j].v; return seg.vowel || "a"; };
       steps.forEach((x, i) => {
         if (x.c) this._cons(x.c, t, x.d, nextV(i));
-        else this._vowel(x.v, t, t + x.d, x.main ? amp : amp * 0.8);
+        else {
+          const gain = x.main ? amp : amp * 0.8;
+          if (this._sampleVowel(x.v, t, x.d, scoredNotes, gain)) sampleWindows.push([t,t+x.d]);
+          else this._vowel(x.v, t, t + x.d, gain);
+        }
         t += x.d;
       });
       const lastStep = steps[steps.length - 1];
       if (lastStep && lastStep.c) { this.fricGain.gain.setTargetAtTime(0, t1, 0.012); this.asp.gain.setTargetAtTime(0, t1, 0.012); }
-      for (const [a, b] of mutes) { this.voice.gain.setTargetAtTime(0, a, 0.01); this.voice.gain.setTargetAtTime(amp, b, 0.01); }
+      for (const [a, b] of mutes) { this.voice.gain.setTargetAtTime(0, a, 0.01); if (!sampleWindows.some(([lo,hi]) => b >= lo && b < hi)) this.voice.gain.setTargetAtTime(amp, b, 0.01); }
       return t1;
     }
 
