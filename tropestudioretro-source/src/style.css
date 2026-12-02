@@ -512,6 +512,33 @@ h3 {
   color: #0000bb;
   margin-inline-end: 7px;
 }
+.translit-icon {
+  font: bold 13px Tahoma, Arial, sans-serif;
+}
+.word.transliterated {
+  vertical-align: top;
+}
+.transliteration {
+  display: block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: clamp(11px, 0.4em, 16px);
+  font-weight: normal;
+  line-height: 1.4;
+  text-align: center;
+  color: #444;
+  padding-bottom: 3px;
+}
+.transliteration b {
+  font-weight: bold;
+  color: #111;
+}
+.with-transliteration .hebrew-line {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  row-gap: 0.2em;
+}
 .phrase-colors .group0 {
   background: var(--group0);
 }
@@ -558,7 +585,7 @@ h3 {
 }
 .tikkun-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 22px;
 }
 .tikkun-row > .pointed {
@@ -1065,6 +1092,50 @@ h3 {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+.audio-export-dialog {
+  width: min(620px, calc(100vw - 24px));
+}
+.audio-export,
+.export-fields,
+.export-fields fieldset,
+.export-result {
+  display: grid;
+  gap: 10px;
+}
+.audio-export p {
+  margin: 0;
+}
+.export-fields .field {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+}
+.export-fields select {
+  width: 100%;
+  min-width: 0;
+}
+.audio-export > .default {
+  justify-self: start;
+}
+.audio-export progress,
+.export-result audio {
+  width: 100%;
+}
+.export-result small {
+  overflow-wrap: anywhere;
+}
+.download-wav {
+  justify-self: start;
+  background: var(--face);
+  border: 2px outset white;
+  padding: 6px 12px;
+  color: #000080;
+}
+@media (max-width: 480px) {
+  .export-fields .field {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
 .loading {
   display: grid;
   place-items: center;
@@ -1402,6 +1473,11 @@ h3 {
   .print-page .word {
     line-height: 1.25;
     padding: 0 1px;
+  }
+  .print-page .transliteration {
+    font-size: 8px;
+    line-height: 1.2;
+    padding-bottom: 2px;
   }
   .print-page .reading-heading {
     margin-bottom: 8px;

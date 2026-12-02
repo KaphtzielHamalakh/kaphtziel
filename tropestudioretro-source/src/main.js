@@ -34,9 +34,11 @@ import {
 } from "./model.js";
 import { createDialogs } from "./dialogs.js";
 import { createTutorials } from "./tutorials.js";
+import { openAudioExport } from "./audio-export-dialog.js";
 
 const defaults = {
   view: "modern",
+  translit: false,
   groups: false,
   symbols: true,
   special: true,
@@ -124,11 +126,11 @@ function update(key, value) {
     S.verses.forEach(phraseGroups);
     renderDocument();
   }
-  if (["view", "groups", "symbols", "special", "fontSize"].includes(key))
+  if (["view", "translit", "groups", "symbols", "special", "fontSize"].includes(key))
     renderDocument();
   if (
     was &&
-    !["view", "groups", "symbols", "special", "fontSize"].includes(key)
+    !["view", "translit", "groups", "symbols", "special", "fontSize"].includes(key)
   )
     play(S.playMode, { vi: S.vi, ui: S.ui });
   else showCurrent();
@@ -326,6 +328,7 @@ function frame() {
         ["Open…", D.open, "Ctrl+O"],
         ["Open calendar…", D.calendar],
         ["Open tutorial…", D.tutorial],
+        ["Export audio…", () => openAudioExport(S, stop)],
         ["Print…", D.print, "Ctrl+P"],
         ["Customize…", D.customize],
         ["Kaphtziel website", () => location.assign("/")],
@@ -342,6 +345,7 @@ function frame() {
         ["Modern", () => setView("modern")],
         ["STaM", () => setView("stam")],
         ["Tikkun", () => setView("tikkun")],
+        ["Transliteration", () => toggleDisplay("translit"), null, () => S.translit],
         ["Phrase highlights", () => toggleDisplay("groups"), null, () => S.groups],
         ["Colored trope symbols", () => toggleDisplay("symbols"), null, () => S.symbols],
         ["Underline special melodies", () => toggleDisplay("special"), null, () => S.special],
@@ -395,6 +399,12 @@ function frame() {
         ),
       ),
       h("span", { class: "separator" }),
+      ib(
+        "Display transliteration",
+        h("span", { class: "translit-icon" }, "abc"),
+        () => toggleDisplay("translit"),
+        { "data-toggle": "translit", "aria-pressed": S.translit },
+      ),
       ib(
         "Display color codes for trope groups",
         "▧",
@@ -753,6 +763,21 @@ function wordButton(vi, ui, stam = false, hide = false) {
           )
         : pointedText(U),
   );
+  if (S.translit && !hide) {
+    const pronunciation = h("span", {
+      class: "transliteration",
+      lang: "he-Latn",
+      dir: "ltr",
+    });
+    U.translit.forEach((syllable, i) => {
+      if (i) pronunciation.append("-");
+      const text = syllable.pre.concat([syllable.text]).join("-");
+      pronunciation.append(syllable.stress ? h("b", {}, text) : text);
+    });
+    b.classList.add("transliterated");
+    b.setAttribute("aria-label", `${b.getAttribute("aria-label")} · ${pronunciation.textContent}`);
+    b.append(pronunciation);
+  }
   return b;
 }
 function renderDocument() {
@@ -761,8 +786,10 @@ function renderDocument() {
     return;
   }
   if (!S.reading) return;
-  const perLine = innerWidth <= 540 ? (S.view === "tikkun" ? 3 : 4) : 7,
-    panelWords = perLine * 42;
+  const perLine = S.translit && S.view === "tikkun"
+      ? Math.max(1, Math.min(3, Math.floor(innerWidth / 360)))
+      : innerWidth <= 540 ? (S.view === "tikkun" ? 3 : 4) : 7,
+    panelWords = perLine * (S.translit ? 21 : 42);
   const flat = S.verses.flatMap((v, vi) =>
     v.units.map((_, ui) => ({ vi, ui })),
   );
@@ -774,7 +801,7 @@ function renderDocument() {
   doc.append(heading(), text);
   for (let start = 0; start < flat.length; start += panelWords) {
     const panel = h("section", {
-      class: "scroll-panel",
+      class: `scroll-panel${S.translit ? " with-transliteration" : ""}`,
       "aria-label": "Scroll panel " + (start / panelWords + 1),
     });
     const end = Math.min(flat.length, start + panelWords);

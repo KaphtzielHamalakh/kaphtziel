@@ -19,11 +19,13 @@ Run those commands from `tropestudioretro-source/`. Vite writes only `../tropest
 - Beveled resizable window; drag toolbar grips to reorder, double-click to undock, and use the return button to dock. Desktop maximize/minimize controls and a responsive layout for narrow screens.
 - Reading catalog, year-sensitive combined parshiyot, Israel/Diaspora calendar with separate Gregorian and Hebrew month navigation, triennial options, holidays and five megillot.
 - Custom named readings saved locally, with eight Torah sections or four Haftarah/Megillah sections, validated book/chapter/verse ranges, editing and deletion.
-- Modern, STaM and Tikkun; click-to-select, double-click/Enter-to-chant, phrase backgrounds, independently colored trope glyphs, small shva nach/qamatz qatan marks, special-passage underlines and 42-line study panels.
+- Modern, STaM and Tikkun; click-to-select, double-click/Enter-to-chant, phrase backgrounds, independently colored trope glyphs, small shva nach/qamatz qatan marks, special-passage underlines and paged study panels.
+- Optional full-passage transliteration beneath each word via View → Transliteration or the abc toolbar button. Uses the selected accent, bolds stressed syllables, persists between visits, and appears in printed readings and revealed tutorial examples. Recall answers stay hidden until revealed.
 - Current-verse English translation, trope names and notation/transliteration; play from cursor, to verse end, by phrase or word, repeat and stop.
 - All 53 supplied melody systems and seven accents. Pitch/range, speed and volume controls, elision, and main/secondary melody selection for the catalog's Haftarah/Eichah combination.
 - Five original tutorial courses, 165 steps, original illustrations and recall exercises that reveal and sing the full trope names. Source exercise files contain both wrapped lines and omitted separators; the parser handles these explicitly.
 - Seven customizable colors, local preferences and print range/odd/even/copies/orientation. The browser print dialog selects the actual printer or PDF destination.
+- File → Export audio creates a 44.1 kHz, 16-bit mono WAV for a selected verse range, with melody, accent, voice range, pitch, speed, volume and phrase smoothing. Preview before downloading. Export settings do not alter the open reading. Rendering uses the existing singer and recorded consonants, works verse by verse, supports cancellation and limits each file to 30 minutes.
 
 ## Engine and data
 
@@ -41,6 +43,6 @@ node scripts/glyph-input.mjs | python3 scripts/build-hebrew-glyphs.py
 
 Settings and custom readings use the `trope-studio-retro-v1.` localStorage namespace. No account, backend, microphone or analytics is required. Reading data loads from this application's own folder.
 
-Study panel breaks are 42 displayed study lines; they do not claim to match a particular handwritten scroll. Special-passage underlines identify study passages; the supplied Mac engine's melody-selection rules are retained. Underlined passages do not guarantee every historical special-case melody has been reconstructed. The browser's print margins/paper size can affect pagination. Local custom readings do not sync between devices.
+Study panel breaks are 42 displayed study lines, or 21 with transliteration to accommodate the additional text; they do not claim to match a particular handwritten scroll. Special-passage underlines identify study passages; the supplied Mac engine's melody-selection rules are retained. Underlined passages do not guarantee every historical special-case melody has been reconstructed. The browser's print margins/paper size can affect pagination. Local custom readings do not sync between devices.
 
 See `public/LICENSES.md` and the retained notices for source credits.

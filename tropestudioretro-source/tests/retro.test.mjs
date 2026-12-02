@@ -11,6 +11,7 @@ for(const name of ['data/core','data/fric','js/hebrew','js/melody','js/synth','j
 for(const name of fs.readdirSync(new URL('../public/data/text/',import.meta.url)))
  vm.runInThisContext(fs.readFileSync(new URL('../public/data/text/'+name,import.meta.url),'utf8'));
 const m=await import('../src/model.js');
+const audioExport=await import('../src/audio-export.js');
 const settings={system:TT_SYSTEMS[0],dialect:'U.S. Sephardi',tempo:100,transpose:0,octave:-12,elision:true};
 function passage(book,c,v){const verses=[{book,ch:c,v,words:TT_TEXT[book][c-1][v-1],flags:{}}];PLAYER.analyse(verses,settings);verses.forEach(m.phraseGroups);return verses;}
 
@@ -87,4 +88,50 @@ test('all recall exercises provide the paired trope names for reveal and singing
 test('Mac 4.5 voice, phonetics and recordings are preserved exactly',()=>{
  const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
  for(const name of ['js/hebrew.js','js/melody.js','js/synth.js','js/player.js','data/core.js','data/fric.js'])assert.equal(hash(new URL('../public/'+name,import.meta.url)),hash(new URL('../../tropestudio1/'+name,import.meta.url)),name);
+});
+
+const exportOptions={from:0,to:0,system:TT_SYSTEMS[0],aux:null,dialect:'U.S. Sephardi',range:'Tenor',pitch:0,speed:5,volume:7,elision:true};
+test('audio export honors verse boundaries and style without changing the reading',()=>{
+ const verses=[...passage('GEN',6,9),...passage('GEN',6,10),...passage('GEN',6,11)];
+ const before=JSON.stringify(verses);
+ const plan=audioExport.prepareAudioExport(verses,{...exportOptions,from:1,to:2});
+ assert.equal(plan.chunks.length,2);
+ assert.deepEqual(plan.chunks.map(c=>c.label),['Genesis 6:10','Genesis 6:11']);
+ assert.ok(plan.chunks.every(c=>c.events.filter(i=>i.seg).every(i=>i.t-c.start>=0.01)));
+ assert.equal(plan.frames,plan.chunks.reduce((n,c)=>n+c.frames,0));
+ assert.equal(plan.duration,plan.frames/audioExport.SAMPLE_RATE);
+ assert.equal(JSON.stringify(verses),before);
+ const first=audioExport.prepareAudioExport(verses,exportOptions);
+ const shifted=audioExport.prepareAudioExport(verses,{...exportOptions,pitch:12});
+ const frequency=p=>p.chunks[0].events.find(i=>i.seg).seg.all.find(n=>n.f).f;
+ assert.ok(Math.abs(frequency(shifted)/frequency(first)-2)<1e-9);
+ const slow=audioExport.prepareAudioExport(verses,{...exportOptions,speed:1});
+ assert.ok(slow.duration>first.duration);
+ assert.match(plan.filename,/GEN-6-10-to-GEN-6-11-.*\.wav$/);
+ assert.throws(()=>audioExport.prepareAudioExport(verses,{...exportOptions,from:2,to:0}),/start verse/);
+ assert.throws(()=>audioExport.prepareAudioExport(verses,{...exportOptions,to:3}),/start verse/);
+ assert.throws(()=>audioExport.prepareAudioExport(verses,{...exportOptions,speed:0}),/speed/);
+});
+test('audio export retains the secondary melody when exporting only an interior verse',()=>{
+ const verses=[...passage('GEN',6,9),...passage('GEN',6,10),...passage('GEN',6,11)];
+ const aux=TT_SYSTEMS.find(s=>s.type==='Eichah');
+ const mixed=audioExport.prepareAudioExport(verses,{...exportOptions,from:1,to:1,aux});
+ const direct=audioExport.prepareAudioExport([verses[1]],{...exportOptions,system:aux});
+ assert.deepEqual(mixed.chunks[0].events,direct.chunks[0].events);
+});
+test('WAV encoding writes a valid mono PCM header and clips samples safely',async()=>{
+ const samples=Float32Array.from([-2,-1,-0.5,0,0.5,1,2,NaN]);
+ const bytes=audioExport.pcm16(samples),header=audioExport.wavHeader(samples.length);
+ const data=new DataView(bytes.buffer),view=new DataView(header.buffer);
+ assert.equal(new TextDecoder().decode(header.slice(0,4)),'RIFF');
+ assert.equal(new TextDecoder().decode(header.slice(8,12)),'WAVE');
+ assert.equal(view.getUint32(4,true),36+bytes.length);
+ assert.equal(view.getUint16(20,true),1);
+ assert.equal(view.getUint16(22,true),1);
+ assert.equal(view.getUint32(24,true),44100);
+ assert.equal(view.getUint16(34,true),16);
+ assert.equal(view.getUint32(40,true),bytes.length);
+ assert.deepEqual(Array.from({length:samples.length},(_,i)=>data.getInt16(i*2,true)),[-32768,-32768,-16384,0,16384,32767,32767,0]);
+ const controller=new AbortController();controller.abort();
+ await assert.rejects(audioExport.renderWavExport({}, {signal:controller.signal}),{name:'AbortError'});
 });
