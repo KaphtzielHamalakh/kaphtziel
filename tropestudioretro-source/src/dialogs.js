@@ -34,6 +34,7 @@ import {
   eventsForDate,
   optionsFor,
   getName,
+  applyLegacyOverrides,
 } from "./model.js";
 import { decodeLegacyWord } from "./legacy.js";
 
@@ -1262,6 +1263,7 @@ export function createDialogs(api) {
           (id === "SILLUQ" ? TT_NAMES[sys.encoding]?.SOF_PASUK : null);
         const raw = entry ? decodeLegacyWord(entry[1]).text : "";
         const unit = raw ? HEB.verseUnits([raw])[0] : null;
+        if (unit && entry) applyLegacyOverrides(unit, entry[1]);
         let an = unit ? HEB.analyzeUnit(unit, false, S.dialect) : null;
         const notes = MELODY.choose(sys, id, null)?.notes || [];
         if (!notes.length) return;

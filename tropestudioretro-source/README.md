@@ -29,6 +29,8 @@ Run those commands from `tropestudioretro-source/`. Vite writes only `../tropest
 
 `public/js/{hebrew,melody,synth,player,notation}.js`, `public/data/core.js`, `public/data/fric.js`, biblical text and Noto Serif Hebrew come from the supplied Mac 4.5 app, via the existing `tropestudio1/` edition. Voice and phonetic files remain byte-identical. The formant voice includes the Mac app's recorded fricatives; this edition does not introduce a DECtalk/WASM dependency.
 
+The Retro lesson adapter also preserves explicit shva/qamatz override tags from the original trope-name encoding, so names such as Mercha retain their silent shva.
+
 Tutorials, original fonts, illustrations and translations come from `tropestudio-source/public`. Illustrations were converted losslessly from BMP to PNG. Supplementary verse files use the Mac book codes JUD/SOS/QOH in place of the earlier JDG/SNG/ECC aliases. One catalog typo, Genesis 33:21 at the start of Vayishlach's fifth aliyah, is normalized to the next existing verse, Genesis 34:1, in the Retro adapter; `core.js` is untouched.
 
 Colored combining marks use the original Noto font's shaped glyph outlines so browser text shaping cannot paint an entire cluster with the letter's color. The checked-in `src/hebrew-glyphs.json` contains outlines and HarfBuzz positions. To regenerate it, install `fonttools==4.60.1` and `uharfbuzz==0.52.0`, then run:

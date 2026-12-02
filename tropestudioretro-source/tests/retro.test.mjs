@@ -44,6 +44,17 @@ test('hard kaf remains distinct from soft kaf and chet',()=>{
  assert.equal(analyses[1].syllables[0].onset[0],'Chaf');
  assert.equal(analyses[2].syllables[0].onset[0],'Chet');
 });
+test('tutorial names preserve explicit silent-shva overrides',()=>{
+ const names=Object.entries(TT_NAMES[TT_SYSTEMS[0].encoding]).map(([id,v])=>({id,hebrew_translit:v[1]}));
+ const decoded=legacyWords('%HEB_VALUE_MERCHA% %HEB_VALUE_TIPCHA%',names);
+ const verses=[{book:'TUT',ch:1,v:1,words:decoded.map(w=>w.text),legacyWords:decoded.map(w=>w.legacy),flags:{}}];
+ for(const dialect of Object.keys(TT_PHONEMES)){
+  m.analyseVerses(verses,{...settings,dialect});
+  assert.equal(verses[0].units[0].an.syllables.length,2,dialect);
+  assert.ok(verses[0].units[0].an.syllables[0].coda.some(c=>c.c==='Resh'));
+  assert.ok(verses[0].units[1].an.syllables[0].coda.some(c=>c.c==='Peh'));
+ }
+});
 test('word, phrase and verse playback stop at the requested boundary',()=>{
  const verses=passage('GEN',6,9);verses.push(...passage('GEN',6,10));
  const timeline=mode=>m.makeTimeline(verses,settings,{vi:0,ui:0},mode,()=>settings.system);

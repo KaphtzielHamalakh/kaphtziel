@@ -148,6 +148,45 @@ export async function versesFor(sections, type) {
 }
 export const tropeId = (U) =>
   U.an.events.filter((e) => e.id && !e.pause).at(-1)?.id || "";
+
+// The old lesson encoding includes explicit shva/qamatz decisions (]- and ]+).
+// Carry these onto the Mac parser's letter records before reanalysing a name.
+export function applyLegacyOverrides(unit, raw = '') {
+  if (!/[\[\]]/.test(raw)) return false;
+  const letters = [];
+  for (let i = 0; i < raw.length; i++) {
+    const char = raw[i];
+    if (')BGDHWZX+YKLMNSC(PQR&$T'.includes(char)) letters.push({cons: char, override: ''});
+    else if (char === ']' && letters.length) {
+      const tag = raw[++i];
+      if (tag === '-' || tag === '+') letters.at(-1).override = tag;
+    } else if (char === '[' && letters.length) letters.at(-1).override = '+';
+  }
+  const parsed = unit.words.flatMap(word => word.letters.filter(letter => !letter.virtual));
+  if (parsed.length !== letters.length || parsed.some((letter, i) => letter.cons !== letters[i].cons)) return false;
+  let changed = false;
+  parsed.forEach((letter, i) => {
+    if (letters[i].override) { letter.override = letters[i].override; changed = true; }
+  });
+  return changed;
+}
+
+export function analyseVerses(verses, settings) {
+  PLAYER.analyse(verses, settings);
+  const table = TT_PHONEMES[settings.dialect];
+  for (const verse of verses) {
+    verse.units.forEach((unit, i) => {
+      if (!applyLegacyOverrides(unit.unit, verse.legacyWords?.[i])) return;
+      const previous = unit.an.events;
+      const analysis = HEB.analyzeUnit(unit.unit, i === verse.units.length - 1, settings.dialect);
+      analysis.events = analysis.events.map((event, j) => ({...previous[j], ...event, monosyllabic: analysis.syllables.length === 1}));
+      unit.an = analysis;
+      unit.translit = HEB.translitUnit(analysis, table, new Set(analysis.events.filter(e => e.id && !e.pause).map(e => e.syl)));
+    });
+  }
+  MELODY.annotate(verses.flatMap(verse => verse.units.flatMap(unit => unit.an.events)));
+  return verses;
+}
 export function phraseGroups(verse) {
   let group = "SILLUQ";
   for (let i = verse.units.length - 1; i >= 0; i--) {

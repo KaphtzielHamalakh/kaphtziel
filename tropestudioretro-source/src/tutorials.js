@@ -78,7 +78,8 @@ export function createTutorials(api) {
         hebrew_translit: v[1],
       }));
     const raw = t.groups[t.example] || "",
-      words = legacyWords(raw, names, S.system).map((w) => w.text);
+      decoded = legacyWords(raw, names, S.system),
+      words = decoded.map((w) => w.text);
     setVerses(
       words.length
         ? [
@@ -87,6 +88,7 @@ export function createTutorials(api) {
               ch: 1,
               v: 1,
               words,
+              legacyWords: decoded.map(w => w.legacy),
               translation: t.lesson.name,
               flags: {},
             },

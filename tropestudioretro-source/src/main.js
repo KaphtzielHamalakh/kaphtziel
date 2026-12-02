@@ -30,6 +30,7 @@ import {
   getName,
   RANGE,
   DEFAULT_COLORS,
+  analyseVerses,
 } from "./model.js";
 import { createDialogs } from "./dialogs.js";
 import { createTutorials } from "./tutorials.js";
@@ -119,7 +120,7 @@ function update(key, value) {
     return;
   }
   if (key === "dialect") {
-    PLAYER.analyse(S.verses, settings());
+    analyseVerses(S.verses, settings());
     S.verses.forEach(phraseGroups);
     renderDocument();
   }
@@ -601,7 +602,7 @@ function setVerses(verses) {
   S.verses = verses;
   S.vi = 0;
   S.ui = 0;
-  PLAYER.analyse(verses, settings());
+  analyseVerses(verses, settings());
   verses.forEach(phraseGroups);
 }
 async function openReading(index = 17, option = 0, section = 0, custom = null) {
