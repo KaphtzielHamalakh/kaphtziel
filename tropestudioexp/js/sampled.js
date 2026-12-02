@@ -71,5 +71,18 @@ const SAMPLEVOICE = (() => {
     }
     return { sr, out };
   }
-  return { render, available: !!(bank && bank.vowels && Object.keys(bank.vowels).length) };
+  const consonants = typeof window === "undefined" ? null : window.TT_CONSONANT_BANK;
+  const transients = new Map();
+  function transient(ctx, id) {
+    if (!consonants || !Object.hasOwn(consonants.consonants, id)) return null;
+    if (transients.has(id) && transients.get(id).ctx === ctx) return transients.get(id).buffer;
+    const raw = atob(consonants.consonants[id]);
+    const buffer = ctx.createBuffer(1, raw.length / 2, consonants.sr), pcm = buffer.getChannelData(0);
+    for (let i = 0; i < pcm.length; i++) {
+      const value = raw.charCodeAt(i * 2) | raw.charCodeAt(i * 2 + 1) << 8;
+      pcm[i] = (value << 16 >> 16) / 32768;
+    }
+    transients.set(id, { ctx, buffer }); return buffer;
+  }
+  return { render, transient, available: !!(bank && bank.vowels && Object.keys(bank.vowels).length) };
 })();
