@@ -46,7 +46,8 @@
       <h3>Chanting</h3>
       <label>Tradition<select id="selSystem"></select></label>
       <label>Pronunciation<select id="selDialect"></select></label>
-      <label>Voice texture<select id="selVoiceTexture"><option value="classic">Classic</option><option value="warm" selected>Warmer (experimental)</option><option value="sampled">Itamar · sampled Hebrew vowels (preview)</option></select></label>
+      <label>Voice texture<select id="selVoiceTexture"><option value="classic">Classic</option><option value="warm" selected>Warmer (experimental)</option><option value="sampled">Itamar · sampled Hebrew (preview)</option></select></label>
+      <p class="muted">The Itamar preview uses ElevenLabs Hebrew samples for five vowels and selected consonants. Other sounds use the existing voice. The chosen melody and pronunciation rules stay the same.</p>
     </section>
 
     <section class="panel">
@@ -151,8 +152,9 @@
 <script src="js/hebrew.js?v=45"></script>
 <script src="js/melody.js?v=45"></script>
 <script src="data/itamar-vowels.js?v=1"></script>
-<script src="js/sampled.js?v=1"></script>
-<script src="js/synth.js?v=45-sampled1"></script>
+<script src="data/itamar-consonants.js?v=1"></script>
+<script src="js/sampled.js?v=2"></script>
+<script src="js/synth.js?v=45-sampled2"></script>
 <script src="js/notation.js?v=45"></script>
 <script src="js/player.js?v=45-voice1"></script>
 <script src="js/app.js?v=45-sampled1"></script>
