@@ -262,6 +262,22 @@ const SYNTH = (() => {
     _cons(id, t0, dur, nextVowel) {
       const s = CONS[id];
       if (!s) return;
+      const clip = this.texture === "sampled" && SAMPLEVOICE.transient(this.ctx, id);
+      if (clip && dur >= .018) {
+        const src = this.ctx.createBufferSource(), g = this.ctx.createGain();
+        src.buffer = clip; src.connect(g); g.connect(this.out);
+        const play = Math.min(dur, clip.duration), fade = Math.min(.008, play / 4);
+        g.gain.setValueAtTime(0, t0);
+        g.gain.linearRampToValueAtTime(1.55, t0 + fade);
+        g.gain.setValueAtTime(1.55, t0 + play - fade);
+        g.gain.linearRampToValueAtTime(0, t0 + play);
+        const offset = id === "ts" ? 0 : (clip.duration - play) / 2;
+        for (const p of [this.voice.gain, this.fricGain.gain, this.asp.gain]) p.setTargetAtTime(0, t0, .006);
+        src.start(t0, offset, play);
+        this.live.push(src);
+        src.onended = () => { const i = this.live.indexOf(src); if (i >= 0) this.live.splice(i, 1); };
+        return;
+      }
       const v = this.voice.gain, n = this.fricGain.gain, a = this.asp.gain;
       const nv = VOWELS[(DIPH[nextVowel] || [nextVowel])[0]] || VOWELS.a;
       if (FRIC[id] && (s.kind === "fric" || s.kind === "gutt")) {
