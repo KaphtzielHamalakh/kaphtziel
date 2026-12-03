@@ -1,0 +1,9 @@
+Trope Studio uses the LAME MP3 encoder (https://lame.sourceforge.io/) via
+lamejs by Alex Zhukov and contributors, distributed separately and unmodified
+as the @breezystack/lamejs 1.2.7 IIFE build. Licensed under LGPL-3.0; see
+LGPL-3.0.txt and GPL-3.0.txt in this folder.
+
+Corresponding source and build scripts for this exact version:
+https://github.com/shijinyu/lamejs/tree/1fb0ef5fa177413107e2e107d054a9b994e3f79c
+
+The separate script can be replaced with a compatible modified build.

@@ -25,7 +25,7 @@ Run those commands from `tropestudioretro-source/`. Vite writes only `../tropest
 - All 53 supplied melody systems and seven accents. Pitch/range, speed and volume controls, elision, and main/secondary melody selection for the catalog's Haftarah/Eichah combination.
 - Five original tutorial courses, 165 steps, original illustrations and recall exercises that reveal and sing the full trope names. Source exercise files contain both wrapped lines and omitted separators; the parser handles these explicitly.
 - Seven customizable colors, local preferences and print range/odd/even/copies/orientation. The browser print dialog selects the actual printer or PDF destination.
-- File → Export audio creates a 44.1 kHz, 16-bit mono WAV for a selected verse range, with melody, accent, voice range, pitch, speed, volume and phrase smoothing. Preview before downloading. Export settings do not alter the open reading. Rendering uses the existing singer and recorded consonants, works verse by verse, supports cancellation and limits each file to 30 minutes.
+- File → Export audio creates a 44.1 kHz mono file (16-bit WAV or 96 kbps MP3) for a selected verse range, with melody, accent, voice range, pitch, speed, volume and phrase smoothing. Preview before downloading. Export settings do not alter the open reading. Rendering uses the existing singer and recorded consonants, works verse by verse, supports cancellation and limits each file to 30 minutes.
 
 ## Engine and data
 

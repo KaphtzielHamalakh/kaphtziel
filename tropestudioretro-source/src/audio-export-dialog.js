@@ -1,6 +1,6 @@
 import { h, button, field, select, number, check, box, dialog, message } from "./ui.js";
 import { SYSTEMS, RANGE } from "./model.js";
-import { prepareAudioExport, renderWavExport, verseLabel } from "./audio-export.js";
+import { prepareAudioExport, renderWavExport, renderMp3Export, verseLabel } from "./audio-export.js";
 
 export function openAudioExport(S, stop) {
   if (!S.verses.length) {
@@ -11,7 +11,7 @@ export function openAudioExport(S, stop) {
   const options = {
     from: 0, to: S.verses.length - 1, system: S.system, aux: S.aux,
     dialect: S.dialect, range: S.range, pitch: S.pitch, speed: S.speed,
-    volume: S.volume, elision: S.elision,
+    volume: S.volume, elision: S.elision, format: "wav",
   };
   const controller = new AbortController();
   let url = null, busy = false;
@@ -20,9 +20,13 @@ export function openAudioExport(S, stop) {
     url = null;
     result.replaceChildren();
     progress.hidden = true;
-    status.textContent = "Choose a verse range and style, then create your WAV file.";
+    status.textContent = "Choose a verse range, style and audio format.";
   };
-  const changed = (key, value) => { options[key] = value; resetResult(); };
+  const changed = (key, value) => {
+    options[key] = value;
+    resetResult();
+    start.textContent = `Create ${options.format.toUpperCase()}`;
+  };
   const verses = S.verses.map((v, i) => ({ value: i, label: verseLabel(v) }));
   const from = select(verses, options.from, v => changed("from", +v), { "aria-label": "Start verse" });
   const to = select(verses, options.to, v => changed("to", +v), { "aria-label": "End verse" });
@@ -39,6 +43,7 @@ export function openAudioExport(S, stop) {
         button("All verses", () => { options.from = 0; options.to = S.verses.length - 1; from.value = "0"; to.value = String(options.to); resetResult(); }),
       ),
     ),
+    field("Audio format:", select([{ value: "wav", label: "WAV" }, { value: "mp3", label: "MP3" }], options.format, v => changed("format", v), { "aria-label": "Audio format" })),
     box("Style",
       melodySelect(options.system, "system", S.aux ? `${S.system.type} melody` : "Melody"),
       S.aux ? melodySelect(options.aux, "aux", `${S.aux.type} melody`) : null,
@@ -63,7 +68,9 @@ export function openAudioExport(S, stop) {
       start.disabled = true;
       inputs.querySelectorAll("input, select, button").forEach(e => e.disabled = true);
       progress.hidden = false;
-      const blob = await renderWavExport(plan, {
+      const mp3 = options.format === "mp3";
+      const filename = mp3 ? plan.filename.replace(/\.wav$/, ".mp3") : plan.filename;
+      const blob = await (mp3 ? renderMp3Export : renderWavExport)(plan, {
         signal: controller.signal,
         onProgress: (done, total, label) => {
           progress.max = total; progress.value = done;
@@ -76,8 +83,8 @@ export function openAudioExport(S, stop) {
       status.textContent = `Ready · ${Math.floor(duration / 60)}:${String(duration % 60).padStart(2, "0")} · ${(blob.size / 1048576).toFixed(1)} MB`;
       result.append(
         h("audio", { controls: true, src: url, "aria-label": "Exported reading preview" }),
-        h("a", { href: url, download: plan.filename, class: "download-wav" }, "Download WAV"),
-        h("small", {}, plan.filename),
+        h("a", { href: url, download: filename, class: "download-wav" }, `Download ${options.format.toUpperCase()}`),
+        h("small", {}, filename),
       );
     } catch (error) {
       if (error.name !== "AbortError") status.textContent = error.message || "Audio export failed. Try a shorter verse range.";
@@ -90,7 +97,7 @@ export function openAudioExport(S, stop) {
   }, { class: "default" });
   const d = dialog("Export audio", h("div", { class: "audio-export" },
     inputs,
-    h("p", { class: "note" }, "WAV audio · 44.1 kHz · Open a different reading from File → Open to export its verses."),
+    h("p", { class: "note" }, "WAV or MP3 · 44.1 kHz · Open a different reading from File → Open to export its verses."),
     start, progress, status, result,
   ), [{ text: "Close / Cancel", action: close => close() }], "audio-export-dialog");
   d.node.addEventListener("close", () => {
@@ -99,3 +106,4 @@ export function openAudioExport(S, stop) {
     if (url) URL.revokeObjectURL(url);
   });
 }
+

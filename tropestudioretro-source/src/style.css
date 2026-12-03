@@ -491,7 +491,7 @@ h3 {
   outline-offset: -1px;
 }
 .word.current {
-  background: #c0c0c0 !important;
+  background: var(--phrase-color, #c0c0c0) !important;
   border: 1px solid #555;
   box-shadow: inset 1px 1px #eee;
   color: black;
@@ -540,16 +540,20 @@ h3 {
   row-gap: 0.2em;
 }
 .phrase-colors .group0 {
-  background: var(--group0);
+  --phrase-color: var(--group0);
+  background: var(--phrase-color);
 }
 .phrase-colors .group1 {
-  background: var(--group1);
+  --phrase-color: var(--group1);
+  background: var(--phrase-color);
 }
 .phrase-colors .group2 {
-  background: var(--group2);
+  --phrase-color: var(--group2);
+  background: var(--phrase-color);
 }
 .phrase-colors .group3 {
-  background: var(--group3);
+  --phrase-color: var(--group3);
+  background: var(--phrase-color);
 }
 .special-lines .special {
   text-decoration: underline;
@@ -1513,3 +1517,4 @@ h3 {
     overflow: visible;
   }
 }
+

@@ -700,17 +700,13 @@ function pointedText(U) {
   });
   return out;
 }
+function phraseColorGroup(unit) {
+  return unit.group === "ETNACHTA" ? 0 : unit.group === "SILLUQ" ? 1 : unit.group?.startsWith("ZAKEF") ? 2 : 3;
+}
 function wordButton(vi, ui, stam = false, hide = false) {
   const V = S.verses[vi],
     U = V.units[ui],
-    g =
-      U.group === "ETNACHTA"
-        ? 0
-        : U.group === "SILLUQ"
-          ? 1
-          : U.group?.startsWith("ZAKEF")
-            ? 2
-            : 3;
+    g = phraseColorGroup(U);
   const text = unitText(U);
   const b = button([], () => selectWord(vi, ui), {
     class: `word group${g}${specialVerse(V) ? " special" : ""}`,
@@ -855,8 +851,10 @@ function showCurrent() {
     b.classList.add("current");
     b.setAttribute("aria-pressed", "true");
   });
+  const tropeName = $("#trope-name");
+  tropeName.style.backgroundColor = S.groups && !S.tutorial?.hidden ? `var(--group${phraseColorGroup(U)})` : "";
   if (S.tutorial?.hidden) {
-    $("#trope-name").textContent = "RECALL";
+    tropeName.textContent = "RECALL";
     $("#syllables").textContent = "Play to reveal";
     $("#notation").replaceChildren();
     $("#translation").textContent = S.tutorial.lesson.name;
@@ -872,7 +870,7 @@ function showCurrent() {
           .map((e) => getName(e.id, sys)),
       ),
     ];
-  $("#trope-name").textContent = ids.join(" / ") || "RECITATION";
+  tropeName.textContent = ids.join(" / ") || "RECITATION";
   $("#syllables").textContent = U.translit
     .map((x) => x.pre.concat([x.text]).join("-"))
     .join(" · ");
@@ -1032,3 +1030,4 @@ S.system = chooseSystem("Torah");
 frame();
 const last = store.get("lastReading", { index: 17, option: 0, section: 0 });
 openReading(last.index, last.option, last.section);
+

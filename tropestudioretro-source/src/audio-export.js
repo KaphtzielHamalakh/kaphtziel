@@ -99,3 +99,58 @@ export async function renderWavExport(plan, { signal, onProgress = () => {} } = 
   checkCancelled(signal);
   return new Blob(parts, { type: "audio/wav" });
 }
+
+let encoderPromise;
+function loadMp3Encoder() {
+  if (window.lamejs?.Mp3Encoder) return Promise.resolve(window.lamejs.Mp3Encoder);
+  if (!encoderPromise) {
+    encoderPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = import.meta.env.BASE_URL + "js/vendor/lamejs-1.2.7.iife.js";
+      const failed = () => {
+        script.remove();
+        reject(new Error("The MP3 encoder failed to load. Try again or export WAV."));
+      };
+      script.onload = () => window.lamejs?.Mp3Encoder ? resolve(window.lamejs.Mp3Encoder) : failed();
+      script.onerror = failed;
+      document.head.append(script);
+    }).catch(error => { encoderPromise = null; throw error; });
+  }
+  return encoderPromise;
+}
+
+export async function renderMp3Export(plan, { signal, onProgress = () => {} } = {}) {
+  checkCancelled(signal);
+  const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!OfflineContext) throw new Error("Audio export is unavailable in this browser. Try a current Safari, Chrome, Edge or Firefox browser.");
+  const Encoder = await loadMp3Encoder();
+  checkCancelled(signal);
+  const encoder = new Encoder(1, SAMPLE_RATE, 96);
+  const pcm = new Int16Array(1152);
+  const parts = [];
+  let used = 0;
+  function append(bytes) {
+    if (bytes.length) parts.push(new Uint8Array(bytes));
+  }
+  for (const [i, chunk] of plan.chunks.entries()) {
+    checkCancelled(signal);
+    onProgress(i, plan.chunks.length, chunk.label);
+    const bytes = await renderChunk(chunk, plan.volume, OfflineContext);
+    checkCancelled(signal);
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    for (let at = 0; at < view.byteLength; at += 2) {
+      pcm[used++] = view.getInt16(at, true);
+      if (used === pcm.length) {
+        append(encoder.encodeBuffer(pcm));
+        used = 0;
+      }
+    }
+    onProgress(i + 1, plan.chunks.length, chunk.label);
+    await new Promise(resolve => setTimeout(resolve, 0));
+  }
+  checkCancelled(signal);
+  if (used) append(encoder.encodeBuffer(pcm.subarray(0, used)));
+  append(encoder.flush());
+  return new Blob(parts, { type: "audio/mpeg" });
+}
+
