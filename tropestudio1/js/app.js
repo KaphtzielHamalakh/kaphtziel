@@ -56,6 +56,41 @@
     verses: [], systemType: "Torah", system: null, vi: 0, ui: 0, repeat: false, tab: "read",
   };
   const T = new PLAYER.Transport();
+  const exportButton = $("#btnExportMp3"), downloadMp3 = $("#mp3Download");
+  let exporting = false, exportReady = false, mp3Url;
+  function clearMp3() {
+    if (mp3Url) URL.revokeObjectURL(mp3Url);
+    mp3Url = null;
+    downloadMp3.hidden = true;
+    downloadMp3.removeAttribute("href");
+  }
+  async function exportMp3() {
+    if (!exportReady || exporting) return;
+    clearMp3();
+    exporting = true;
+    exportButton.disabled = true;
+    exportButton.textContent = "Preparing MP3…";
+    const request = passageRequest;
+    const first = S.verses[0], last = S.verses[S.verses.length - 1];
+    const range = first.book + "-" + first.ch + "-" + first.v + "_to_" + last.book + "-" + last.ch + "-" + last.v;
+    try {
+      const blob = await MP3_EXPORT.render(S.verses, settings(), S.volume / 100, (progress) => {
+        exportButton.textContent = "Preparing MP3… " + progress + "%";
+      });
+      if (request !== passageRequest) return;
+      mp3Url = URL.createObjectURL(blob);
+      downloadMp3.href = mp3Url;
+      downloadMp3.download = "Trope-Studio-" + range + ".mp3";
+      downloadMp3.hidden = false;
+      toast("MP3 ready to download.");
+    } catch (error) {
+      toast(error.message || "Couldn’t export this reading.");
+    } finally {
+      exporting = false;
+      exportButton.disabled = !exportReady;
+      exportButton.textContent = "Export MP3";
+    }
+  }
 
   const settings = () => ({
     system: S.system, dialect: S.dialect, tempo: S.tempo, transpose: S.transpose,
@@ -179,6 +214,9 @@
   let passageRequest = 0;
   async function loadPassage() {
     const request = ++passageRequest;
+    exportReady = false;
+    exportButton.disabled = true;
+    clearMp3();
     try {
     T.stop(true); setPlayIcon(false);
     let verses, title, sub, note = "";
@@ -206,6 +244,8 @@
     $("#subtitle").textContent = sub;
     $("#note").hidden = !note; $("#note").textContent = note;
     reanalyse();
+    exportReady = S.verses.length > 0;
+    exportButton.disabled = !exportReady || exporting;
     if (S.tab === "tropes") renderLibrary();
     if (S.tab === "practice") newRound();
     } catch (error) {
@@ -242,7 +282,7 @@
         const heb = U.unit.words.map((w) => displayWord(w.raw)).join(S.show.scroll ? " " : "");
         const evs = U.an.events.filter((e) => e.id);
         const main = evs.filter((e) => !e.pause).slice(-1)[0];
-        const node = el("span", { class: "unit", role: "button", tabindex: "0", "aria-label": `${heb}, ${bookInfo(V.book).name} ${V.ch}:${V.v}`, "data-vi": vi, "data-ui": ui, title: "Click to chant · Alt/Option-click to chant from here" },
+        const node = el("span", { class: "unit", "data-trope-kind": main ? KIND(main.id) : null, role: "button", tabindex: "0", "aria-label": `${heb}, ${bookInfo(V.book).name} ${V.ch}:${V.v}`, "data-vi": vi, "data-ui": ui, title: "Click to chant · Alt/Option-click to chant from here" },
           el("span", { class: "heb" }, heb));
         if (S.show.names && !S.show.scroll) {
           node.append(el("span", { class: "tname k-" + KIND(main && main.id) }, evs.map((e) => nameOf(e.id)).join(" · ") || " "));
@@ -673,6 +713,7 @@
   function showTab(tab) {
     if (tab !== "practice") stopRecording();
     S.tab = tab;
+    $("#mp3Controls").hidden = tab !== "read";
     $$(".tab").forEach((b) => {
       const active = b.dataset.tab === tab;
       b.classList.toggle("active", active);
@@ -736,6 +777,7 @@
   $("#volume").value = S.volume;
   $("#volume").addEventListener("input", (e) => { S.volume = +e.target.value; store.set("volume", S.volume); T.setVolume(S.volume / 100); });
 
+  exportButton.addEventListener("click", exportMp3);
   $("#btnPlay").addEventListener("click", togglePlay);
   $("#btnStop").addEventListener("click", () => { T.stop(true); setPlayIcon(false); S.ui = 0; S.lastRun = null; T.onEnd(); });
   $("#btnPrev").addEventListener("click", () => step(-1));

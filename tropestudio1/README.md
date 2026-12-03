@@ -74,3 +74,17 @@ Biblical text: Westminster Leningrad Codex, via
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 Font: Noto Serif Hebrew; the supplied SIL Open Font License is preserved in
 [`fonts/OFL.txt`](fonts/OFL.txt).
+
+
+## MP3 and phrase colors
+
+Under Read & Chant, Export MP3 prepares the selected section (or Whole Reading)
+using the current melody, pronunciation, tempo, pitch, voice and volume. Select
+Download MP3 to save the result. The audio is rendered on the device; microphone
+practice recordings are unchanged.
+
+Show → Color phrases shades the Hebrew, trope names, and transliteration as a
+unit using the existing trope-category colors. Transliteration is shown when
+enabled separately.
+
+The separate MP3 encoder is LAME via lamejs; see [notices](js/vendor/NOTICE.txt).
