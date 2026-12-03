@@ -233,3 +233,60 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+/* Resizable pane dividers. Only the handles suppress touch scrolling. */
+#app {
+  --grip: 12px;
+  grid-template-columns: clamp(200px, var(--sidebar-width, 270px), 48vw) var(--grip) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+#main { grid-template-rows: minmax(0, 1fr) auto auto auto; }
+.pane-resize {
+  position: relative;
+  background: var(--side);
+  cursor: row-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pane-resize::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 34px;
+  height: 4px;
+  border-radius: 8px;
+  background: var(--muted);
+}
+.pane-resize:is(:hover, :focus-visible, .dragging)::after { background: var(--accent); }
+.pane-resize:focus-visible { z-index: 1; outline-offset: -3px; }
+#settingsResize { cursor: col-resize; }
+#settingsResize::after { width: 4px; height: 34px; }
+#notationResize { height: var(--grip); }
+#notationResize:has(+ #notation[hidden]) { display: none; }
+#notation {
+  height: var(--notation-height, auto);
+  max-height: var(--notation-max, none);
+  overflow: auto;
+  align-items: safe center;
+}
+@media (pointer: coarse) {
+  #app { --grip: 26px; }
+}
+@media (max-width: 820px) {
+  #app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+  #sidebar { grid-row: 1; }
+  #settingsResize { grid-row: 2; height: var(--grip); }
+  #main { grid-row: 3; }
+  #sidebar { height: var(--sidebar-height, auto); max-height: min(60dvh, var(--settings-max, 60dvh)); }
+  #app:has(#settingsPanels:not(.open)) #sidebar { height: auto; max-height: 60dvh; }
+  #app:has(#settingsPanels:not(.open)) #settingsResize { display: none; }
+  #settingsResize { cursor: row-resize; }
+  #settingsResize::after { width: 34px; height: 4px; }
+  #notation { max-height: var(--notation-max, 142px); }
+  #transport { max-height: 40dvh; overflow-y: auto; }
+}
+@media (max-width: 820px) and (max-height: 650px) {
+  #transport { max-height: 32dvh; }
+}

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2f5d8a">
 <link rel="canonical" href="https://kaphtziel.com/tropestudio1/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=45-web2">
+<link rel="stylesheet" href="css/style.css?v=45-web3">
 </head>
 <body>
 <div id="app">
@@ -62,6 +62,10 @@
     </section>
     </div>
   </aside>
+
+  <div id="settingsResize" class="pane-resize" role="separator" tabindex="0"
+       aria-label="Reading settings and passage" aria-controls="sidebar" aria-orientation="vertical"
+       title="Drag to resize the settings and passage panes. Double-click to reset."></div>
 
   <main id="main">
     <div class="view" id="view-read">
@@ -118,6 +122,9 @@
       </div>
     </div>
 
+    <div id="notationResize" class="pane-resize" role="separator" tabindex="0"
+         aria-label="Passage and musical notation" aria-controls="view-read" aria-orientation="horizontal"
+         title="Drag to resize the passage and notation panes. Double-click to reset."></div>
     <div id="notation" class="notation" hidden></div>
     <footer id="transport">
       <div class="tgroup">
@@ -157,5 +164,6 @@
 <script src="js/player.js?v=45"></script>
 <script src="js/mp3-export.js?v=45-web2"></script>
 <script src="js/app.js?v=45-web2"></script>
+<script src="js/pane-resize.js?v=45-web3"></script>
 </body>
 </html>
