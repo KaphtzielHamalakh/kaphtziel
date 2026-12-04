@@ -3,16 +3,17 @@ const $=id=>document.getElementById(id);
 const E=(tag,props={},txt='')=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(k==='class')e.className=v;else if(k==='hidden')e.hidden=v;else e.setAttribute(k,v)}if(txt)e.textContent=txt;return e};
 const TYPES={question:['?','Question'],surprise:['!','Surprise'],unfair:['×','Seems unfair'],repeat:['↻','Repetition'],missing:['…','Something missing']};
 const GROUPS=[
-['3 · The Big Question',[['question','My Big Question','What do you genuinely want to figure out?'],['why','Why this question stays with me','Show the listener what is strange, hard, or unresolved.']]],
-['2 · What Happens',[['story','What happens in my section','Explain just enough for someone who hasn’t read these verses. Try three or four sentences.']]],
-['4 · The Commentators',[['src1','First source: reference and explanation','Name the source, then explain what it says in your own words.'],['src2','Second source: reference and explanation','Does another reader see it differently?']]],
-['5 · What I Think',[['view','My reading','What convinces you? What still needs an answer?']]],
-['6 · Why It Matters Now',[['now','A specific moment or example','Where have you seen this question play out in real life?']]],
+['1 · Who am I?',[['identity','What makes me, me?','Think about your experiences, communities, strengths, or how you see things. What might you notice that another reader would miss?'],['care','What do I care about in the world?','Name a real issue you wish people would pay more attention to. When have you seen it up close?'],['contribution','What can I contribute?','What is one thing you, with your particular strengths or perspective, could do?']]],
+['2 · From marks to my Big Question',[['connection','What pattern or tension do I notice?','Compare two of your marks. Do they point to the same puzzle, or pull you in different directions?'],['candidate','Another question I could ask','Try a second open question. Start with why, how, or what changes when.'],['question','My Big Question','Choose the question that points to a specific detail in the Torah and leaves room for more than one answer.'],['why','Why this question stays with me','Explain how it grows out of your marked verse and why you want to explore it.']]],
+['3 · What happens in my portion',[['story','What happens in my section','Explain just enough for someone who hasn’t read these verses. Try three or four sentences.']]],
+['4 · Two commentaries',[['src1','First source in my own words','Which detail does this commentator notice? How might their reading answer your Big Question?'],['src2','Second source in my own words','Read a different commentator. What do they notice or explain differently?'],['compare','Put the two readings side by side','Where do they agree or disagree? What does one help you see that the other misses?']]],
+['5 · What I think',[['view','My reading','Which reading helps you, and where would you go further? Point to a word or detail in the verse.']]],
+['6 · Torah as medicine',[['medicine','What issue might this Torah be medicine for?','Return to an issue you care about. What insight, question, or practice from your reading might help?'],['now','A specific moment or example','Where have you seen this issue play out? Describe a moment someone listening could picture.'],['action','One thing I could do','What small step could you take? Think back to what you can uniquely contribute.']]],
 ['7 · Conclusion & Blessing',[['answer','My answer in a sentence or two','What do you want the room to take away?'],['blessing','My blessing or wish','Name a small, specific hope for yourself or the people listening.']]],
-['1 · Hook & Theme',[['hook','My opening','Start inside a story, a question, or an unexpected moment.'],['theme','Where I’m going','Tell the listener what you’ll explore in one sentence.']]],
-['8 · Thank-Yous',[['thanks','Who I want to thank, and why','One detail about each person is enough. Keep this separate from your speech.']]]
+['8 · Hook & Theme',[['hook','My opening','Start inside a story, a question, or an unexpected moment.'],['theme','Where I’m going','Tell the listener what you’ll explore in one sentence.']]],
+['9 · Thank-Yous',[['thanks','Who I want to thank, and why','One detail about each person is enough. Keep this separate from your speech.']]]
 ];
-const ORDER=['hook','theme','story','question','why','src1','src2','view','now','answer','blessing'];
+const ORDER=['hook','theme','story','question','why','src1','src2','compare','view','medicine','now','action','answer','blessing'];
 const KEY='dvar-workbench-v1';
 const COMBOS=[['Vayakhel','Pekudei'],['Tazria','Metzora'],['Acharei Mot','Kedoshim'],['Behar','Bechukotai'],['Chukat','Balak'],['Matot','Masei'],['Nitzavim','Vayelech']];
 let state={active:'',language:'en',work:{}}, roster=[], curr=null, chapter=0, view='read', draftNote=null, sel=null, req=0, renderTexts={};
@@ -23,7 +24,7 @@ const current=()=>state.work[curr.name];
 const verseKey=v=>chapter+':'+v;
 const readerURL=(title,ref)=>'https://www.sefaria.org/'+encodeURIComponent(title.replaceAll(' ','_')).replaceAll("'",'%27')+'.'+String(ref).replaceAll(':','.').replace(/[–—]/g,'-');
 const source=(p,loc)=>readerURL(p.book,loc);
-const commentary=(p,loc)=>source(p,loc)+'?with=Commentary';
+const commentary=(p,loc)=>source(p,loc)+'?lang=bi&with=Commentary';
 const external=(href,label,props={})=>E('a',{href,referrerpolicy:'no-referrer',...props},label);
 const TITLE_ALIASES={'Bereishit Rabbah':'Bereshit Rabbah','Avot':'Pirkei Avot'};
 const TORAH_BOOKS='Genesis|Exodus|Leviticus|Numbers|Deuteronomy';
@@ -100,7 +101,8 @@ async function renderVerses(){
     let top=E('div',{class:'verse-head'});top.append(external(source(p,k),ch+':'+i));
     let btn=E('button',{type:'button','aria-label':'Mark verse '+ch+':'+i},'Mark');btn.onclick=()=>openNote({key:k,lang:'verse',quote:(state.language==='he'?he:en)||he});
     const actions=E('div',{class:'verse-actions'});
-    actions.append(external(commentary(p,k),'Find commentary',{class:'commentary-link','aria-label':'Find commentary on '+p.book+' '+k+' (opens Sefaria)'}),btn);
+    const find=E('button',{type:'button','aria-label':'Find commentary on '+p.book+' '+k},'Find commentary');find.onclick=()=>{pickVerse(k);showView('work');$('find-sources').focus();loadCommentaries()};
+    actions.append(find,btn);
     top.append(actions);row.append(top);
     const all=current().notes.filter(n=>n.key===k);if(all.length){let colors=E('div',{class:'legend','aria-label':'Marks on this verse'});for(const kind of new Set(all.map(n=>n.kind)))if(kind in TYPES)colors.append(tag(kind));row.append(colors)}
     const lang=state.language;
@@ -128,7 +130,7 @@ function openNote(x){
  if(!curr)return;draftNote={...x};$('note-ref').textContent=niceKey(x.key);$('note-quote').textContent=x.quote;$('note-quote').dir=x.lang==='he'?'rtl':'auto';$('note-text').value=x.text||'';
  $('note-form').querySelectorAll('input[name=mark-type]').forEach(i=>i.checked=i.value===(x.kind||'question'));$('remove-note').hidden=!x.id;$('note-dialog').showModal();
 }
-function updateNotes(){persist();renderNotes();renderVerses()}
+function updateNotes(){persist();renderNotes();renderVerses();buildFields()}
 $('note-form').addEventListener('submit',e=>{e.preventDefault();if(!draftNote)return;const kind=new FormData(e.currentTarget).get('mark-type');if(!Object.hasOwn(TYPES,kind))return;
  let n={...draftNote,kind,text:$('note-text').value.trim(),id:draftNote.id||(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2))};
  const a=current().notes;
@@ -144,7 +146,7 @@ function renderNotes(){
    const edit=E('button',{type:'button'},'Edit');edit.onclick=()=>openNote(n);
    const jump=E('button',{type:'button'},'Go to verse');jump.onclick=async()=>{showView('read');await setChapter(+n.key.split(':')[0]);document.getElementById('verse-'+n.key.replace(':','-'))?.scrollIntoView({block:'center'})};
    c.append(edit,jump);
-   if(n.kind==='question'){const use=E('button',{type:'button'},'Use as Big Question');use.onclick=()=>{if(!n.text){announce('Add your question in the note first.');openNote(n);$('note-text').focus();return}if(current().fields.question?.trim()&&!confirm('Replace the Big Question you already wrote?'))return;current().fields.question=n.text;persist();buildFields();showView('work');$('field-question').focus()};c.append(use)}
+   const use=E('button',{type:'button'},'Build a question from this mark');use.onclick=()=>focusMark(n);c.append(use);
    list.append(c);
  }
 }
@@ -161,23 +163,141 @@ function renderTips(){
  }
  $('tips').replaceChildren(ul)
 }
+
+function pickVerse(key,markId=''){
+ const d=current();d.focusVerse=key;d.focusMark=markId;persist();buildFields();
+}
+function focusMark(n){pickVerse(n.key,n.id);showView('work');$('mark-choice').focus()}
+function markGuide(){
+ const d=current(), box=E('div',{class:'study-step'});
+ box.append(E('p',{},'1. Pick the mark you keep coming back to. 2. Compare it with another mark. 3. Write two possible questions and choose the one you’d actually want to discuss.'));
+ if(!d.notes.length){
+  const read=E('button',{type:'button'},'Read and mark a verse');read.onclick=()=>{showView('read');$('reading-title').scrollIntoView({block:'start'})};box.append(read);
+  if(d.focusVerse)box.append(E('p',{class:'small'},'Verse you’re exploring: '+niceKey(d.focusVerse)));
+  return box;
+ }
+ const mark=E('select',{id:'mark-choice'});option(mark,'','Choose a saved mark');
+ for(const n of d.notes)option(mark,n.id,niceKey(n.key)+' · '+TYPES[n.kind][1]+' · '+(n.text||n.quote).slice(0,78));
+ mark.value=d.notes.some(n=>n.id===d.focusMark)?d.focusMark:'';
+ mark.onchange=()=>{const n=d.notes.find(x=>x.id===mark.value);if(n)focusMark(n);else{pickVerse(d.focusVerse||'');$('mark-choice')?.focus()}};
+ box.append(E('label',{for:'mark-choice'},'The mark I want to explore'),mark);
+ const n=d.notes.find(x=>x.id===mark.value);
+ if(n){
+  box.append(E('blockquote',{dir:'auto'},n.quote));
+  if(n.text)box.append(E('p',{class:'small'},n.text));
+  const second=E('select',{id:'second-mark'});option(second,'','Choose a second mark (optional)');
+  for(const other of d.notes.filter(v=>v.id!==n.id))option(second,other.id,niceKey(other.key)+' · '+(other.text||other.quote).slice(0,86));
+  second.value=d.notes.some(v=>v.id!==n.id&&v.id===d.secondMark)?d.secondMark:'';
+  const preview=E('blockquote',{dir:'auto',hidden:true});
+  const compare=()=>{const other=d.notes.find(v=>v.id===second.value);preview.hidden=!other;preview.textContent=other?other.quote+(other.text?' · '+other.text:''):''};
+  second.onchange=()=>{d.secondMark=second.value;persist();compare()};compare();
+  box.append(E('label',{for:'second-mark'},'A mark to compare it with'),second,preview);
+  if(n.text){
+   const use=E('button',{type:'button'},'Use my note as a starting question');
+   use.onclick=()=>{if(d.fields.question?.trim()&&d.fields.question!==n.text&&!confirm('Replace the Big Question you already wrote?'))return;const field=$('field-question');field.value=n.text;field.dispatchEvent(new Event('input'));field.focus();field.setSelectionRange(field.value.length,field.value.length)};
+   box.append(use);
+  }
+ }
+ box.append(E('p',{class:'small'},'Test your question: Can you point to what sparked it? Could two thoughtful readers answer it differently?'));
+ return box;
+}
+const sourceCache=new Map();
+const preferred=['Rashi','Ramban','Ibn Ezra','Sforno','Rashbam','Or HaChaim','Chizkuni','Kli Yakar','Abarbanel'];
+function referenceLink(ref){
+ const m=ref.match(/^(.+?)\s+(\d+:\d+(?::\d+)?(?:-\d+(?::\d+){0,2})?)$/);
+ return m?readerURL(m[1],m[2])+'?lang=bi':null;
+}
+function sourceGuide(){
+ const box=E('div',{class:'study-step'}),d=current(), choose=E('select',{id:'source-verse'});
+ option(choose,'','Choose a verse');
+ for(const k of [...new Set([...d.notes.map(n=>n.key),d.focusVerse].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})))option(choose,k,niceKey(k));
+ choose.value=d.focusVerse||'';
+ const find=E('button',{type:'button',id:'find-sources'},'Show commentaries for this verse');find.disabled=!choose.value;find.onclick=loadCommentaries;
+ choose.onchange=()=>{pickVerse(choose.value,d.notes.find(n=>n.id===d.focusMark&&n.key===choose.value)?.id||'');$('source-verse').focus()};
+ const read=E('button',{type:'button'},'Choose another verse in the reader');read.onclick=()=>{showView('read');$('reading-title').scrollIntoView({block:'start'})};
+ const actions=E('div',{class:'study-actions'});actions.append(find,read);
+ box.append(E('p',{},'Start with the verse that sparked your question. Read one explanation and then try a different voice on the same verse. Save each citation and explain what you found in your own words.'));
+ if(!choose.value)box.append(E('p',{class:'small'},'Choose a marked verse above, or use “Find commentary” beside any verse in the reader.'));
+ box.append(E('label',{for:'source-verse'},'Verse to explore'),choose,actions);
+ if(choose.value)box.append(external(commentary(curr,choose.value),'Browse all commentaries for '+niceKey(choose.value)+' on Sefaria',{target:'_blank',rel:'noopener noreferrer'}));
+ const results=E('div',{id:'source-results'});box.append(results);
+ const cached=sourceCache.get(niceKey(choose.value));
+ if(cached)drawSources(results,cached);
+ return box;
+}
+async function loadCommentaries(){
+ const key=current().focusVerse,p=curr, box=$('source-results'),btn=$('find-sources');if(!key||!box)return;
+ const tref=niceKey(key);const cached=sourceCache.get(tref);if(cached){drawSources(box,cached);return}
+ btn.disabled=true;box.replaceChildren(E('p',{role:'status'},'Looking up '+tref+' on Sefaria…'));
+ try{
+  const r=await fetch('https://www.sefaria.org/api/related/'+encodeURIComponent(tref),{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(r.status);
+  const payload=await r.json();if(!Array.isArray(payload.links))throw Error('No related data');
+  const seen=new Set(), rows=[];
+  for(const hit of payload.links){
+   if(hit.category!=='Commentary'||(!hit.anchorRefExpanded?.includes(tref)&&hit.anchorRef!==tref))continue;
+   const ref=hit.sourceRef||hit.ref, title=hit.collectiveTitle?.en||hit.index_title, href=typeof ref==='string'&&referenceLink(ref);
+   if(!href||!title||seen.has(ref))continue;
+   seen.add(ref);rows.push({ref,title,href,en:hit.sourceHasEn===true});
+  }
+  const rank=t=>preferred.includes(t)?preferred.indexOf(t):preferred.length;
+  rows.sort((a,b)=>Number(b.en)-Number(a.en)||rank(a.title)-rank(b.title)||a.title.localeCompare(b.title)||a.ref.localeCompare(b.ref,'en',{numeric:true}));
+  sourceCache.set(tref,rows);
+  if(curr===p&&current().focusVerse===key&&box.isConnected)drawSources(box,rows);
+ }catch{
+  if(box.isConnected)box.replaceChildren(E('p',{role:'status'},'Sefaria didn’t load here. Open the verse link above to browse there, then write each reference and explanation below.'));
+ }finally{if(btn.isConnected)btn.disabled=false}
+}
+function drawSources(box,rows){
+ if(!rows.length){box.replaceChildren(E('p',{role:'status'},'No commentaries were listed for this verse. Try a nearby verse or use the Sefaria link above.'));return}
+ const top=[],more=[],titles=new Set();
+ for(const row of rows){if(row.en&&top.length<6&&!titles.has(row.title)){top.push(row);titles.add(row.title)}else more.push(row)}
+ const target=E('select',{'aria-label':'Which commentary slot to save to'});option(target,'src1','Save to: First commentary');option(target,'src2','Save to: Second commentary');target.value=current().pins?.src1?'src2':'src1';
+ const msg=E('p',{class:'small',role:'status'});box.replaceChildren(E('p',{class:'small'},'Open a reading in a new tab, then come back here to save its citation.'),target,msg);
+ const list=items=>{const ul=E('ul',{class:'source-list'});for(const hit of items){
+  const li=E('li');const a=external(hit.href,hit.ref,{target:'_blank',rel:'noopener noreferrer'});const save=E('button',{type:'button','aria-label':'Save '+hit.ref},'Save citation');
+  save.onclick=()=>{
+   const d=current(),slot=target.value,other=slot==='src1'?'src2':'src1';d.pins??={};
+   if(d.pins[other]?.title===hit.title){msg.textContent='You already saved '+hit.title+' in the other slot. Try another commentator.';return}
+   if(d.pins[slot]?.ref&&d.pins[slot].ref!==hit.ref&&!confirm('Replace this citation? Your written explanation will stay.'))return;
+   d.pins[slot]={...hit};persist();renderPins();msg.textContent='Saved '+hit.ref+' as your '+(slot==='src1'?'first':'second')+' commentary.';if(!d.pins[other])target.value=other;
+  };
+  li.append(a,save);ul.append(li);
+ }return ul};
+ if(top.length)box.append(list(top));
+ if(more.length){const details=E('details',{open:top.length?null:''});if(top.length)details.removeAttribute('open');details.append(E('summary',{},'More commentaries (some may be Hebrew only)'),list(more));box.append(details)}
+}
+function renderPins(){
+ for(const id of ['src1','src2']){
+  const box=$('pin-'+id), pin=current().pins?.[id];if(!box)continue;
+  box.replaceChildren();
+  if(!pin){box.textContent='No citation saved yet. You can also type one with your explanation.';continue}
+  const clear=E('button',{type:'button','aria-label':'Remove citation '+pin.ref},'Remove citation');
+  clear.onclick=()=>{delete current().pins[id];persist();renderPins()};
+  box.append('Saved: ',external(pin.href,pin.ref,{target:'_blank',rel:'noopener noreferrer'}),' ',clear);
+ }
+}
+
 function buildFields(){
  const box=$('fields');box.replaceChildren();
- for(const [heading,fields] of GROUPS){const fs=E('fieldset');fs.append(E('legend',{},heading));for(const [id,label,hint] of fields){
+ for(const [heading,fields] of GROUPS){const fs=E('fieldset');fs.append(E('legend',{},heading));
+ if(fields[0][0]==='connection')fs.append(markGuide());
+ if(fields[0][0]==='src1')fs.append(sourceGuide());
+ for(const [id,label,hint] of fields){
+   if(id==='src1'||id==='src2')fs.append(E('p',{class:'small citation',id:'pin-'+id}));
    const i='field-'+id, h='hint-'+id;fs.append(E('label',{for:i},label),E('p',{class:'small',id:h},hint));
    const t=E('textarea',{id:i,'aria-describedby':h,rows:'4'});t.value=current().fields[id]||'';t.addEventListener('input',()=>{current().fields[id]=t.value;persist();progress()});fs.append(t)
- }box.append(fs)}progress()
+ }box.append(fs)}renderPins();progress()
 }
-function progress(){if(!curr)return;const n=GROUPS.filter(([,f])=>f.some(([id])=>current().fields[id]?.trim())).length;$('progress').textContent='('+n+'/8 started)'}
+function progress(){if(!curr)return;const n=GROUPS.filter(([,f])=>f.some(([id])=>current().fields[id]?.trim())).length;$('progress').textContent='('+n+'/'+GROUPS.length+' started)'}
 function count(){const n=$('speech').value.trim().match(/\S+/g)?.length||0;$('word-count').textContent=n+' '+(n===1?'word':'words')+' in the speech. Thank-yous are counted separately.'}
 $('speech').oninput=()=>{if(!curr)return;current().speech=$('speech').value;persist();count()};
 $('thanks-draft').oninput=()=>{if(!curr)return;current().thanks=$('thanks-draft').value;persist()};
-$('assemble').onclick=()=>{const d=current();let t=ORDER.map(k=>d.fields[k]?.trim()).filter(Boolean).join('\n\n');if(!t&&!d.fields.thanks?.trim()){announce('Write a workbook answer first.');showView('work');$('field-question').focus();return}const updateSpeech=!!t&&t!==d.speech, nextThanks=d.fields.thanks?.trim()||'', updateThanks=!!nextThanks&&nextThanks!==d.thanks;if((updateSpeech&&d.speech?.trim()||updateThanks&&d.thanks?.trim())&&!confirm('Replace your existing draft text with the workbook answers? Download your current draft first if you want to keep it.'))return;if(updateSpeech)d.speech=t;if(updateThanks)d.thanks=nextThanks;$('speech').value=d.speech||'';$('thanks-draft').value=d.thanks||'';persist();count();$('speech').focus()};
+$('assemble').onclick=()=>{const d=current();let t=ORDER.map(k=>{const answer=d.fields[k]?.trim();const ref=d.pins?.[k]?.ref;return answer&&ref?ref+'\n'+answer:answer}).filter(Boolean).join('\n\n');if(!t&&!d.fields.thanks?.trim()){announce('Write a workbook answer first.');showView('work');$('field-question').focus();return}const updateSpeech=!!t&&t!==d.speech, nextThanks=d.fields.thanks?.trim()||'', updateThanks=!!nextThanks&&nextThanks!==d.thanks;if((updateSpeech&&d.speech?.trim()||updateThanks&&d.thanks?.trim())&&!confirm('Replace your existing draft text with the workbook answers? Download your current draft first if you want to keep it.'))return;if(updateSpeech)d.speech=t;if(updateThanks)d.thanks=nextThanks;$('speech').value=d.speech||'';$('thanks-draft').value=d.thanks||'';persist();count();$('speech').focus()};
 function download(file,text){const o=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=E('a',{href:o,download:file});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(o),1000)}
 const filename=()=>curr.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const speechText=()=>[curr.name+' · '+refs(curr),current().speech?.trim(),current().thanks?.trim()?'Thank-yous\n'+current().thanks.trim():''].filter(Boolean).join('\n\n');
 $('download-draft').onclick=()=>download(filename()+'-dvar-torah.txt',speechText());
-$('export').onclick=()=>{const d=current();const pieces=[speechText(),'WORKBOOK ANSWERS'];for(const [h,rows] of GROUPS){const s=rows.filter(([id])=>d.fields[id]?.trim()).map(([id,l])=>l+'\n'+d.fields[id].trim());if(s.length)pieces.push(h+'\n'+s.join('\n\n'))}pieces.push('TEXT MARKS');for(const n of d.notes)pieces.push(niceKey(n.key)+' · '+TYPES[n.kind][1]+'\n“'+n.quote+'”'+(n.text?'\n'+n.text:''));download(filename()+'-workbook-and-marks.txt',pieces.join('\n\n'))};
+$('export').onclick=()=>{const d=current();const pieces=[speechText(),'WORKBOOK ANSWERS'];for(const [h,rows] of GROUPS){const s=rows.filter(([id])=>d.fields[id]?.trim()).map(([id,l])=>l+'\n'+d.fields[id].trim());if(s.length)pieces.push(h+'\n'+s.join('\n\n'))}if(d.focusVerse)pieces.push('VERSE TO EXPLORE\n'+niceKey(d.focusVerse));for(const pin of Object.values(d.pins||{}))pieces.push('COMMENTARY CITATION\n'+pin.ref+'\n'+pin.href);pieces.push('TEXT MARKS');for(const n of d.notes)pieces.push(niceKey(n.key)+' · '+TYPES[n.kind][1]+'\n“'+n.quote+'”'+(n.text?'\n'+n.text:''));download(filename()+'-workbook-and-marks.txt',pieces.join('\n\n'))};
 $('print-draft').onclick=()=>{let x=$('print-copy');if(!x){x=E('section',{id:'print-copy'});document.body.append(x)}x.textContent=speechText();document.body.classList.add('print-draft');window.print()};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showView(b.dataset.tab));
 $('portion').onchange=e=>selectPortion(e.target.value);

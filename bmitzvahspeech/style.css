@@ -9,3 +9,5 @@
 .verse-head .commentary-link{display:inline-flex;align-items:center;min-height:44px;padding:.28rem .62rem;border:1px solid #aabeb0;border-radius:.65rem;text-decoration:none;font-size:.88rem}
 .verse-head .commentary-link:hover{background:#e9f1eb;text-decoration:underline}
 .tip-sources{display:flex;align-items:flex-start;flex-direction:column;gap:.3rem;margin-top:.25rem}
+
+.study-step{background:var(--wash);border:1px solid var(--line);border-radius:.75rem;padding:.9rem;margin:0 0 1rem}.study-step select{display:block;margin:.25rem 0 .75rem;width:100%;max-width:100%}.study-step label{display:block}.study-step blockquote{margin:.5rem 0 .8rem;padding:.35rem .65rem;border-inline-start:3px solid #61a48b;overflow-wrap:anywhere}.study-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin:.4rem 0 .65rem}.source-list{padding:0;list-style:none}.source-list li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.4rem 0}.source-list a,.citation a{overflow-wrap:anywhere}.citation button{margin:.3rem 0}.study-step details{margin:.5rem 0}
