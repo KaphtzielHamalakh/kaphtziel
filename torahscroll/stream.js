@@ -136,7 +136,7 @@ function inFilter(row,name){
 }
 function syncSave(b,id){b.replaceChildren(icon('Saved'),el('span',Object.hasOwn(saved,id)?'Saved':'Save'));b.setAttribute('aria-pressed',String(Object.hasOwn(saved,id)))}
 const settingsToggle=$('#inline-video');
-let optIn=get('inline-video',false)===true, videoFocus=null, liveVideo=null, videoFrame=0, ytPromise=null;
+let optIn=get('inline-video',true)!==false, videoFocus=null, liveVideo=null, videoFrame=0, ytPromise=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'), videoStages=new Set();
 settingsToggle.checked=optIn;
 function refreshVideoSettings(){
