@@ -144,22 +144,23 @@ let optIn=get('inline-video',true)!==false, videoFocus=null, liveVideo=null, vid
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'), videoStages=new Set();
 settingsToggle.checked=optIn;
 function refreshVideoSettings(){
- for(const info of videoStages)info.manualButton.hidden=!optIn||info.failed;
+ for(const info of videoStages)info.manualButton.hidden=info.blocked;
  if(!optIn){videoFocus=null;stopPlayer();}
  queueVideos();
 }
 settingsToggle.addEventListener('change',()=>{optIn=settingsToggle.checked;put('inline-video',optIn);refreshVideoSettings();});
 function stageVideo(title,id){
  const outer=el('div',null,'video-card'), stage=el('div',null,'video-stage'), preview=el('div',null,'video-preview');
- const play=el('button','Play here');play.type='button';play.hidden=!optIn;
+ const play=el('button','Play here');play.type='button';
  const text=el('p','YouTube video');
  preview.append(icon('Video'),text,play);stage.append(preview);outer.append(stage);
  const controls=el('div',null,'video-inline-controls'), mute=el('button','Unmute'), retry=el('button','Play muted'), status=el('p',null,'video-status');
  status.setAttribute('role','status');status.hidden=true;
  mute.type=retry.type='button';retry.hidden=true;controls.hidden=true;controls.append(status,retry,mute);outer.append(controls);
- const info={stage,preview,text,controls,mute,retry,status,manualButton:play,title,id,failed:false};
+ const info={stage,preview,text,controls,mute,retry,status,manualButton:play,title,id,failed:false,blocked:false};
  play.addEventListener('click',()=>{
-  if(!optIn)return;
+  if(info.blocked)return;
+  info.failed=false;
   videoFocus=info;
   if(visiblePlayer(stage)<=.53)stage.scrollIntoView?.({block:'center',behavior:'instant'});
   scanVideos();
@@ -187,10 +188,27 @@ function stopPlayer(){
  try{p.player?.destroy();}catch{}
  p.frame?.remove();p.info.preview.hidden=false;p.info.controls.hidden=true;
 }
-function failVideo(entry){
+function failVideo(entry,blocked=false){
  if(liveVideo!==entry)return;
- entry.info.failed=true;entry.info.text.textContent='Playback unavailable here. Open the video on YouTube below.';
- entry.info.manualButton.hidden=true;stopPlayer();
+ const {info}=entry;
+ info.failed=true;info.blocked=blocked;
+ info.text.textContent=blocked?'This video is unavailable here. Watch it on YouTube below.':'The player couldn’t start. Try inline playback again or watch on YouTube.';
+ info.manualButton.textContent=blocked?'Play here':'Try playing here';
+ info.manualButton.hidden=blocked;
+ stopPlayer();
+}
+const playAllowed=info=>optIn||videoFocus===info;
+function nativeVideoFallback(entry){
+ if(liveVideo!==entry)return;
+ clearTimeout(entry.timeout);
+ const {info}=entry;
+ info.mute.hidden=true;
+ playbackHint(entry,'Tap the play button in the video, or watch it on YouTube below.');
+ info.retry.textContent='Reload inline player';
+ info.retry.onclick=()=>{
+  if(!playAllowed(info)||document.hidden||visiblePlayer(info.stage)<=.5)return;
+  void startPlayer(info);
+ };
 }
 function playbackHint(entry,message){
  if(liveVideo!==entry)return;
@@ -199,7 +217,7 @@ function playbackHint(entry,message){
 }
 function playMuted(entry,target){
  const {info}=entry;
- if(liveVideo!==entry||!optIn||document.hidden||visiblePlayer(info.stage)<=.5)return;
+ if(liveVideo!==entry||!playAllowed(info)||document.hidden||visiblePlayer(info.stage)<=.5)return;
  clearTimeout(entry.playTimeout);
  info.retry.hidden=true;info.status.hidden=true;target.mute();info.mute.textContent='Unmute';
  entry.playTimeout=setTimeout(()=>{
@@ -224,16 +242,16 @@ async function startPlayer(info){
  frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
  const params=new URLSearchParams({enablejsapi:'1',autoplay:'0',playsinline:'1',origin:location.origin,controls:'1'});
  frame.src='https://www.youtube-nocookie.com/embed/'+info.id+'?'+params;
- const session={info,frame,player:null,timeout:null,playTimeout:null};liveVideo=session;info.preview.hidden=true;info.stage.append(frame);
+ const session={info,frame,player:null,timeout:null,playTimeout:null};liveVideo=session;info.preview.hidden=true;info.controls.hidden=true;info.status.hidden=true;info.stage.append(frame);
  try{
   const yt=await youtubeAPI();
-  if(liveVideo!==session||!optIn||visiblePlayer(info.stage)<=.5||document.hidden)return;
-  session.timeout=setTimeout(()=>failVideo(session),13000);
+  if(liveVideo!==session||!playAllowed(info)||visiblePlayer(info.stage)<=.5||document.hidden)return;
+  session.timeout=setTimeout(()=>nativeVideoFallback(session),13000);
   session.player=new yt.Player(frame,{events:{
    onReady:({target})=>{
-    if(liveVideo!==session||!optIn||document.hidden||visiblePlayer(info.stage)<=.5){if(liveVideo===session)stopPlayer();return;}
+    if(liveVideo!==session||!playAllowed(info)||document.hidden||visiblePlayer(info.stage)<=.5){if(liveVideo===session)stopPlayer();return;}
     clearTimeout(session.timeout);
-    info.controls.hidden=false;
+    info.controls.hidden=false;info.mute.hidden=false;info.retry.textContent='Play muted';
     info.mute.onclick=()=>{if(target.isMuted()){target.unMute();info.mute.textContent='Mute';}else{target.mute();info.mute.textContent='Unmute';}};
     info.retry.onclick=()=>playMuted(session,target);
     playMuted(session,target);
@@ -243,17 +261,23 @@ async function startPlayer(info){
     playbackHint(session,'Tap Play muted to start this video.');
    },
    onStateChange:e=>{if(liveVideo===session&&e.data===1){info.retry.hidden=true;info.status.hidden=true;}},
-   onError:()=>failVideo(session)
+   onError:e=>failVideo(session,[100,101,150,153].includes(e?.data))
   }});
- }catch{failVideo(session);}
+ }catch{nativeVideoFallback(session);}
 }
 function scanVideos(){
  videoFrame=0;
- if(!optIn||document.hidden||filter==='Saved'){stopPlayer();return;}
+ if(document.hidden||filter==='Saved'){videoFocus=null;stopPlayer();return;}
+ if(videoFocus?.stage.isConnected&&!videoFocus.failed&&visiblePlayer(videoFocus.stage)>.53){
+  if(liveVideo?.info!==videoFocus)void startPlayer(videoFocus);
+  return;
+ }
+ videoFocus=null;
+ if(!optIn||reduce.matches){stopPlayer();return;}
  let best=null, score=.53;
  for(const info of videoStages){
   if(!info.stage.isConnected){videoStages.delete(info);continue;}
-  if(info.failed||(reduce.matches&&info!==videoFocus))continue;
+  if(info.failed)continue;
   const current=visiblePlayer(info.stage);
   if(current>score){score=current;best=info;}
  }
@@ -311,9 +335,15 @@ async function extendWeek(){
   if(m===movement)render();
  }
 }
+const PALETTES=['sand','plum','moss','sky','rose'];
+function toneFor(id){
+ let hash=2166136261;
+ for(const x of String(id))hash=Math.imul(hash^x.codePointAt(0),16777619);
+ return PALETTES[(hash>>>0)%PALETTES.length];
+}
 function post(row){
  const [id,kind,title,body,credit,url,he,meta={}]=row;
- const c=el('article',null,'card');c.dataset.kind=kind;c.dataset.cardId=id;
+ const c=el('article',null,'card');c.dataset.kind=kind;c.dataset.cardId=id;c.dataset.tone=toneFor(id);
  if(meta.revisit)c.dataset.revisit='true';
  if(meta.library)c.dataset.library='true'; 
  const header=el('header',null,'post-head'), avatar=el('div',null,'avatar'), by=el('div',null,'post-author');
