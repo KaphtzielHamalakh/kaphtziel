@@ -26,3 +26,13 @@
 .translation-link{display:inline-block;color:#1559ad;font-weight:680;padding:.3rem 0;min-height:2rem}
 .video-inline-controls{flex-wrap:wrap;align-items:center}.video-status{flex:1 1 220px;color:#edf3ff;font-size:.78rem;margin:0 .35rem 0 0}
 .card[data-revisit="true"] .post-head{background:#f5f7fa}.card[data-revisit="true"] .post-author span{color:#516981}
+
+/* Wisdom Stream-inspired tones; assigned per post and stable across views. */
+.card[data-tone="sand"]{--tile:#f5ebdd;--tile2:#efe0cd;--tone-ink:#6c4736;--post:#7c513c}
+.card[data-tone="plum"]{--tile:#efebf8;--tile2:#e9dff2;--tone-ink:#5a446c;--post:#664b7b}
+.card[data-tone="moss"]{--tile:#eff0e0;--tile2:#e4e9d4;--tone-ink:#4b5934;--post:#57663b}
+.card[data-tone="sky"]{--tile:#e8f2ff;--tile2:#dde9f8;--tone-ink:#28425f;--post:#375a80}
+.card[data-tone="rose"]{--tile:#f8eaf0;--tile2:#f2dde7;--tone-ink:#66384f;--post:#814863}
+.card[data-tone] .post-copy{background:linear-gradient(132deg,var(--tile),var(--tile2));color:var(--tone-ink)}
+.card[data-tone] .post-copy:not(.quote){padding:.78rem .95rem .88rem}
+.card[data-tone] .post-copy h2,.card[data-tone] .post-copy.quote h2{color:var(--tone-ink)}
