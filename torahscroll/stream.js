@@ -25,7 +25,7 @@ function catalogRow(c){
  if(c.type==='video'&&YT_ID.test(c.videoId||'')) media.videoId=c.videoId; 
  if(c.type==='image'){
   const img=safeURL(c.imageUrl,location.href);
-  if(!img||!attribution||!license||!(img.origin===location.origin||img.hostname==='upload.wikimedia.org'||img.hostname==='thumb.wikimedia.org'||img.hostname==='images.metmuseum.org'||img.hostname==='iiif.micr.io'))return null;
+  if(!img||!attribution||!license||!(img.origin===location.origin||img.hostname==='upload.wikimedia.org'||img.hostname==='thumb.wikimedia.org'||img.hostname==='images.metmuseum.org'||img.hostname==='iiif.micr.io'||(img.hostname==='collectionapi.metmuseum.org'&&img.pathname.startsWith('/api/collection/v1/iiif/'))))return null;
   media.imageUrl=img.href;media.imageAlt=clean(c.imageAlt,320)||title;
  }
  return {parsha:name,row:[id,type,title,body,source,url.href,clean(c.hebrew,16000),media]};
