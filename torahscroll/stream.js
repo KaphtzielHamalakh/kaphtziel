@@ -1,0 +1,306 @@
+'use strict';
+const $=s=>document.querySelector(s);
+const get=(k,v)=>{try{return JSON.parse(localStorage.getItem('torahscroll:'+k))??v}catch{return v}};
+const put=(k,v)=>{try{localStorage.setItem('torahscroll:'+k,JSON.stringify(v))}catch{}};
+const safeURL=(x,base)=>{try{const u=new URL(x,base);if(u.protocol==='https:'||(base&&u.origin===location.origin&&u.protocol==='http:'))return u}catch{}return null};
+const clean=(x,n=240)=>typeof x==='string'?x.trim().slice(0,n):'';
+const PARSHA_ALIASES={mikeitz:'miketz',shmot:'shemot',vaera:'vaera',vaeira:'vaera',vaychi:'vayechi',vayehi:'vayechi'};
+function parshaSlug(x){const k=clean(x).replace(/^parashat\s+/i,'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'');return PARSHA_ALIASES[k]||k}
+function parshaNames(e){const names=e.title.replace(/^Parashat\s+/i,'').split(/\s+[-–—]\s+|[-–—]/);return new Set([parshaSlug(e.title),...names.map(parshaSlug)])}
+const KINDS={commentary:'Commentary',text:'Torah',video:'Video',image:'Art',audio:'Audio',reflection:'Teaching'};
+const YT_ID=/^[A-Za-z0-9_-]{11}$/;
+const srcHosts=new Set(['www.sefaria.org','sefaria.org']); // only commentary origin IDs are used to deduplicate familiar entries
+let catalogByParsha=new Map();
+function catalogRow(c){
+ if(!c||typeof c!=='object'||!Object.hasOwn(KINDS,c.type))return null;
+ const id=clean(c.id,100), name=parshaSlug(c.parsha), title=clean(c.title,180), source=clean(c.sourceRef,240), url=safeURL(c.sourceUrl), type=KINDS[c.type];
+ if(!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$/.test(id)||!name||!title||!source||!url)return null;
+ const body=clean(c.excerpt,900), translation=clean(c.translation,16000), tradition=clean(c.tradition,90), era=clean(c.era,80), attribution=clean(c.attribution,260), license=clean(c.license,260);
+ if(c.type==='commentary'&&(!body||!tradition||!attribution||!license))return null;
+ const media={translation,tradition,era,attribution,license,portion:name};
+ if(c.type==='video'&&YT_ID.test(c.videoId||'')) media.videoId=c.videoId; 
+ if(c.type==='image'){
+  const img=safeURL(c.imageUrl,location.href);
+  if(!img||!attribution||!license||!(img.origin===location.origin||img.hostname==='upload.wikimedia.org'||img.hostname==='thumb.wikimedia.org'||img.hostname==='images.metmuseum.org'||img.hostname==='iiif.micr.io'))return null;
+  media.imageUrl=img.href;media.imageAlt=clean(c.imageAlt,320)||title;
+ }
+ return {parsha:name,row:[id,type,title,body,source,url.href,clean(c.hebrew,16000),media]};
+}
+function indexCatalog(payload){
+ if(!payload||payload.schemaVersion!==1||!Array.isArray(payload.cards)||payload.cards.length>20000)throw Error('Unexpected TorahScroll catalog');
+ const groups=new Map(), seen=new Set();
+ for(const entry of payload.cards){const item=catalogRow(entry);if(!item||seen.has(item.row[0]))continue;seen.add(item.row[0]);if(!groups.has(item.parsha))groups.set(item.parsha,[]);groups.get(item.parsha).push(item.row);}
+ return groups;
+}
+async function loadCatalog(){
+ try{
+  const res=await fetch(new URL('./data/torahscroll-catalog.json',location.href),{cache:'no-cache',signal:AbortSignal.timeout(10000)});
+  if(!res.ok)throw Error('Catalog response');
+  catalogByParsha=indexCatalog(await res.json());
+  if(edition){cards=selectCards(edition);render(true);}
+ }catch(e){console.info('TorahScroll: using bundled weekly cards.')}
+}
+let calendar=get('locale','off')==='on'?'on':'off', saved=get('saved',{}), filter='All', per=8, edition=null, cards=[], serial=0;
+if(!saved||typeof saved!=='object'||Array.isArray(saved))saved={};
+const fallback=[
+ {date:'2026-12-12',title:'Parashat Miketz',hebrew:'מִקֵּץ',link:'https://www.hebcal.com/sedrot/miketz-20261212',leyning:{torah:'Genesis 41:1–44:17','1':'Genesis 41:1-14','2':'Genesis 41:15-38','3':'Genesis 41:39-52','4':'Genesis 41:53-42:18','5':'Genesis 42:19-43:15','6':'Genesis 43:16-29','7':'Genesis 43:30-44:17'}},
+ {date:'2026-12-19',title:'Parashat Vayigash',hebrew:'וַיִּגַּשׁ',link:'https://www.hebcal.com/sedrot/vayigash-20261219',leyning:{torah:'Genesis 44:18–47:27','1':'Genesis 44:18-30','2':'Genesis 44:31-45:7','3':'Genesis 45:8-18','4':'Genesis 45:19-27','5':'Genesis 45:28-46:7','6':'Genesis 46:8-27','7':'Genesis 46:28-47:27'}},
+ {date:'2026-12-26',title:'Parashat Vayechi',hebrew:'וַיְחִי',link:'https://www.hebcal.com/sedrot/vayechi-20261226',leyning:{torah:'Genesis 47:28–50:26'}},
+ {date:'2027-01-02',title:'Parashat Shemot',hebrew:'שְׁמוֹת',link:'https://www.hebcal.com/sedrot/shemot-20270102',leyning:{torah:'Exodus 1:1–6:1'}},
+ {date:'2027-01-09',title:'Parashat Vaera',hebrew:'וָאֵרָא',link:'https://www.hebcal.com/sedrot/vaera-20270109',leyning:{torah:'Exodus 6:2–9:35'}}
+];
+function plainDate(now=new Date(),zone=calendar==='on'?'Asia/Jerusalem':'America/New_York'){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(({type,value})=>[type,value]));return p.year+'-'+p.month+'-'+p.day}
+function rangeEnd(s){const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+24);return d.toISOString().slice(0,10)}
+function pick(items,from){return Array.isArray(items)?items.filter(x=>x&&typeof x.date==='string'&&x.date>=from&&typeof x.title==='string'&&(x.category==='parashat'||x.title.startsWith('Parashat '))).sort((a,b)=>a.date.localeCompare(b.date))[0]||null:null}
+function sourceLink(r){return 'https://www.sefaria.org/'+encodeURIComponent(String(r).replace(/ /g,'_').replace(/–/g,'-'))}
+function canonicalOrigin(row){
+ try{const url=new URL(row[5]);if(srcHosts.has(url.hostname))return url.pathname.replace(/_/g,' ').replace(/%20/g,' ').toLowerCase()}catch{}
+ return '';
+}
+function uniqueRows(main,carry){
+ const result=[], used=new Set(), sources=new Set(), videoIds=new Set();
+ for(const row of [...main,...carry]) {
+  const id=row[0], meta=row[7]||{}, src=canonicalOrigin(row), videoId=meta.videoId;
+  // Keep a Torah verse and distinct commentaries on it; only suppress identical titles on the same public anchor.
+  const key=src?row[2].toLowerCase()+'|'+src:'';
+  if(used.has(id)||(key&&sources.has(key))||(videoId&&videoIds.has(videoId)))continue;
+  if(key)sources.add(key);
+  if(videoId)videoIds.add(videoId);
+  used.add(id);result.push(row);
+ }
+ return result;
+}
+function weave(main){
+ const distinct=new Map(), media=[], torah=[], reflections=[];
+ for(const row of main){
+  if(row[1]==='Commentary'){
+   const era=row[7]?.era, tradition=row[7]?.tradition||'Rabbinic', key=tradition+'|'+(era||'');
+   if(!distinct.has(key))distinct.set(key,[]);distinct.get(key).push(row);
+  }else if(row[1]==='Torah')torah.push(row);
+  else if(row[1]==='Video'||row[1]==='Art'||row[1]==='Audio')media.push(row);
+  else reflections.push(row);
+ }
+ if(!distinct.size&&media.length===0)return main;
+ // One turn per source shelf, repeatedly. Historically different readings on the same portion stay in conversation.
+ const shelves=[...distinct.values()];
+ const result=[];
+ if(torah.length)result.push(torah.shift());
+ let turn=0, quota=0, medium=0;
+ while(shelves.some(q=>q.length)||torah.length||reflections.length||media.length){
+  const q=shelves.length?shelves[turn++%shelves.length]:null;
+  const added=Boolean(q?.length);
+  if(added){result.push(q.shift());quota++;}
+  const noCommentary=!shelves.some(q=>q.length);
+  if(((q&&added&&quota%8===4)||noCommentary)&&reflections.length)result.push(reflections.shift());
+  if(((q&&added&&quota%5===3)||noCommentary)&&media.length){
+   // Draw the expected media type when available so two images or videos rarely appear back to back.
+   const seek=['Video','Art','Audio'][medium++%3], i=media.findIndex(x=>x[1]===seek);
+   result.push(media.splice(i<0?0:i,1)[0]);
+  }
+  if(((q&&added&&quota%7===5)||noCommentary)&&torah.length)result.push(torah.shift());
+ }
+ return result;
+}
+function selectCards(e){
+ if(!e)return [];
+ const name=e.title.replace(/^Parashat /,'');
+ const options=parshaNames(e), curated=[...options].flatMap(n=>catalogByParsha.get(n)||[]);
+ const old=Object.entries(seed).filter(([n])=>options.has(parshaSlug(n))).flatMap(([,rows])=>rows);
+ const a=weave(uniqueRows(curated,old));
+ const ls=e.leyning||{};let foundAliyah=false;
+ for(let i=1;i<=7;i++)if(typeof ls[i]==='string'&&ls[i]){const r=ls[i];a.push([name+'-aliyah-'+i,'Torah','Aliyah '+i,'Open this section of the weekly reading in Hebrew or English on Sefaria.',r,sourceLink(r)]);foundAliyah=true}
+ if(!foundAliyah&&ls.torah)a.push([name+'-reading','Torah','This week’s Torah reading','Open the full reading on Sefaria.',ls.torah,sourceLink(ls.torah)]);
+ else if(!a.length&&e.link)a.push([name+'-calendar','Torah','This week’s reading','Open the reading schedule and source links on Hebcal.','Hebcal',e.link]);
+ return a;
+}
+function el(tag,value,cls){const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n}
+function anchor(label,url){const a=el('a',label);const u=safeURL(url);if(u)a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}
+const paths={All:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',Torah:'M12 6v15M12 6C8 3 4 4 3 5v14c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 1Z',Teaching:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Commentary:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Video:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z M10 8l6 4-6 4Z',Audio:'M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3z',Art:'M3 4h18v16H3zM3 17l6-6 4 4 2-2 6 6M15 8h.01',Saved:'M6 3h12v18l-6-4-6 4z',External:'M13 5h6v6m0-6-8 8m7 1v5H5V6h5',Hasidic:'M12 3v18m-6-12 6-3 6 3M6 13l6-3 6 3',Kabbalistic:'M12 2l4 7 6 3-6 3-4 7-4-7-6-3 6-3z',Rabbinic:'M3 5h18v13H3zM7 9h10m-10 4h7'};
+function icon(key){const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');svg.setAttribute('class','icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');path.setAttribute('d',paths[key]||paths.Teaching);svg.append(path);return svg}
+function setView(name,scroll=false){filter=name;$('#search').value='';render(true);if(scroll)window.scrollTo({top:0,behavior:'auto'})}
+function matchCards(entries,query){const words=query.normalize('NFKD').replace(/\p{M}/gu,'').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return entries.filter(c=>{const d=c[7]||{}, hay=[c[1],c[2],c[3],c[4],c[6],d.translation,d.era,d.tradition,d.attribution].join(' ').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase();return words.every(w=>hay.includes(w))})}
+function inFilter(row,name){
+ if(name==='All'||name==='Saved')return true;
+ if(name==='Teaching')return row[1]==='Teaching'||row[1]==='Commentary';
+ if(['Hasidic','Kabbalistic','Rabbinic'].includes(name)) {
+  const t=String(row[7]?.tradition||'').toLowerCase();
+  if(name==='Hasidic')return /hasid|chassid/.test(t);
+  if(name==='Kabbalistic')return /kabbal|mystic|zohar/.test(t);
+  return row[1]==='Commentary'&&!/hasid|chassid|kabbal|mystic|zohar/.test(t);
+ }
+ return row[1]===name;
+}
+function syncSave(b,id){b.replaceChildren(icon('Saved'),el('span',Object.hasOwn(saved,id)?'Saved':'Save'));b.setAttribute('aria-pressed',String(Object.hasOwn(saved,id)))}
+const settingsToggle=$('#inline-video');
+let optIn=get('inline-video',false)===true, videoFocus=null, liveVideo=null, videoFrame=0, ytPromise=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'), videoStages=new Set();
+settingsToggle.checked=optIn;
+function refreshVideoSettings(){
+ for(const info of videoStages)info.manualButton.hidden=!optIn||info.failed;
+ if(!optIn){videoFocus=null;stopPlayer();}
+ queueVideos();
+}
+settingsToggle.addEventListener('change',()=>{optIn=settingsToggle.checked;put('inline-video',optIn);refreshVideoSettings();});
+function stageVideo(title,id){
+ const outer=el('div',null,'video-card'), stage=el('div',null,'video-stage'), preview=el('div',null,'video-preview');
+ const play=el('button','Play here');play.type='button';play.hidden=!optIn;
+ const text=el('p','YouTube video');
+ preview.append(icon('Video'),text,play);stage.append(preview);outer.append(stage);
+ const controls=el('div',null,'video-inline-controls'), mute=el('button','Unmute'), retry=el('button','Play muted');
+ mute.type=retry.type='button';retry.hidden=true;controls.hidden=true;controls.append(retry,mute);outer.append(controls);
+ const info={stage,preview,text,controls,mute,retry,manualButton:play,title,id,failed:false};
+ play.addEventListener('click',()=>{if(!optIn)return;videoFocus=info;scanVideos();});
+ videoStages.add(info);
+ return outer;
+}
+function youtubeAPI(){
+ if(window.YT?.Player)return Promise.resolve(window.YT);
+ if(ytPromise)return ytPromise;
+ ytPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;
+  const old=window.onYouTubeIframeAPIReady;
+  const timer=setTimeout(()=>{script.remove();reject(Error('YouTube didn’t load'));},12000);
+  window.onYouTubeIframeAPIReady=()=>{try{if(typeof old==='function')old();}finally{clearTimeout(timer);if(window.YT?.Player)resolve(window.YT);else reject(Error('YouTube API unavailable'));}};
+  script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error('YouTube didn’t load'));};
+  document.head.append(script);
+ }).catch(error=>{ytPromise=null;throw error;});
+ return ytPromise;
+}
+function stopPlayer(){
+ const p=liveVideo;liveVideo=null;
+ if(!p)return;
+ clearTimeout(p.timeout);
+ try{p.player?.destroy();}catch{}
+ p.frame?.remove();p.info.preview.hidden=false;p.info.controls.hidden=true;
+}
+function failVideo(entry){
+ if(liveVideo!==entry)return;
+ entry.info.failed=true;entry.info.text.textContent='Playback unavailable here. Open the video on YouTube below.';
+ entry.info.manualButton.hidden=true;stopPlayer();
+}
+function visiblePlayer(stage){
+ const b=stage.getBoundingClientRect();
+ const effectiveHeight=window.visualViewport?.height||innerHeight, effectiveWidth=window.visualViewport?.width||innerWidth;
+ const top=Math.max(0,$('.top')?.getBoundingClientRect().bottom||0), dock=$('.dock')?.getBoundingClientRect().top??effectiveHeight;
+ const width=Math.max(0,Math.min(effectiveWidth,b.right)-Math.max(0,b.left));
+ const height=Math.max(0,Math.min(effectiveHeight,dock,b.bottom)-Math.max(top,b.top));
+ return b.width>=200&&b.height>=200?(width*height)/(b.height*b.width):0;
+}
+async function startPlayer(info){
+ stopPlayer();
+ const frame=el('iframe');frame.title=info.title+' (YouTube video)';
+ frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+ frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+ const params=new URLSearchParams({enablejsapi:'1',autoplay:'0',playsinline:'1',origin:location.origin,controls:'1'});
+ frame.src='https://www.youtube-nocookie.com/embed/'+info.id+'?'+params;
+ const session={info,frame,player:null,timeout:null};liveVideo=session;info.preview.hidden=true;info.stage.append(frame);
+ try{
+  const yt=await youtubeAPI();
+  if(liveVideo!==session||!optIn||visiblePlayer(info.stage)<=.5||document.hidden)return;
+  session.timeout=setTimeout(()=>failVideo(session),13000);
+  session.player=new yt.Player(frame,{events:{
+   onReady:({target})=>{
+    if(liveVideo!==session||!optIn||document.hidden||visiblePlayer(info.stage)<=.5){if(liveVideo===session)stopPlayer();return;}
+    clearTimeout(session.timeout);target.mute();
+    info.mute.textContent='Unmute';info.controls.hidden=false;info.retry.hidden=true;
+    info.mute.onclick=()=>{if(target.isMuted()){target.unMute();info.mute.textContent='Mute';}else{target.mute();info.mute.textContent='Unmute';}};
+    info.retry.onclick=()=>{target.mute();info.mute.textContent='Unmute';target.playVideo();};
+    target.playVideo();
+   },
+   onAutoplayBlocked:()=>{if(liveVideo===session){info.controls.hidden=false;info.retry.hidden=false;}},
+   onStateChange:e=>{if(liveVideo===session&&e.data===1)info.retry.hidden=true;},
+   onError:()=>failVideo(session)
+  }});
+ }catch{failVideo(session);}
+}
+function scanVideos(){
+ videoFrame=0;
+ if(!optIn||document.hidden||filter==='Saved'){stopPlayer();return;}
+ let best=null, score=.53;
+ for(const info of videoStages){
+  if(!info.stage.isConnected){videoStages.delete(info);continue;}
+  if(info.failed||(reduce.matches&&info!==videoFocus))continue;
+  const current=visiblePlayer(info.stage);
+  if(current>score){score=current;best=info;}
+ }
+ if(!best){videoFocus=null;stopPlayer();return;}
+ if(liveVideo?.info!==best)void startPlayer(best);
+}
+function queueVideos(){if(!videoFrame)videoFrame=requestAnimationFrame(scanVideos)}
+window.addEventListener('scroll',queueVideos,{passive:true});window.addEventListener('resize',queueVideos);
+window.visualViewport?.addEventListener('resize',queueVideos);window.visualViewport?.addEventListener('scroll',queueVideos);
+window.addEventListener('pagehide',stopPlayer);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlayer();else queueVideos()});
+reduce.addEventListener?.('change',queueVideos);
+function post(row){
+ const [id,kind,title,body,credit,url,he,meta={}]=row;
+ const c=el('article',null,'card');c.dataset.kind=kind;c.dataset.cardId=id;
+ const header=el('header',null,'post-head'), avatar=el('div',null,'avatar'), by=el('div',null,'post-author');
+ avatar.append(icon(kind));const parts=String(credit).split(' · ');
+ by.append(el('strong',parts[0]),el('span',[kind,meta.tradition,meta.era,...parts.slice(1)].filter(Boolean).join(' · ')));
+ header.append(avatar,by);c.append(header);
+ const copy=el('div',null,(kind==='Torah'&&he)||kind==='Commentary'?'post-copy quote':'post-copy');copy.append(el('h2',title));if(body)copy.append(el('p',body));c.append(copy);
+ if(kind==='Video'&&meta.videoId&&filter!=='Saved')c.append(stageVideo(title,meta.videoId));
+ if(kind==='Art'&&meta.imageUrl){
+  const figure=el('figure',null,'post-art'),img=el('img');img.alt=meta.imageAlt||title;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  img.addEventListener('error',()=>{img.hidden=true;},{once:true});img.src=meta.imageUrl;
+  figure.append(img,el('figcaption',[meta.attribution,meta.license].filter(Boolean).join(' · ')));c.append(figure);
+ }else if(meta.attribution)c.append(el('p',meta.attribution,'card-credit'));
+ if(meta.translation&&meta.translation!==body){
+  const d=el('details',null,'commentary-details');d.append(el('summary',/paraphrase|summary/i.test(meta.attribution)?'Read the fuller paraphrase':'Read the fuller translation'),el('p',meta.translation));c.append(d);
+ }
+ if(he){const d=el('details',null,'hebrew-details'),h=el('p',he);h.dir='rtl';h.lang='he';d.append(el('summary','Show Hebrew'),h);c.append(d)}
+ const label=kind==='Video'?'Watch on YouTube':kind==='Audio'?'Listen':kind==='Art'?'View original':'Read source';
+ const bar=el('div',null,'post-actions'), link=anchor('',url), btn=el('button',null,'action');
+ link.className='action';link.append(icon('External'),el('span',kind==='Video'&&!meta.videoId?'Watch':label));link.setAttribute('aria-label',label+': '+credit);
+ btn.type='button';syncSave(btn,id);btn.onclick=()=>{if(Object.hasOwn(saved,id))delete saved[id];else saved[id]=row;put('saved',saved);if(filter==='Saved')render(true);else syncSave(btn,id)};bar.append(link,btn);c.append(bar);return c;
+}
+const BATCH=8;
+function render(reset=false){
+ if(reset){per=BATCH;stopPlayer();videoStages.clear();videoFocus=null;}
+ const fs=$('#filters');if(!fs.children.length){
+  for(const name of ['All','Torah','Teaching','Rabbinic','Hasidic','Kabbalistic','Video','Audio','Art']){
+   const b=el('button',null,'chip'), mark=el('span',null,'chip-mark');b.type='button';b.dataset.filter=name;mark.append(icon(name));b.append(mark,el('span',name));b.onclick=()=>setView(name);fs.append(b);
+  }
+ }
+ for(const b of fs.children)b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
+ for(const b of document.querySelectorAll('.dock button')){if(b.dataset.view===(filter==='Saved'?'Saved':'All'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+ $('#video-settings').hidden=filter==='Saved';
+ const box=$('#search');box.placeholder=filter==='Saved'?'Search saved posts':'Search this week’s feed';
+ const f=$('#feed'),q=box.value, rows=(filter==='Saved'?Object.values(saved):cards.filter(c=>inFilter(c,filter))).filter(c=>Array.isArray(c)&&c.length>=6), list=matchCards(rows,q);
+ const mainLabel=filter==='Saved'?'Saved posts':filter==='All'?'This week’s stream':filter;
+ $('#section').textContent=q.trim()?list.length+' matching '+(list.length===1?'post':'posts'):mainLabel+(list.length?' · '+list.length+' '+(list.length===1?'post':'posts'):'');
+ if(reset||!list.length)f.replaceChildren();
+ for(let i=f.children.length;i<Math.min(per,list.length);i++)f.append(post(list[i]));
+ if(!list.length)f.append(el('p',q.trim()?'No posts match this search.':filter==='Saved'?'Save a post to find it here later.':edition?'Nothing in this category yet. Try All or Torah.':'The calendar is unavailable. Try again when you’re online.','note'));
+ $('#more').hidden=list.length<=per;
+ $('#feed-end').hidden=!list.length||list.length>per||filter!=='All'||!!q.trim();
+ if(!$('#feed-end').hidden)$('#feed-end').textContent='You’ve reached the end of this week’s stream.';
+ queueVideos();
+}
+function show(e,mode){
+ const previous=edition;edition=e;cards=selectCards(e);const h=$('#title');
+ h.replaceChildren(document.createTextNode(e?e.title.replace(/^Parashat /,''):'TorahScroll'));
+ if(e?.hebrew){const he=el('span',' '+e.hebrew,'hebrew');he.lang='he';he.dir='rtl';h.append(he)}
+ const mid=e?new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(e.date+'T12:00:00Z')):'';
+ $('#meta').textContent=e?mid+(e.leyning?.torah?' · '+e.leyning.torah:''):'No upcoming reading loaded.';
+ $('#status').textContent=mode==='fallback'?'Checking Hebcal for this week’s reading.':mode==='offline'?(e?'Showing a saved calendar result.':'Couldn’t reach Hebcal.'):'';
+ const same=previous?.date===e?.date&&previous?.title===e?.title&&JSON.stringify(previous?.leyning)===JSON.stringify(e?.leyning);
+ if(!same||!$('#feed').children.length)render(true);
+}
+async function load(){
+ const request=++serial,from=plainDate(),mode=calendar,cached=get('calendar-'+mode,[]);
+ const e=pick(cached,from)||pick(fallback,from);show(e,'fallback');
+ try{
+  const p=new URLSearchParams({v:'1',cfg:'json',s:'on',leyning:'on',i:mode,start:from,end:rangeEnd(from)});
+  const response=await fetch('https://www.hebcal.com/hebcal?'+p,{signal:AbortSignal.timeout(7000)});
+  if(!response.ok)throw Error('Calendar response');const j=await response.json(), chosen=pick(j.items||[],from);if(!chosen)throw Error('No weekly portion');
+  if(request!==serial)return;put('calendar-'+mode,j.items);show(chosen,'live');
+ }catch{if(request===serial)show(e,'offline')}
+}
+$('#search').addEventListener('input',()=>render(true));for(const b of document.querySelectorAll('.dock button'))b.onclick=()=>setView(b.dataset.view,true);
+$('#locale').value=calendar;$('#locale').onchange=()=>{calendar=$('#locale').value==='on'?'on':'off';put('locale',calendar);void load()};
+function loadMore(){if(!$('#more').hidden){per+=BATCH;render();}}
+$('#more').onclick=loadMore;
+if('IntersectionObserver'in window){new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))loadMore();},{rootMargin:'0px 0px 300px 0px'}).observe($('#feed-sentinel'))}
+void loadCatalog();void load();
