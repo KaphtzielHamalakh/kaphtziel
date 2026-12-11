@@ -46,10 +46,12 @@ async function loadCatalog(){
   catalogByParsha=indexCatalog(await res.json());
   if(edition){cards=selectCards(edition);render(true);}
  }catch(e){console.info('TorahScroll: using bundled weekly cards.')}
- finally{catalogReady=true;requestAnimationFrame(autofillIfNear);}
+ finally{catalogReady=true;openSharedCard();requestAnimationFrame(autofillIfNear);}
 }
 let calendar=get('locale','off')==='on'?'on':'off', saved=get('saved',{}), filter='All', per=8, edition=null, cards=[], serial=0;
 if(!saved||typeof saved!=='object'||Array.isArray(saved))saved={};
+let notes=get('notes-v1',{});
+if(!notes||typeof notes!=='object'||Array.isArray(notes))notes={};
 const fallback=[
  {date:'2026-12-12',title:'Parashat Miketz',hebrew:'מִקֵּץ',link:'https://www.hebcal.com/sedrot/miketz-20261212',leyning:{torah:'Genesis 41:1–44:17','1':'Genesis 41:1-14','2':'Genesis 41:15-38','3':'Genesis 41:39-52','4':'Genesis 41:53-42:18','5':'Genesis 42:19-43:15','6':'Genesis 43:16-29','7':'Genesis 43:30-44:17'}},
  {date:'2026-12-19',title:'Parashat Vayigash',hebrew:'וַיִּגַּשׁ',link:'https://www.hebcal.com/sedrot/vayigash-20261219',leyning:{torah:'Genesis 44:18–47:27','1':'Genesis 44:18-30','2':'Genesis 44:31-45:7','3':'Genesis 45:8-18','4':'Genesis 45:19-27','5':'Genesis 45:28-46:7','6':'Genesis 46:8-27','7':'Genesis 46:28-47:27'}},
@@ -123,10 +125,10 @@ function selectCards(e){
 }
 function el(tag,value,cls){const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n}
 function anchor(label,url){const a=el('a',label);const u=safeURL(url);if(u)a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}
-const paths={All:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',Torah:'M12 6v15M12 6C8 3 4 4 3 5v14c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 1Z',Teaching:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Commentary:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Video:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z M10 8l6 4-6 4Z',Audio:'M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3z',Art:'M3 4h18v16H3zM3 17l6-6 4 4 2-2 6 6M15 8h.01',Saved:'M6 3h12v18l-6-4-6 4z',External:'M13 5h6v6m0-6-8 8m7 1v5H5V6h5',Hasidic:'M12 3v18m-6-12 6-3 6 3M6 13l6-3 6 3',Kabbalistic:'M12 2l4 7 6 3-6 3-4 7-4-7-6-3 6-3z',Rabbinic:'M3 5h18v13H3zM7 9h10m-10 4h7'};
+const paths={All:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',Torah:'M12 6v15M12 6C8 3 4 4 3 5v14c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 1Z',Teaching:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Commentary:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Video:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z M10 8l6 4-6 4Z',Audio:'M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3z',Art:'M3 4h18v16H3zM3 17l6-6 4 4 2-2 6 6M15 8h.01',Saved:'M6 3h12v18l-6-4-6 4z',External:'M13 5h6v6m0-6-8 8m7 1v5H5V6h5',Share:'m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13',Reflect:'m4 16 12-12 4 4L8 20H4zM14 6l4 4',Hasidic:'M12 3v18m-6-12 6-3 6 3M6 13l6-3 6 3',Kabbalistic:'M12 2l4 7 6 3-6 3-4 7-4-7-6-3 6-3z',Rabbinic:'M3 5h18v13H3zM7 9h10m-10 4h7'};
 function icon(key){const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');svg.setAttribute('class','icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');path.setAttribute('d',paths[key]||paths.Teaching);svg.append(path);return svg}
 function setView(name,scroll=false){filter=name;$('#search').value='';render(true);if(scroll)window.scrollTo({top:0,behavior:'auto'})}
-function matchCards(entries,query){const words=query.normalize('NFKD').replace(/\p{M}/gu,'').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return entries.filter(c=>{const d=c[7]||{}, hay=[c[1],c[2],c[3],c[4],c[6],d.translation,d.era,d.tradition,d.attribution,d.teacher,d.seasonal].join(' ').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase();return words.every(w=>hay.includes(w))})}
+function matchCards(entries,query){const words=query.normalize('NFKD').replace(/\p{M}/gu,'').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return entries.filter(c=>{const d=c[7]||{}, hay=[c[1],c[2],c[3],c[4],c[6],d.translation,d.era,d.tradition,d.attribution,d.teacher,d.seasonal,filter==='Saved'?notes[c[0]]:''].join(' ').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase();return words.every(w=>hay.includes(w))})}
 function inFilter(row,name){
  if(name==='All'||name==='Saved')return true;
  if(name==='Teaching')return row[1]==='Teaching'||row[1]==='Commentary';
@@ -267,7 +269,7 @@ async function startPlayer(info){
 }
 function scanVideos(){
  videoFrame=0;
- if(document.hidden||filter==='Saved'){videoFocus=null;stopPlayer();return;}
+ if(document.hidden||filter==='Saved'||document.querySelector('dialog[open]')){videoFocus=null;stopPlayer();return;}
  if(videoFocus?.stage.isConnected&&!videoFocus.failed&&visiblePlayer(videoFocus.stage)>.53){
   if(liveVideo?.info!==videoFocus)void startPlayer(videoFocus);
   return;
@@ -341,7 +343,129 @@ function toneFor(id){
  for(const x of String(id))hash=Math.imul(hash^x.codePointAt(0),16777619);
  return PALETTES[(hash>>>0)%PALETTES.length];
 }
-function post(row){
+const POST_ID=/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,99}$/;
+const shareDialog=$('#card-dialog'), shareHeading=$('#card-dialog-title'), shareBody=$('#card-dialog-body');
+const sharedCatalogRow=id=>{
+ if(!POST_ID.test(id||''))return;
+ for(const rows of catalogByParsha.values()){const match=rows.find(row=>row[0]===id);if(match)return match;}
+ for(const rows of Object.values(seed)){const match=rows.find(row=>row[0]===id);if(match)return match;}
+};
+function postShareURL(row){
+ const known=sharedCatalogRow(row[0]);
+ if(!known)return safeURL(row[5])?.href||'https://kaphtziel.com/torahscroll/';
+ return 'https://kaphtziel.com/torahscroll/#card='+encodeURIComponent(row[0]);
+}
+function shareMessage(row,includeNote=false){
+ const [,kind,title,body,credit,source]=row, url=postShareURL(row);
+ const attribution=credit||kind, note=clean(notes[row[0]],4000);
+ return [title,body,attribution,source!==url?safeURL(source)?.href:'',url,includeNote&&note?'My reflection:\n'+note:''].filter(Boolean).join('\n\n');
+}
+function uiButton(label,act){const b=el('button',label);b.type='button';b.onclick=act;return b;}
+function showCardDialog(title,...content){
+ stopPlayer();shareHeading.textContent=title;shareBody.replaceChildren(...content);
+ if(!shareDialog.open)shareDialog.showModal();
+}
+function removeSharedHash(){
+ if(location.hash.startsWith('#card=')){const u=new URL(location.href);u.hash='';history.replaceState(null,'',u.href);}
+}
+shareDialog.addEventListener('close',()=>{removeSharedHash();queueVideos();});
+async function copyShare(text,status){
+ try{await navigator.clipboard.writeText(text);status.textContent='Copied';}
+ catch{
+  let field=shareBody.querySelector('.copy-field');
+  if(!field){field=el('textarea',null,'copy-field');field.readOnly=true;field.setAttribute('aria-label','Text to copy');shareBody.append(field);}
+  field.value=text;field.focus();field.select();status.textContent='Select and copy the text below.';
+ }
+}
+function showShare(row){
+ const msg=el('p',null,'card-dialog-status'), buttons=el('div',null,'card-dialog-actions');
+ msg.setAttribute('role','status');
+ const opt=el('input');opt.type='checkbox';
+ const reflection=el('label',null,'reflection-choice');reflection.append(opt,document.createTextNode(' Include my reflection'));
+ const include=()=>opt.checked&&!!clean(notes[row[0]],4000);
+ if(typeof navigator.share==='function')buttons.append(uiButton('Share…',async()=>{
+  try{await navigator.share({title:'TorahScroll · '+row[2],text:shareMessage(row,include())});}
+  catch(e){if(e.name!=='AbortError')msg.textContent='Use Copy text or Copy link to share.';}
+ }));
+ buttons.append(uiButton('Copy text',()=>copyShare(shareMessage(row,include()),msg)));
+ buttons.append(uiButton(sharedCatalogRow(row[0])?'Copy link':'Copy source link',()=>copyShare(postShareURL(row),msg)));
+ showCardDialog('Share this post',el('p',row[2]),...(clean(notes[row[0]],4000)?[reflection]:[]),buttons,msg);
+}
+function openSharedCard(){
+ if(!location.hash.startsWith('#card='))return;
+ let id='';try{id=decodeURIComponent(location.hash.slice(6));}catch{}
+ const row=sharedCatalogRow(id);
+ if(row){showCardDialog('A shared TorahScroll post',post(row,{shared:true}));}
+ else if(catalogReady)showCardDialog('Post unavailable',el('p','This shared post couldn’t be loaded. You can still read this week’s feed.'));
+}
+window.addEventListener('hashchange',openSharedCard);
+function reflectOn(row){
+ const field=el('textarea'), status=el('p',null,'card-dialog-status'), buttons=el('div',null,'card-dialog-actions');
+ field.setAttribute('aria-label','Your reflection');field.maxLength=4000;field.value=clean(notes[row[0]],4000);
+ const info=el('p','Your reflection stays on this device unless you choose to share it.');
+ buttons.append(uiButton('Save reflection',()=>{
+  const text=clean(field.value,4000);
+  if(text){notes[row[0]]=text;saved[row[0]]=row;put('saved',saved);}
+  else delete notes[row[0]];
+  put('notes-v1',notes);shareDialog.close();
+  if(filter==='Saved')render(true);
+  else for(const b of document.querySelectorAll('#feed [data-save-id]'))if(b.dataset.saveId===row[0])syncSave(b,row[0]);
+ }));
+ status.setAttribute('role','status');
+ showCardDialog('Reflect on this',el('p',row[2]),field,info,buttons,status);field.focus();
+}
+const pins=get('notebook-pins-v1',[]);
+const pinned=new Set(Array.isArray(pins)?pins.filter(id=>POST_ID.test(id)):[]);
+function exportNotebook(){
+ const items=Object.entries(saved).map(([id])=>({id,note:clean(notes[id],4000),pin:pinned.has(id)})).filter(item=>sharedCatalogRow(item.id));
+ const blob=new Blob([JSON.stringify({version:1,app:'TorahScroll',items},null,2)],{type:'application/json'});
+ const href=URL.createObjectURL(blob),link=el('a');
+ link.href=href;link.download='TorahScroll-notebook.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
+}
+function sharedIdFromPaste(input){
+ const value=clean(input,5000);
+ try{
+  const url=new URL(value);
+  if(url.protocol!=='https:'||!['kaphtziel.com','52gates.com'].includes(url.hostname)||!/^\/torahscroll\/?$/.test(url.pathname)||!url.hash.startsWith('#card='))return '';
+  const id=decodeURIComponent(url.hash.slice(6));return POST_ID.test(id)?id:'';
+ }catch{return POST_ID.test(value)?value:'';}
+}
+function notebookTools(){
+ const status=el('p',null,'card-dialog-status');
+ status.setAttribute('role','status');
+ const input=el('input');input.type='url';input.setAttribute('aria-label','Shared post link');input.placeholder='Paste a TorahScroll link';
+ const add=uiButton('Add shared post',()=>{
+  const row=sharedCatalogRow(sharedIdFromPaste(input.value));
+  if(!row){status.textContent='That TorahScroll post is not in the catalog.';return;}
+  saved[row[0]]=row;put('saved',saved);render(true);status.textContent='Post added.';
+ });
+ const file=el('input');file.type='file';file.accept='.json,application/json';file.hidden=true;
+ file.onchange=async()=>{
+  const selected=file.files?.[0];if(!selected)return;
+  try{
+   if(selected.size>5000000)throw Error('Large file');
+   const payload=JSON.parse(await selected.text());
+   if(!payload||payload.app!=='TorahScroll'||payload.version!==1||!Array.isArray(payload.items)||payload.items.length>5000)throw Error('Invalid backup');
+   let added=0, skipped=0;
+   for(const item of payload.items){
+    if(!item||typeof item.id!=='string'){skipped++;continue;}
+    const row=sharedCatalogRow(item.id);if(!row){skipped++;continue;}
+    const note=clean(item.note,4000);
+    if(!Object.hasOwn(saved,item.id)){saved[item.id]=row;added++;}
+    if(note&&!clean(notes[item.id],4000))notes[item.id]=note;
+    if(item.pin===true)pinned.add(item.id);
+   }
+   put('saved',saved);put('notes-v1',notes);put('notebook-pins-v1',[...pinned]);
+   render(true);status.textContent=added+' post'+(added===1?'':'s')+' added.'+(skipped?' '+skipped+' unavailable in this catalog.':'')+' Existing reflections were kept.';
+  }catch{status.textContent='That file isn’t a readable TorahScroll backup.';}
+  finally{file.value='';}
+ };
+ const line=el('div',null,'card-dialog-actions'), controls=el('div',null,'card-dialog-actions');
+ line.append(input,add);controls.append(uiButton('Export backup',exportNotebook),uiButton('Import backup',()=>file.click()));
+ showCardDialog('Notebook tools',el('p','Back up reflections and catalog posts, or add a post shared with you. Source-only recommendations aren’t included in backups.'),line,controls,file,status);
+}
+$('#notebook-tools').onclick=notebookTools;
+function post(row,{shared=false}={}){
  const [id,kind,title,body,credit,url,he,meta={}]=row;
  const c=el('article',null,'card');c.dataset.kind=kind;c.dataset.cardId=id;c.dataset.tone=toneFor(id);
  if(meta.revisit)c.dataset.revisit='true';
@@ -353,7 +477,7 @@ function post(row){
  by.append(el('strong',who),el('span',[meta.revisit?'Revisit this week':meta.library?'Sefaria library':kind,meta.tradition,meta.era,meta.seasonal,meta.language,...parts.slice(1)].filter(Boolean).join(' · ')));
  header.append(avatar,by);c.append(header);
  const copy=el('div',null,(kind==='Torah'&&he)||(kind==='Commentary'&&!meta.library)?'post-copy quote':'post-copy');copy.append(el('h2',title));if(body)copy.append(el('p',body));c.append(copy);
- if(kind==='Video'&&meta.videoId&&filter!=='Saved')c.append(stageVideo(title,meta.videoId));
+ if(kind==='Video'&&meta.videoId&&filter!=='Saved'&&!shared)c.append(stageVideo(title,meta.videoId));
  if(kind==='Art'&&meta.imageUrl){
   const figure=el('figure',null,'post-art'),img=el('img');img.alt=meta.imageAlt||title;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
   img.addEventListener('error',()=>{img.hidden=true;},{once:true});img.src=meta.imageUrl;
@@ -375,7 +499,28 @@ function post(row){
  const label=kind==='Video'?(meta.videoId?'Watch on YouTube':'Watch'):kind==='Audio'?'Listen':kind==='Art'?'View original':'Read source';
  const bar=el('div',null,'post-actions'), link=anchor('',url), btn=el('button',null,'action');
  link.className='action';link.append(icon('External'),el('span',label));link.setAttribute('aria-label',label+': '+credit);
- btn.type='button';syncSave(btn,id);btn.onclick=()=>{if(Object.hasOwn(saved,id))delete saved[id];else saved[id]=row;put('saved',saved);if(filter==='Saved')render(true);else syncSave(btn,id)};bar.append(link,btn);c.append(bar);return c;
+ btn.type='button';btn.dataset.saveId=id;syncSave(btn,id);
+ const toggleSave=()=>{
+  if(Object.hasOwn(saved,id)){delete saved[id];delete notes[id];pinned.delete(id);put('notes-v1',notes);put('notebook-pins-v1',[...pinned]);}
+  else saved[id]=row;
+  put('saved',saved);syncSave(btn,id);if(filter==='Saved')render(true);
+ };
+ btn.onclick=()=>{
+  if(Object.hasOwn(saved,id)&&clean(notes[id],4000)){
+   const remove=uiButton('Remove post and reflection',()=>{toggleSave();shareDialog.close();});
+   showCardDialog('Remove from notebook?',el('p','This also deletes the reflection saved on this device.'),remove);
+  }else toggleSave();
+ };
+ const share=uiButton('',()=>showShare(row)), reflect=uiButton('',()=>reflectOn(row));
+ share.className=reflect.className='action';
+ share.append(icon('Share'),el('span','Share'));reflect.append(icon('Reflect'),el('span','Reflect'));
+ bar.append(link,btn,share,reflect);
+ if(filter==='Saved'&&!shared){
+  const pin=uiButton(pinned.has(id)?'Unpin':'Pin',()=>{if(pinned.has(id))pinned.delete(id);else pinned.add(id);put('notebook-pins-v1',[...pinned]);render(true);});
+  pin.className='action';pin.setAttribute('aria-pressed',String(pinned.has(id)));bar.append(pin);
+  if(clean(notes[id],4000))c.append(el('p',notes[id],'notebook-note'));
+ }
+ c.append(bar);return c;
 }
 const BATCH=8;
 function render(reset=false){
@@ -387,15 +532,15 @@ function render(reset=false){
  }
  for(const b of fs.children)b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
  for(const b of document.querySelectorAll('.dock button')){if(b.dataset.view===(filter==='Saved'?'Saved':'All'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
- $('#video-settings').hidden=filter==='Saved';
- const box=$('#search');box.placeholder=filter==='Saved'?'Search saved posts':'Search this week’s feed';
+ $('#video-settings').hidden=filter==='Saved';$('#notebook-toolbar').hidden=filter!=='Saved';
+ const box=$('#search');box.placeholder=filter==='Saved'?'Search your notebook':'Search this week’s feed';
  const f=$('#feed'),q=box.value, varied=cards.concat(movement.extra.filter(row=>!row[7]?.revisit||qualifyContinuation()));
- const rows=(filter==='Saved'?Object.values(saved):varied.filter(c=>inFilter(c,filter))).filter(c=>Array.isArray(c)&&c.length>=6), list=matchCards(rows,q);
- const mainLabel=filter==='Saved'?'Saved posts':filter==='All'?'This week’s stream':filter;
+ const rows=(filter==='Saved'?Object.values(saved).sort((a,b)=>Number(pinned.has(b[0]))-Number(pinned.has(a[0]))):varied.filter(c=>inFilter(c,filter))).filter(c=>Array.isArray(c)&&c.length>=6), list=matchCards(rows,q);
+ const mainLabel=filter==='Saved'?'Your notebook':filter==='All'?'This week’s stream':filter;
  $('#section').textContent=q.trim()?list.length+' matching '+(list.length===1?'post':'posts'):mainLabel+(qualifyContinuation()&&cards.length?' · '+cards.length+' selected posts':list.length?' · '+list.length+' '+(list.length===1?'post':'posts'):'');
  if(reset||!list.length)f.replaceChildren();
  for(let i=f.children.length;i<Math.min(per,list.length);i++)f.append(post(list[i]));
- if(!list.length)f.append(el('p',q.trim()?'No posts match this search.':filter==='Saved'?'Save a post to find it here later.':edition?'Nothing in this category yet. Try All or Torah.':'The calendar is unavailable. Try again when you’re online.','note'));
+ if(!list.length)f.append(el('p',q.trim()?'No posts match this search.':filter==='Saved'?'Save a post or write a reflection to find it here later.':edition?'Nothing in this category yet. Try All or Torah.':'The calendar is unavailable. Try again when you’re online.','note'));
  const canContinue=qualifyContinuation()&&Boolean(cards.length);
  $('#more').hidden=list.length<=per&&!canContinue;
  $('#more').disabled=canContinue&&movement.working;
