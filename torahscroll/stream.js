@@ -636,7 +636,7 @@ async function load(){
   if(request!==serial)return;put('calendar-'+mode,j.items);show(chosen,'live');
  }catch{if(request===serial)show(e,'offline')}
 }
-$('#search').addEventListener('input',()=>render(true));for(const b of document.querySelectorAll('.dock button'))b.onclick=()=>setView(b.dataset.view,true);
+$('#search').addEventListener('input',()=>render(true));for(const b of document.querySelectorAll('.dock button[data-view]'))b.onclick=()=>setView(b.dataset.view,true);
 $('#locale').value=calendar;$('#locale').onchange=()=>{calendar=$('#locale').value==='on'?'on':'off';put('locale',calendar);void load()};
 function loadMore(){
  if($('#more').hidden)return;
