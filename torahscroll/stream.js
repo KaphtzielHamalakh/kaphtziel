@@ -17,11 +17,11 @@ function catalogRow(c){
  if(!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$/.test(id)||!name||!title||!source||!url)return null;
  const body=clean(c.excerpt,900), translation=clean(c.translation,16000), tradition=clean(c.tradition,90), era=clean(c.era,80), attribution=clean(c.attribution,260), license=clean(c.license,260);
  if(c.type==='commentary'&&(!body||!tradition||!attribution||!license))return null;
- const teacher=clean(c.teacher,140), seasonal=clean(c.seasonal,80);
+ const teacher=clean(c.teacher,140), seasonal=clean(c.seasonal,80), translationKind=clean(c.translationKind,55);
  const requested=clean(c.rendering,60).toLowerCase();
  const rendering=['translation','paraphrase','reflection'].includes(requested)?requested:/paraphrase|summary/i.test(license)?'paraphrase':c.type==='commentary'?'rendering':'';
  const translationUrl=typeof c.translationUrl==='string'?safeURL(c.translationUrl)?.href:'';
- const media={translation,translationUrl,tradition,era,attribution,license,portion:name,teacher,rendering,seasonal};
+ const media={translation,translationUrl,tradition,era,attribution,license,portion:name,teacher,rendering,seasonal,translationKind};
  if(c.type==='video'&&YT_ID.test(c.videoId||'')) media.videoId=c.videoId; 
  if(c.type==='image'){
   const img=safeURL(c.imageUrl,location.href);
@@ -278,7 +278,7 @@ function post(row){
  }else if(meta.attribution)c.append(el('p',meta.attribution,'card-credit'));
  if(meta.translation&&meta.translation!==body){
   const d=el('details',null,'commentary-details');
-  const synopsis=meta.rendering==='paraphrase'?'Read more':meta.rendering==='rendering'?'Read fuller rendering':'Read fuller translation';
+  const synopsis=meta.translationKind==='selected-original-rendering'?'Read fuller translation':meta.rendering==='paraphrase'?'Read more':meta.rendering==='rendering'?'Read fuller rendering':'Read fuller translation';
   d.append(el('summary',synopsis),el('p',meta.translation));c.append(d);
  }
  if(meta.translationUrl&&safeURL(meta.translationUrl)){
