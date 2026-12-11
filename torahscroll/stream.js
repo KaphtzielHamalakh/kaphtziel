@@ -17,7 +17,11 @@ function catalogRow(c){
  if(!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$/.test(id)||!name||!title||!source||!url)return null;
  const body=clean(c.excerpt,900), translation=clean(c.translation,16000), tradition=clean(c.tradition,90), era=clean(c.era,80), attribution=clean(c.attribution,260), license=clean(c.license,260);
  if(c.type==='commentary'&&(!body||!tradition||!attribution||!license))return null;
- const media={translation,tradition,era,attribution,license,portion:name};
+ const teacher=clean(c.teacher,140), seasonal=clean(c.seasonal,80);
+ const requested=clean(c.rendering,60).toLowerCase();
+ const rendering=['translation','paraphrase','reflection'].includes(requested)?requested:/paraphrase|summary/i.test(license)?'paraphrase':c.type==='commentary'?'rendering':'';
+ const translationUrl=typeof c.translationUrl==='string'?safeURL(c.translationUrl)?.href:'';
+ const media={translation,translationUrl,tradition,era,attribution,license,portion:name,teacher,rendering,seasonal};
  if(c.type==='video'&&YT_ID.test(c.videoId||'')) media.videoId=c.videoId; 
  if(c.type==='image'){
   const img=safeURL(c.imageUrl,location.href);
@@ -118,7 +122,7 @@ function anchor(label,url){const a=el('a',label);const u=safeURL(url);if(u)a.hre
 const paths={All:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',Torah:'M12 6v15M12 6C8 3 4 4 3 5v14c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 1Z',Teaching:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Commentary:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Video:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z M10 8l6 4-6 4Z',Audio:'M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3z',Art:'M3 4h18v16H3zM3 17l6-6 4 4 2-2 6 6M15 8h.01',Saved:'M6 3h12v18l-6-4-6 4z',External:'M13 5h6v6m0-6-8 8m7 1v5H5V6h5',Hasidic:'M12 3v18m-6-12 6-3 6 3M6 13l6-3 6 3',Kabbalistic:'M12 2l4 7 6 3-6 3-4 7-4-7-6-3 6-3z',Rabbinic:'M3 5h18v13H3zM7 9h10m-10 4h7'};
 function icon(key){const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');svg.setAttribute('class','icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');path.setAttribute('d',paths[key]||paths.Teaching);svg.append(path);return svg}
 function setView(name,scroll=false){filter=name;$('#search').value='';render(true);if(scroll)window.scrollTo({top:0,behavior:'auto'})}
-function matchCards(entries,query){const words=query.normalize('NFKD').replace(/\p{M}/gu,'').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return entries.filter(c=>{const d=c[7]||{}, hay=[c[1],c[2],c[3],c[4],c[6],d.translation,d.era,d.tradition,d.attribution].join(' ').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase();return words.every(w=>hay.includes(w))})}
+function matchCards(entries,query){const words=query.normalize('NFKD').replace(/\p{M}/gu,'').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return entries.filter(c=>{const d=c[7]||{}, hay=[c[1],c[2],c[3],c[4],c[6],d.translation,d.era,d.tradition,d.attribution,d.teacher,d.seasonal].join(' ').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase();return words.every(w=>hay.includes(w))})}
 function inFilter(row,name){
  if(name==='All'||name==='Saved')return true;
  if(name==='Teaching')return row[1]==='Teaching'||row[1]==='Commentary';
@@ -146,9 +150,10 @@ function stageVideo(title,id){
  const play=el('button','Play here');play.type='button';play.hidden=!optIn;
  const text=el('p','YouTube video');
  preview.append(icon('Video'),text,play);stage.append(preview);outer.append(stage);
- const controls=el('div',null,'video-inline-controls'), mute=el('button','Unmute'), retry=el('button','Play muted');
- mute.type=retry.type='button';retry.hidden=true;controls.hidden=true;controls.append(retry,mute);outer.append(controls);
- const info={stage,preview,text,controls,mute,retry,manualButton:play,title,id,failed:false};
+ const controls=el('div',null,'video-inline-controls'), mute=el('button','Unmute'), retry=el('button','Play muted'), status=el('p',null,'video-status');
+ status.setAttribute('role','status');status.hidden=true;
+ mute.type=retry.type='button';retry.hidden=true;controls.hidden=true;controls.append(status,retry,mute);outer.append(controls);
+ const info={stage,preview,text,controls,mute,retry,status,manualButton:play,title,id,failed:false};
  play.addEventListener('click',()=>{if(!optIn)return;videoFocus=info;scanVideos();});
  videoStages.add(info);
  return outer;
@@ -169,7 +174,7 @@ function youtubeAPI(){
 function stopPlayer(){
  const p=liveVideo;liveVideo=null;
  if(!p)return;
- clearTimeout(p.timeout);
+ clearTimeout(p.timeout);clearTimeout(p.playTimeout);
  try{p.player?.destroy();}catch{}
  p.frame?.remove();p.info.preview.hidden=false;p.info.controls.hidden=true;
 }
@@ -177,6 +182,23 @@ function failVideo(entry){
  if(liveVideo!==entry)return;
  entry.info.failed=true;entry.info.text.textContent='Playback unavailable here. Open the video on YouTube below.';
  entry.info.manualButton.hidden=true;stopPlayer();
+}
+function playbackHint(entry,message){
+ if(liveVideo!==entry)return;
+ const {info}=entry;
+ info.controls.hidden=false;info.retry.hidden=false;info.status.hidden=false;info.status.textContent=message;
+}
+function playMuted(entry,target){
+ const {info}=entry;
+ if(liveVideo!==entry||!optIn||document.hidden||visiblePlayer(info.stage)<=.5)return;
+ clearTimeout(entry.playTimeout);
+ info.retry.hidden=true;info.status.hidden=true;target.mute();info.mute.textContent='Unmute';
+ entry.playTimeout=setTimeout(()=>{
+  if(liveVideo!==entry)return;
+  try{if(target.getPlayerState()===1&&target.getCurrentTime()>.08)return;}catch{}
+  playbackHint(entry,'Video hasn’t started. Try playing here, or open it on YouTube.');
+ },5500);
+ target.playVideo();
 }
 function visiblePlayer(stage){
  const b=stage.getBoundingClientRect();
@@ -193,7 +215,7 @@ async function startPlayer(info){
  frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
  const params=new URLSearchParams({enablejsapi:'1',autoplay:'0',playsinline:'1',origin:location.origin,controls:'1'});
  frame.src='https://www.youtube-nocookie.com/embed/'+info.id+'?'+params;
- const session={info,frame,player:null,timeout:null};liveVideo=session;info.preview.hidden=true;info.stage.append(frame);
+ const session={info,frame,player:null,timeout:null,playTimeout:null};liveVideo=session;info.preview.hidden=true;info.stage.append(frame);
  try{
   const yt=await youtubeAPI();
   if(liveVideo!==session||!optIn||visiblePlayer(info.stage)<=.5||document.hidden)return;
@@ -201,14 +223,17 @@ async function startPlayer(info){
   session.player=new yt.Player(frame,{events:{
    onReady:({target})=>{
     if(liveVideo!==session||!optIn||document.hidden||visiblePlayer(info.stage)<=.5){if(liveVideo===session)stopPlayer();return;}
-    clearTimeout(session.timeout);target.mute();
-    info.mute.textContent='Unmute';info.controls.hidden=false;info.retry.hidden=true;
+    clearTimeout(session.timeout);
+    info.controls.hidden=false;
     info.mute.onclick=()=>{if(target.isMuted()){target.unMute();info.mute.textContent='Mute';}else{target.mute();info.mute.textContent='Unmute';}};
-    info.retry.onclick=()=>{target.mute();info.mute.textContent='Unmute';target.playVideo();};
-    target.playVideo();
+    info.retry.onclick=()=>playMuted(session,target);
+    playMuted(session,target);
    },
-   onAutoplayBlocked:()=>{if(liveVideo===session){info.controls.hidden=false;info.retry.hidden=false;}},
-   onStateChange:e=>{if(liveVideo===session&&e.data===1)info.retry.hidden=true;},
+   onAutoplayBlocked:()=>{
+    clearTimeout(session.playTimeout);
+    playbackHint(session,'Tap Play muted to start this video.');
+   },
+   onStateChange:e=>{if(liveVideo===session&&e.data===1){info.retry.hidden=true;info.status.hidden=true;}},
    onError:()=>failVideo(session)
   }});
  }catch{failVideo(session);}
@@ -236,8 +261,10 @@ function post(row){
  const [id,kind,title,body,credit,url,he,meta={}]=row;
  const c=el('article',null,'card');c.dataset.kind=kind;c.dataset.cardId=id;
  const header=el('header',null,'post-head'), avatar=el('div',null,'avatar'), by=el('div',null,'post-author');
- avatar.append(icon(kind));const parts=String(credit).split(' · ');
- by.append(el('strong',parts[0]),el('span',[kind,meta.tradition,meta.era,...parts.slice(1)].filter(Boolean).join(' · ')));
+ avatar.append(icon(kind));const parts=String(credit).split(' · '), commentary=kind==='Commentary';
+ const who=commentary?(meta.teacher||meta.attribution||parts[0]):parts[0];
+ const renderingLabel={paraphrase:'Teaching in our words',translation:'TorahScroll translation',reflection:'Reflection',rendering:'TorahScroll rendering'};
+ by.append(el('strong',who),el('span',[kind,meta.tradition,meta.era,meta.seasonal,...parts.slice(1)].filter(Boolean).join(' · ')));
  header.append(avatar,by);c.append(header);
  const copy=el('div',null,(kind==='Torah'&&he)||kind==='Commentary'?'post-copy quote':'post-copy');copy.append(el('h2',title));if(body)copy.append(el('p',body));c.append(copy);
  if(kind==='Video'&&meta.videoId&&filter!=='Saved')c.append(stageVideo(title,meta.videoId));
@@ -245,14 +272,23 @@ function post(row){
   const figure=el('figure',null,'post-art'),img=el('img');img.alt=meta.imageAlt||title;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
   img.addEventListener('error',()=>{img.hidden=true;},{once:true});img.src=meta.imageUrl;
   figure.append(img,el('figcaption',[meta.attribution,meta.license].filter(Boolean).join(' · ')));c.append(figure);
+ }else if(commentary){
+  const citation=[parts[0]!==who?parts[0]:'',renderingLabel[meta.rendering]].filter(Boolean).join(' · ');
+  if(citation)c.append(el('p',citation,'card-credit'));
  }else if(meta.attribution)c.append(el('p',meta.attribution,'card-credit'));
  if(meta.translation&&meta.translation!==body){
-  const d=el('details',null,'commentary-details');d.append(el('summary',/paraphrase|summary/i.test(meta.attribution)?'Read the fuller paraphrase':'Read the fuller translation'),el('p',meta.translation));c.append(d);
+  const d=el('details',null,'commentary-details');
+  const synopsis=meta.rendering==='paraphrase'?'Read more':meta.rendering==='rendering'?'Read fuller rendering':'Read fuller translation';
+  d.append(el('summary',synopsis),el('p',meta.translation));c.append(d);
+ }
+ if(meta.translationUrl&&safeURL(meta.translationUrl)){
+  const link=anchor('Read translation ↗',meta.translationUrl);
+  link.className='card-credit translation-link';c.append(link);
  }
  if(he){const d=el('details',null,'hebrew-details'),h=el('p',he);h.dir='rtl';h.lang='he';d.append(el('summary','Show Hebrew'),h);c.append(d)}
- const label=kind==='Video'?'Watch on YouTube':kind==='Audio'?'Listen':kind==='Art'?'View original':'Read source';
+ const label=kind==='Video'?(meta.videoId?'Watch on YouTube':'Watch'):kind==='Audio'?'Listen':kind==='Art'?'View original':'Read source';
  const bar=el('div',null,'post-actions'), link=anchor('',url), btn=el('button',null,'action');
- link.className='action';link.append(icon('External'),el('span',kind==='Video'&&!meta.videoId?'Watch':label));link.setAttribute('aria-label',label+': '+credit);
+ link.className='action';link.append(icon('External'),el('span',label));link.setAttribute('aria-label',label+': '+credit);
  btn.type='button';syncSave(btn,id);btn.onclick=()=>{if(Object.hasOwn(saved,id))delete saved[id];else saved[id]=row;put('saved',saved);if(filter==='Saved')render(true);else syncSave(btn,id)};bar.append(link,btn);c.append(bar);return c;
 }
 const BATCH=8;
