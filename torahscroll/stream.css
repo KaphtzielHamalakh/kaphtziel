@@ -1,0 +1,25 @@
+
+.video-settings{margin:.2rem .85rem .8rem;padding:.6rem .75rem;border:1px solid #dbe6f7;border-radius:.68rem;background:#f5f8ff;color:#233e58}
+.video-settings label{display:flex;align-items:center;gap:.55rem;font-weight:690;font-size:.9rem;min-height:36px;cursor:pointer}
+.video-settings input{width:1.15rem;height:1.15rem;accent-color:#1559ad;flex:none}
+.video-settings p{margin:.13rem 0 0;font-size:.79rem;color:#425973}
+.section{min-height:1.2rem}
+#feed-sentinel{height:1px}
+.feed-end{text-align:center;font-size:.86rem}
+.card[data-kind="Commentary"] .post-copy p{font:1.2rem/1.6 var(--serif);margin-bottom:.5rem}
+.commentary-details{margin:.15rem 1rem 1rem;padding:.55rem .65rem;background:#f6f8fb;border:1px solid #e6ebf1;border-radius:.52rem}
+.commentary-details summary{cursor:pointer;color:#1559ad;font-size:.9rem;font-weight:680}
+.commentary-details p{white-space:pre-line;font:1rem/1.65 var(--serif);margin:.52rem 0 .1rem}
+.card-credit{margin:.05rem 1rem .65rem;color:#4b5e70;font-size:.76rem}
+.post-art{margin:0;padding:0}
+.post-art img{display:block;margin-inline:auto;width:100%;height:auto;max-height:520px;object-fit:contain;background:#efebe2;object-position:center}
+.post-art figcaption{padding:.45rem 1rem;color:#4e5760;font-size:.78rem;background:#f8f7f3}
+.video-stage{display:grid;place-items:center;width:100%;min-height:200px;aspect-ratio:16/9;position:relative;background:radial-gradient(ellipse at 46% 28%,#213f5b,#0f1a27);color:#f5f7ff;overflow:hidden}
+.video-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-preview{display:grid;justify-items:center;text-align:center;padding:.4rem 1rem;gap:.45rem}
+.video-preview .icon{width:2.4rem;height:2.4rem;padding:.43rem;border:1px solid #b2c5df;border-radius:.7rem;background:#24496a}
+.video-preview p{margin:0;font-size:.83rem;color:#e0ebf8}
+.video-preview button,.video-inline-controls button{border:1px solid #91accf;color:white;background:#193c60;border-radius:.5rem;padding:.4em .7em;min-height:40px;font-size:.86rem}
+.video-inline-controls{display:flex;justify-content:flex-end;gap:.5rem;padding:.38rem .6rem;background:#1c2c3d}
+.video-inline-controls button[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
