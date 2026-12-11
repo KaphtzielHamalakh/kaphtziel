@@ -125,7 +125,7 @@ function selectCards(e){
 }
 function el(tag,value,cls){const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n}
 function anchor(label,url){const a=el('a',label);const u=safeURL(url);if(u)a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}
-const paths={All:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',Torah:'M12 6v15M12 6C8 3 4 4 3 5v14c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 1Z',Teaching:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Commentary:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Video:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z M10 8l6 4-6 4Z',Audio:'M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3z',Art:'M3 4h18v16H3zM3 17l6-6 4 4 2-2 6 6M15 8h.01',Saved:'M6 3h12v18l-6-4-6 4z',External:'M13 5h6v6m0-6-8 8m7 1v5H5V6h5',Share:'m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13',Reflect:'m4 16 12-12 4 4L8 20H4zM14 6l4 4',Hasidic:'M12 3v18m-6-12 6-3 6 3M6 13l6-3 6 3',Kabbalistic:'M12 2l4 7 6 3-6 3-4 7-4-7-6-3 6-3z',Rabbinic:'M3 5h18v13H3zM7 9h10m-10 4h7'};
+const paths={All:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',Torah:'M12 6v15M12 6C8 3 4 4 3 5v14c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 1Z',Teaching:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Commentary:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7',Video:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z M10 8l6 4-6 4Z',Audio:'M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3z',Art:'M3 4h18v16H3zM3 17l6-6 4 4 2-2 6 6M15 8h.01',Saved:'M6 3h12v18l-6-4-6 4z',External:'M13 5h6v6m0-6-8 8m7 1v5H5V6h5',Thread:'M7 4a2 2 0 1 0 0 .01m10 0a2 2 0 1 0 0 .01M7 6v7a4 4 0 0 0 4 4h3m3-11v8m-3 3a3 3 0 1 0 6 0 3 3 0 1 0-6 0',Practice:'M12 2v4m0 12v4M2 12h4m12 0h4M7 7l2 2m6 6 2 2m0-10-2 2m-6 6-2 2',Share:'m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13',Reflect:'m4 16 12-12 4 4L8 20H4zM14 6l4 4',Hasidic:'M12 3v18m-6-12 6-3 6 3M6 13l6-3 6 3',Kabbalistic:'M12 2l4 7 6 3-6 3-4 7-4-7-6-3 6-3z',Rabbinic:'M3 5h18v13H3zM7 9h10m-10 4h7'};
 function icon(key){const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');svg.setAttribute('class','icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');path.setAttribute('d',paths[key]||paths.Teaching);svg.append(path);return svg}
 function setView(name,scroll=false){filter=name;$('#search').value='';render(true);if(scroll)window.scrollTo({top:0,behavior:'auto'})}
 function matchCards(entries,query){const words=query.normalize('NFKD').replace(/\p{M}/gu,'').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return entries.filter(c=>{const d=c[7]||{}, hay=[c[1],c[2],c[3],c[4],c[6],d.translation,d.era,d.tradition,d.attribution,d.teacher,d.seasonal,filter==='Saved'?notes[c[0]]:''].join(' ').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase();return words.every(w=>hay.includes(w))})}
@@ -515,6 +515,17 @@ function post(row,{shared=false}={}){
  share.className=reflect.className='action';
  share.append(icon('Share'),el('span','Share'));reflect.append(icon('Reflect'),el('span','Reflect'));
  bar.append(link,btn,share,reflect);
+ if(window.TorahScrollSit?.canOpen(row)){
+  const sit=uiButton('',()=>{
+   if(shareDialog.open)shareDialog.close();
+   window.TorahScrollSit.open(row,{trigger:sit,onReflect:reflectOn});
+  });
+  sit.className='action';sit.append(icon('Practice'),el('span','Sit with this'));bar.append(sit);
+ }
+ if(window.TorahScrollDiscovery&&['Torah','Teaching','Commentary'].includes(kind)&&!meta.library&&!meta.revisit&&body){
+  const more=uiButton('',()=>showThread(row));
+  more.className='action';more.append(icon('Thread'),el('span','Follow the thread'));bar.append(more);
+ }
  if(filter==='Saved'&&!shared){
   const pin=uiButton(pinned.has(id)?'Unpin':'Pin',()=>{if(pinned.has(id))pinned.delete(id);else pinned.add(id);put('notebook-pins-v1',[...pinned]);render(true);});
   pin.className='action';pin.setAttribute('aria-pressed',String(pinned.has(id)));bar.append(pin);
@@ -522,24 +533,80 @@ function post(row,{shared=false}={}){
  }
  c.append(bar);return c;
 }
+const practiceButton=$('#start-practice');
+const gateButton=$('#open-gate');
+function discoveryPool(row){
+ const historical=row?.[7]?.portion||Object.entries(seed).find(([,items])=>items.some(item=>item[0]===row?.[0]))?.[0];
+ const active=edition?parshaNames(edition):new Set();
+ if(historical&&!active.has(parshaSlug(historical))){
+  const name=parshaSlug(historical);
+  const extra=Object.entries(seed).filter(([n])=>parshaSlug(n)===name).flatMap(([,items])=>items);
+  return {week:new Set([name]),pool:uniqueRows(catalogByParsha.get(name)||[],extra)};
+ }
+ return {week:active,pool:cards};
+}
+function showThread(row){
+ const d=window.TorahScrollDiscovery;if(!d)return;
+ const {week,pool}=discoveryPool(row);
+ const related=d.followThread(row,pool,{week,limit:3});
+ if(!related.length){showCardDialog('Follow the thread',el('p','No close companion teaching is available for this post yet.'),anchor('Read the original source ↗',row[5]));return;}
+ const results=el('div',null,'thread-results');
+ for(const {row:nearby,reason} of related){
+  const section=el('section');
+  section.append(el('p',reason,'notebook-note'),post(nearby,{shared:true}));results.append(section);
+ }
+ showCardDialog('Follow the thread',el('p','More to read alongside “'+row[2]+'”.'),results);
+}
+function openGate(){
+ const d=window.TorahScrollDiscovery;if(!d||!edition)return;
+ const state=get('gate-history-v1',{}), week=parshaNames(edition);
+ const {row,recent}=d.openGate(cards,{week,recent:state?.date===edition.date?state.recent:[]});
+ if(!row){showCardDialog('Open a Gate',el('p','There aren’t any eligible teachings for this week yet.'));return;}
+ put('gate-history-v1',{date:edition.date,recent});
+ showCardDialog('Open a Gate',post(row,{shared:true}),uiButton('Another teaching',openGate));
+}
+gateButton.onclick=openGate;
+practiceButton.onclick=()=>{
+ const practice=cards.find(row=>window.TorahScrollSit?.canOpen(row));
+ if(practice)window.TorahScrollSit.open(practice,{trigger:practiceButton,onReflect:reflectOn});
+};
+document.addEventListener('torahscroll:sit-change',event=>{if(event.detail?.open)stopPlayer();else queueVideos();});
 const BATCH=8;
+const returnToReading=get('weekly-progress-v1',null);
+const resume=$('#continue-reading');
+const readTracker=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ if(filter!=='All'||$('#search').value.trim()||window.scrollY<150||document.querySelector('dialog[open]')||!edition)return;
+ const current=entries.filter(e=>e.isIntersecting&&e.intersectionRatio>=.58).at(-1)?.target.dataset.cardId;
+ if(current&&cards.some(row=>row[0]===current))put('weekly-progress-v1',{date:edition.date,card:current});
+},{threshold:[.58]}):null;
+resume.onclick=()=>{
+ const i=cards.findIndex(row=>row[0]===returnToReading?.card);
+ if(i<0)return;
+ filter='All';$('#search').value='';render(true);
+ per=Math.ceil((i+1)/BATCH)*BATCH;render();
+ const target=[...$('#feed').children].find(node=>node.dataset.cardId===returnToReading.card);
+ if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:'instant'});}
+};
 function render(reset=false){
- if(reset){per=BATCH;stopPlayer();videoStages.clear();videoFocus=null;}
+ if(reset){per=BATCH;stopPlayer();videoStages.clear();videoFocus=null;readTracker?.disconnect();}
  const fs=$('#filters');if(!fs.children.length){
   for(const name of ['All','Torah','Teaching','Rabbinic','Hasidic','Kabbalistic','Video','Audio','Art']){
    const b=el('button',null,'chip'), mark=el('span',null,'chip-mark');b.type='button';b.dataset.filter=name;mark.append(icon(name));b.append(mark,el('span',name));b.onclick=()=>setView(name);fs.append(b);
   }
  }
  for(const b of fs.children)b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
- for(const b of document.querySelectorAll('.dock button')){if(b.dataset.view===(filter==='Saved'?'Saved':'All'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+ practiceButton.disabled=!cards.some(row=>window.TorahScrollSit?.canOpen(row));
+ gateButton.hidden=filter!=='All'||!!$('#search').value.trim();gateButton.disabled=!cards.length||!window.TorahScrollDiscovery;
+ for(const b of document.querySelectorAll('.dock [data-view]')){if(b.dataset.view===(filter==='Saved'?'Saved':'All'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  $('#video-settings').hidden=filter==='Saved';$('#notebook-toolbar').hidden=filter!=='Saved';
  const box=$('#search');box.placeholder=filter==='Saved'?'Search your notebook':'Search this week’s feed';
  const f=$('#feed'),q=box.value, varied=cards.concat(movement.extra.filter(row=>!row[7]?.revisit||qualifyContinuation()));
  const rows=(filter==='Saved'?Object.values(saved).sort((a,b)=>Number(pinned.has(b[0]))-Number(pinned.has(a[0]))):varied.filter(c=>inFilter(c,filter))).filter(c=>Array.isArray(c)&&c.length>=6), list=matchCards(rows,q);
+ resume.hidden=filter!=='All'||!!q.trim()||!edition||edition.date!==returnToReading?.date||!cards.some(row=>row[0]===returnToReading.card);
  const mainLabel=filter==='Saved'?'Your notebook':filter==='All'?'This week’s stream':filter;
  $('#section').textContent=q.trim()?list.length+' matching '+(list.length===1?'post':'posts'):mainLabel+(qualifyContinuation()&&cards.length?' · '+cards.length+' selected posts':list.length?' · '+list.length+' '+(list.length===1?'post':'posts'):'');
  if(reset||!list.length)f.replaceChildren();
- for(let i=f.children.length;i<Math.min(per,list.length);i++)f.append(post(list[i]));
+ for(let i=f.children.length;i<Math.min(per,list.length);i++){const node=post(list[i]);f.append(node);if(filter==='All'&&!q.trim()&&i<cards.length)readTracker?.observe(node);}
  if(!list.length)f.append(el('p',q.trim()?'No posts match this search.':filter==='Saved'?'Save a post or write a reflection to find it here later.':edition?'Nothing in this category yet. Try All or Torah.':'The calendar is unavailable. Try again when you’re online.','note'));
  const canContinue=qualifyContinuation()&&Boolean(cards.length);
  $('#more').hidden=list.length<=per&&!canContinue;
