@@ -5673,6 +5673,48 @@
       "license": "Public Domain",
       "imageUrl": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/642897/1337694/main-image",
       "imageAlt": "An engraving of Yaakov sitting on a bed with his hands crossed over his two grandchildren."
+    },
+    {
+      "id": "ts-vc-dec13-harrison-lithwick",
+      "parsha": "vayechi",
+      "type": "commentary",
+      "title": "The spark across a family rift",
+      "sourceRef": "Using Our “God-Sparks” to Reconcile Our Relationships",
+      "sourceUrl": "https://reformjudaism.org/learning/torah-study/torah-commentary/using-our-god-sparks-reconcile-our-relationships",
+      "era": "Contemporary",
+      "tradition": "Reform Jewish commentary",
+      "excerpt": "Chaim Harrison and Rabbi Dara Lithwick read Yosef through Rebbe Nachman: a nekudah, a point of divine light, can reach another person even when a history of hurt keeps them apart.",
+      "translation": "",
+      "attribution": "Chaim Harrison and Rabbi Dara Lithwick",
+      "license": "Original TorahScroll paraphrase; links to original publisher; no text reproduced."
+    },
+    {
+      "id": "ts-vc-dec13-hochstein",
+      "parsha": "vayechi",
+      "type": "commentary",
+      "title": "The God whom Hagar sees",
+      "sourceRef": "Vayechi: Seeing in Genesis",
+      "sourceUrl": "https://www.hartman.org.il/vayechi-seeing-in-genesis/",
+      "era": "Contemporary",
+      "tradition": "Contemporary biblical interpretation",
+      "excerpt": "Rabbi Avital Hochstein looks back across Bereishit from its closing portion and notices a shift: Hagar, who is seen in her distress, also sees God and gives that encounter a name.",
+      "translation": "",
+      "attribution": "Rabbi Avital Hochstein",
+      "license": "Original TorahScroll paraphrase; links to original publisher; no text reproduced."
+    },
+    {
+      "id": "ts-vc-dec13-alpert",
+      "parsha": "vayechi",
+      "type": "commentary",
+      "title": "When the harm reaches beyond us",
+      "sourceRef": "Dvar Tzedek: Vayechi (5769)",
+      "sourceUrl": "https://ajws.org/dvar-tzedek/vayechi-5769/",
+      "era": "Contemporary",
+      "tradition": "Jewish social justice commentary",
+      "excerpt": "Rabbi Alana Alpert hears Yaakov move from fearing what Shimon and Levi’s violence will cost his own family to condemning the harm itself, a shift that asks whose suffering moves us to act.",
+      "translation": "",
+      "attribution": "Rabbi Alana Alpert",
+      "license": "Original TorahScroll paraphrase; links to original publisher; no text reproduced."
     }
   ]
 }
