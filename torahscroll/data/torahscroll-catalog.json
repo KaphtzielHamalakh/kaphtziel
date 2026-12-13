@@ -5657,6 +5657,22 @@
       "translation": "Yosef names the harm his brothers meant to do and sees a different outcome: many people survived. Then he promises food for them and their children. The story moves from a different reading of the past to a concrete commitment for the future.",
       "attribution": "Genesis",
       "license": "Original TorahScroll rendering of the historical source; no modern English edition reproduced."
+    },
+    {
+      "id": "ts-vc-dec13-met",
+      "parsha": "vayechi",
+      "type": "image",
+      "title": "Yaakov blesses Ephraim and Manasseh",
+      "sourceRef": "The Metropolitan Museum of Art · 642897",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/642897",
+      "excerpt": "An 1881 wood engraving of Yaakov’s blessing of Yosef’s two sons, from Dalziels’ Bible Gallery.",
+      "translation": "",
+      "era": "Historical art",
+      "tradition": "",
+      "attribution": "Dalziel Brothers, after Frederick Richard Pickersgill · The Metropolitan Museum of Art",
+      "license": "Public Domain",
+      "imageUrl": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/642897/1337694/main-image",
+      "imageAlt": "An engraving of Yaakov sitting on a bed with his hands crossed over his two grandchildren."
     }
   ]
 }
