@@ -5,6 +5,7 @@ from collections import defaultdict, Counter, deque
 from urllib.parse import quote
 EXPORT = "https://storage.googleapis.com/sefaria-export/links"
 PAGE_SIZE = 60
+PORTION_CAP = 3000  # bounded first public release of the archive
 # Standard annual-cycle Torah reading coordinates (without holiday maftir).
 BOOKS = {
  "Genesis": "bereshit/1:1/6:8 noach/6:9/11:32 lechlecha/12:1/17:27 vayera/18:1/22:24 chayeisara/23:1/25:18 toldot/25:19/28:9 vayetzei/28:10/32:3 vayishlach/32:4/36:43 vayeshev/37:1/40:23 miketz/41:1/44:17 vayigash/44:18/47:27 vayechi/47:28/50:26",
@@ -44,7 +45,7 @@ def file(n):
 def layer(work,category):
  for prefix,name in (("Or HaChaim","Or HaChaim · Torah commentary"),("Sefat Emet","Hasidic commentary"),("Kedushat Levi","Hasidic commentary"),("Mei HaShiloach","Hasidic commentary"),("Noam Elimelech","Hasidic commentary")):
   if work.startswith(prefix): return name
- return category
+ return "Hasidic commentary" if category=="Chasidut" else category
 def ordered(rows):
  workq=defaultdict(deque)
  for r in sorted(rows,key=lambda r:(r[0].casefold(),r[1].casefold())):
@@ -83,15 +84,16 @@ def main():
  assert len(portions)==54 and min(map(len,portions.values()))>0
  totals={}
  for slug,rows in sorted(portions.items()):
-  arr=[card(slug,r) for r in ordered(rows)]
+  selected=list(__import__('itertools').islice(ordered(rows),PORTION_CAP))
+  arr=[card(slug,r) for r in selected]
   p=(len(arr)+PAGE_SIZE-1)//PAGE_SIZE
   assert len({v['id'] for v in arr})==len(arr)
-  index=dict(schemaVersion=1,count=len(arr),pageSize=PAGE_SIZE,pages=p)
+  index=dict(schemaVersion=1,count=len(arr),pageSize=PAGE_SIZE,pages=p,availableCount=len(rows))
   for i in range(p):dump(dest/slug/f"{i+1}.json",dict(schemaVersion=1,cards=arr[i*PAGE_SIZE:(i+1)*PAGE_SIZE]))
   dump(dest/slug/"index.json",index)
-  totals[slug]=dict(count=len(arr),works=len({r[1] for r in rows}),
-   orHaChaim=sum(r[1]=="Or HaChaim on "+r[3].split()[0] for r in rows),
-   traditions=dict(Counter(layer(r[1],r[2]) for r in rows)))
+  totals[slug]=dict(count=len(arr),availableCount=len(rows),works=len({r[1] for r in selected}),
+   orHaChaim=sum(r[1]=="Or HaChaim on "+r[3].split()[0] for r in selected),
+   traditions=dict(Counter(layer(r[1],r[2]) for r in selected)))
  dump(dest/"index.json",dict(schemaVersion=1,portions=totals))
  print(json.dumps({k:v["count"] for k,v in totals.items()},sort_keys=True))
 if __name__=="__main__":main()
