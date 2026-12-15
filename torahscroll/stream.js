@@ -25,6 +25,7 @@ function catalogRow(c){
  const rendering=['translation','paraphrase','reflection'].includes(requested)?requested:/paraphrase|summary/i.test(license)?'paraphrase':c.type==='commentary'?'rendering':'';
  const translationUrl=typeof c.translationUrl==='string'?safeURL(c.translationUrl)?.href:'';
  const media={translation,translationUrl,tradition,era,attribution,license,portion:name,teacher,rendering,seasonal,translationKind};
+ if(id.startsWith('ts-linked-')&&srcHosts.has(url.hostname)){media.library=true;media.rendering='';}
  if(c.type==='video'&&YT_ID.test(c.videoId||'')){media.videoId=c.videoId;media.language=c.language==='he'?'Hebrew':'';} 
  if(c.type==='image'){
   const img=safeURL(c.imageUrl,location.href);
@@ -403,6 +404,7 @@ const sharedCatalogRow=id=>{
  for(const rows of Object.values(seed)){const match=rows.find(row=>row[0]===id);if(match)return match;}
 };
 function postShareURL(row){
+ if(row[7]?.library)return safeURL(row[5])?.href||'https://kaphtziel.com/torahscroll/';
  const known=sharedCatalogRow(row[0]);
  if(!known)return safeURL(row[5])?.href||'https://kaphtziel.com/torahscroll/';
  return 'https://kaphtziel.com/torahscroll/#card='+encodeURIComponent(row[0]);
