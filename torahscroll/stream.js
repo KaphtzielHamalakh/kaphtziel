@@ -294,97 +294,57 @@ window.addEventListener('pagehide',stopPlayer);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlayer();else queueVideos()});
 reduce.addEventListener?.('change',queueVideos);
 function qualifyContinuation(){
- return false; // Link-only fallback must not become a reading card.
+ return Boolean(edition&&movement.editorial?.length&&filter==='All'&&!$('#search').value.trim());
 }
 function updateContinuation(e){
  const key=e?.title&&e?.date?e.title+'@'+e.date:'';
  if(movement.key!==key){
   movement=newContinuation(key);
-  if(e)movement.linked={queue:[...parshaNames(e)].filter(x=>/^[a-z]+$/.test(x)).reverse().map(slug=>({slug,next:1,pages:0}))};
+  movement.editorial=e?[...parshaNames(e)].filter(x=>/^[a-z]+$/.test(x)).reverse().map(slug=>({slug,next:1,pages:0})):[];
  }
- movement.anchors=continuator?.anchorsForEdition(e)||[];
 }
-
-// Prefer the same bounded, citation-only pages as native. Failure leaves the curated
-// feed and existing direct-library continuation available.
-async function getLinkedPage(m){
- const state=m.linked;
- if(!state||!state.queue.length)return null;
- const parse=async (slug,file)=>{
-  const u=new URL('./data/linked/'+encodeURIComponent(slug)+'/'+file+'.json',location.href);
-  const res=await fetch(u,{signal:AbortSignal.timeout(8000)});
-  if(!res.ok)throw Error('Linked source page unavailable');
-  const payload=await res.json();
-  if(payload?.schemaVersion!==1)throw Error('Linked source version');
-  return payload;
- };
- const pending=state.queue.length;
- for(let i=0;i<pending;i++){
-  const item=state.queue.shift();
-  try{
-   if(!item.pages){
-    const p=await parse(item.slug,'index');
-    if(!Number.isInteger(p.pages)||p.pages<1||p.pages>2000||p.pageSize!==60||
-       !Number.isInteger(p.count)||Math.ceil(p.count/p.pageSize)!==p.pages)continue;
-    item.pages=p.pages;
-   }
-   const page=await parse(item.slug,item.next);
-   if(!Array.isArray(page.cards)||page.cards.length>60)continue;
-   item.next++;
-   if(item.next<=item.pages)state.queue.push(item);
-   const seen=new Set([...cards,...m.extra,...m.buffer].map(row=>row[0]));
-   const refs=new Set([...cards,...m.extra,...m.buffer].map(row=>continuator.refKey(row[4]?.split(' · ')[0])).filter(Boolean));
-   const batch=[];
-   for(const c of page.cards){
-    const found=catalogRow(c);
-    if(!found||found.parsha!==item.slug)continue;
-    const row=found.row,k=continuator.refKey(c.sourceRef);
-    if(!row[0].startsWith('ts-linked-')||seen.has(row[0])||!k||refs.has(k))continue;
-    const url=safeURL(row[5]);if(!url||!srcHosts.has(url.hostname))continue;
-    seen.add(row[0]);refs.add(k);row[7].library=true;row[7].rendering='';batch.push(row);
-   }
-   return batch;
-  }catch{ /* Retain curated cards and the original Sefaria fallback. */ }
- }
- return null;
+async function editorialJSON(slug,file){
+ const u=new URL('./data/editorial/'+encodeURIComponent(slug)+'/'+file+'.json',location.href);
+ const res=await fetch(u,{signal:AbortSignal.timeout(8000)});
+ if(!res.ok)throw Error('Editorial page unavailable');
+ const payload=await res.json();
+ if(payload?.schemaVersion!==1)throw Error('Editorial schema');
+ return payload;
 }
-
 async function extendWeek(){
- if(!qualifyContinuation()||movement.working)return;
+ if(!qualifyContinuation()||movement.working||!catalogReady)return;
  const m=movement;
- if(!catalogReady)return;
  m.working=true;
  render();
- const originalCount=cards.length+m.extra.length;
  try{
-  let linked=null;
-  if(m.buffer.length<BATCH)linked=await getLinkedPage(m);
-  if(m!==movement)return;
-  if(linked!==null)m.buffer.push(...linked);
-  if(linked===null&&m.buffer.length<BATCH&&m.index<m.anchors.length&&Date.now()>=m.retryAfter){
-   const here=m.anchors[m.index];
-   const all=[...cards,...m.extra,...m.buffer];
-   const known=new Set(all.map(c=>continuator.refKey(c[4]?.split(' · ')[0])).filter(Boolean));
+  const originalCount=cards.length+m.extra.length;
+  while(m.extra.length+cards.length===originalCount&&m.editorial.length){
+   const item=m.editorial.shift();
    try{
-    const found=await continuator.getLinkRows(here,known);
+    if(!item.pages){
+     const p=await editorialJSON(item.slug,'index');
+     if(!Number.isInteger(p.pages)||p.pages<1||p.pages>2000||
+        !Number.isInteger(p.pageSize)||p.pageSize<1||p.pageSize>100||
+        !Number.isInteger(p.count)||Math.ceil(p.count/p.pageSize)!==p.pages)continue;
+     item.pages=p.pages;item.pageSize=p.pageSize;
+    }
+    const page=await editorialJSON(item.slug,item.next);
     if(m!==movement)return;
-    m.index++;
-    m.buffer.push(...found);
-   }catch{
-    if(m!==movement)return;
-    m.retryAfter=Date.now()+60000;
-   }
+    if(!Array.isArray(page.cards)||page.cards.length>item.pageSize)continue;
+    if(++item.next<=item.pages)m.editorial.push(item);
+    const seen=new Set([...cards,...m.extra].map(x=>x[0]));
+    const refs=new Set([...cards,...m.extra].map(x=>String(x[4]).normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,'')));
+    for(const c of page.cards){
+     if(c?.editorialStatus!=='reviewed'||clean(c.excerpt,900).split(/\s+/).length<8)continue;
+     const found=catalogRow(c);
+     if(!found||found.parsha!==item.slug)continue;
+     const row=found.row,k=String(row[4]).normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,'');
+     if(seen.has(row[0])||(k&&refs.has(k)))continue;
+     seen.add(row[0]);refs.add(k);m.extra.push(row);
+    }
+   }catch{if(m!==movement)return; /* Keep already reviewed cards intact when an index is unavailable. */}
   }
-  if(m!==movement)return;
-  if(m.buffer.length)m.extra.push(...m.buffer.splice(0,BATCH));
-  else if(linked===null&&(m.index>=m.anchors.length||Date.now()<m.retryAfter)){
-   m.extra.push(...continuator.revisitRows(cards,[...cards,...m.extra],m.round++,BATCH));
-  }else if(m.index<m.anchors.length){
-   // Rare verse with no usable links: move to the next without continuously fetching offscreen.
-   const focus=$('#feed-sentinel').getBoundingClientRect();
-   if(focus.top<=innerHeight+300)window.setTimeout(()=>{if(m===movement)void extendWeek()},500);
-  }
-  if(qualifyContinuation()&&cards.length+m.extra.length>originalCount)per=Math.max(per,cards.length+m.extra.length);
+  if(m.extra.length+cards.length>originalCount)per=Math.max(per,originalCount+BATCH);
  }finally{
   m.working=false;
   if(m===movement)render();
