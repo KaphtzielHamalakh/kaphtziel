@@ -566,7 +566,7 @@ function figure(p,a,who=-1){
  B(.089*i,top+.23,-.254,.009,.013,.007,0xffffdb,5);
  line([i*.064,top+.278,-.241],[i*.126,top+.281,-.225],.009,.011,hair,5);
  B(.145*i,top+.162,-.2,.032,.012,.013,0xe07653,5);B(.224*i,top+.215,0,.053,.083,.048,skin,6);B(i*.238,top+.154,.011,.031,.055,.031,brass,6)}
- if(speaker?.i===who&&!voice.paused)B(0,top+.116,-.218,.041,.005+.021*abs(sin(time*16)),.022,0x772e28,6);
+ if(speaker?.i===who&&spokenLine?.active)B(0,top+.116,-.218,.041,.005+.021*abs(sin(time*16)),.022,0x772e28,6);
  line([-.043,top+.118,-.223],[.043,top+.118,-.223],.008,.008,0x703239,5);
  B(0,top+.36,.026,.268,.252,.254,hair,11);
  for(let j=0;j<13;j++){
@@ -636,7 +636,7 @@ function wind(){
  }
 }
 
-let speaker=null;
+let speaker=null,spokenLine=null;
 const KEY='orra-tides-save-1',PREF='orra-settings-1';
 function get(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 function store(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true}catch{return false}}
@@ -653,14 +653,22 @@ function resumeAudio(){
  if(prefs.music&&music.paused&&!document.hidden){if(!music.getAttribute('src'))music.src=musicFiles[trackIdx];music.volume=.001;music.play().catch(()=>{});}
 }
 music.onended=()=>{trackIdx=1-trackIdx;music.src=musicFiles[trackIdx];resumeAudio();};
-function silence(){if('speechSynthesis' in window)window.speechSynthesis.cancel();nowVoice=''}
+function silence(){spokenLine=null;if(window.speechSynthesis)window.speechSynthesis.cancel();nowVoice=''}
 function speak(k){
  silence();const text=lines[k];if(!text)return;nowVoice=k;
- if(!prefs.voice||!('speechSynthesis' in window))return;
+ if(!prefs.voice||!window.speechSynthesis||typeof window.SpeechSynthesisUtterance!=='function')return;
  const dialog=document.createElement('div');dialog.innerHTML=text;
  const utterance=new SpeechSynthesisUtterance(dialog.textContent);utterance.lang='en';utterance.rate=.93;
  const localVoice=window.speechSynthesis.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith('en'));
- if(!localVoice)return;utterance.voice=localVoice;window.speechSynthesis.speak(utterance);
+ if(!localVoice)return;
+ utterance.voice=localVoice;
+ const line=spokenLine={active:false};
+ utterance.onstart=()=>{if(spokenLine===line)line.active=true};
+ utterance.onpause=()=>{if(spokenLine===line)line.active=false};
+ utterance.onresume=utterance.onstart;
+ utterance.onend=utterance.onerror=()=>{if(spokenLine===line)spokenLine=null};
+ try{window.speechSynthesis.speak(utterance)}catch{if(spokenLine===line)spokenLine=null}
+
 }
 function sound(freq=520,len=.6,v=.1,wait=0){
  if(!AC||!prefs.sound)return;
