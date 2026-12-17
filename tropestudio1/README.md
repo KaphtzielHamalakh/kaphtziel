@@ -63,9 +63,7 @@ musical accuracy of the supplied synthesis engine.
 
 ## Source notices
 
-The supplied application's attribution is retained in its About page: melody,
-reading, pronunciation and teaching data originate in Kinnor Software's
-TropeTrainer 3.2 (2005). This adaptation does not grant new rights to those data.
+Kinnor Software’s TropeTrainer 3.2 (2005) was a reference for reverse engineering. The project’s author recreated the cantillation patterns, pronunciation behavior, and reading-selection behavior rather than directly importing the original program’s code or data files. This web edition was then ported from the author’s own Trope Studio Mac app.
 The supplied `data/fric.js` contains the recorded consonants used by the Mac app;
 its synthesizer identifies them as recordings from a macOS Hebrew voice.
 
