@@ -374,15 +374,18 @@ async function extendWeek(){
     if(m!==movement)return;
     if(!Array.isArray(page.cards)||page.cards.length>item.pageSize)continue;
     if(++item.next<=item.pages)m.editorial.push(item);
-    const seen=new Set([...cards,...m.extra].map(x=>x[0]));
-    const refs=new Set([...cards,...m.extra].map(x=>String(x[4]).normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,'')));
+    const displayed=[...cards,...m.extra];
+    const seen=new Set(displayed.map(x=>x[0]));
+    const refs=new Set(displayed.map(x=>String(x[4]).normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,'')));
+    const urls=new Set(displayed.map(x=>safeURL(x[5])?.href).filter(Boolean));
     for(const c of page.cards){
      if(c?.editorialStatus!=='reviewed'||clean(c.excerpt,900).split(/\s+/).length<8)continue;
      const found=catalogRow(c);
      if(!found||found.parsha!==item.slug)continue;
      const row=found.row,k=String(row[4]).normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,'');
-     if(seen.has(row[0])||(k&&refs.has(k)))continue;
-     seen.add(row[0]);refs.add(k);m.extra.push(row);
+     const url=safeURL(row[5])?.href;
+     if(seen.has(row[0])||(k&&refs.has(k))||(url&&urls.has(url)))continue;
+     seen.add(row[0]);refs.add(k);if(url)urls.add(url);m.extra.push(row);
     }
    }catch{if(m!==movement)return; /* Keep already reviewed cards intact when an index is unavailable. */}
   }
