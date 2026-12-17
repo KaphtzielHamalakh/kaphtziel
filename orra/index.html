@@ -636,11 +636,11 @@ function wind(){
  }
 }
 
-let speaker=null,spokenLine=null;
+let speaker=null,spokenLine=null,voiceClip=null;
 const KEY='orra-tides-save-1',PREF='orra-settings-1';
 function get(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 function store(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true}catch{return false}}
-let prefs={voice:false,music:35,sound:43,day:false,detail:1,...get(PREF)};
+let prefs={voice:true,music:35,sound:43,day:false,detail:1,...get(PREF)};
 function blank(){return {x:0,z:155,hp:5,yaw:0,start:'',steps:[0,0,0,0,0,0],lamps:[],memos:[],party:[],seen:[],stock:0,fruit:[],cleared:[],seconds:0,track:0,ending:'',gift:'',last:7,opened:[],day:0}}
 let save=get(KEY),S=blank(),mode='home',page='',started=false,hidden=false,clock=0,toastEnd=0,held={},choices=[],trackIdx=0,nowVoice='',pick=0,dialogSerial=0,action=null,guideUntil=0,styleSave=true;
 const done=i=>S.steps[i]===3,count=()=>S.steps.filter(x=>x===3).length,able=i=>S.party.includes(i);
@@ -653,22 +653,42 @@ function resumeAudio(){
  if(prefs.music&&music.paused&&!document.hidden){if(!music.getAttribute('src'))music.src=musicFiles[trackIdx];music.volume=.001;music.play().catch(()=>{});}
 }
 music.onended=()=>{trackIdx=1-trackIdx;music.src=musicFiles[trackIdx];resumeAudio();};
-function silence(){spokenLine=null;if(window.speechSynthesis)window.speechSynthesis.cancel();nowVoice=''}
-function speak(k){
- silence();const text=lines[k];if(!text)return;nowVoice=k;
- if(!prefs.voice||!window.speechSynthesis||typeof window.SpeechSynthesisUtterance!=='function')return;
+const voiceKeys=new Set(["pro0","pro1","reunion","engine","boat","0a","0b","0c","0d","0e","1a","1b","1c","1d","1e","2a","2b","2c","2d","2e","3a","3b","3c","3d","3e","4a","4b","4c","4d","4e","5a","5b","5c","5d","5e","5f","1f","0g","1g","2g","3g","4g","5g"]);
+function silence(){
+ spokenLine=null;const old=voiceClip;voiceClip=null;
+ if(old){old.onplaying=old.onpause=old.onended=old.onerror=null;old.pause();old.removeAttribute('src');old.load();}
+ if(window.speechSynthesis)window.speechSynthesis.cancel();nowVoice='';
+}
+function speakLocal(text,line){
+ if(spokenLine!==line)return;
+ const synth=window.speechSynthesis;
+ if(!synth||typeof window.SpeechSynthesisUtterance!=='function'){spokenLine=null;return;}
+ const local=synth.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith('en'));
+ if(!local){spokenLine=null;return;}
  const dialog=document.createElement('div');dialog.innerHTML=text;
- const utterance=new SpeechSynthesisUtterance(dialog.textContent);utterance.lang='en';utterance.rate=.93;
- const localVoice=window.speechSynthesis.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith('en'));
- if(!localVoice)return;
- utterance.voice=localVoice;
- const line=spokenLine={active:false};
- utterance.onstart=()=>{if(spokenLine===line)line.active=true};
+ const utterance=new SpeechSynthesisUtterance(dialog.textContent);
+ utterance.lang='en';utterance.rate=.93;utterance.voice=local;
+ utterance.onstart=utterance.onresume=()=>{if(spokenLine===line)line.active=true};
  utterance.onpause=()=>{if(spokenLine===line)line.active=false};
- utterance.onresume=utterance.onstart;
  utterance.onend=utterance.onerror=()=>{if(spokenLine===line)spokenLine=null};
- try{window.speechSynthesis.speak(utterance)}catch{if(spokenLine===line)spokenLine=null}
-
+ try{synth.speak(utterance)}catch{if(spokenLine===line)spokenLine=null}
+}
+function speak(k){
+ silence();const text=Object.hasOwn(lines,k)&&lines[k];if(!text)return;
+ nowVoice=k;if(!prefs.voice)return;
+ const line=spokenLine={active:false};
+ if(!voiceKeys.has(k)){speakLocal(text,line);return;}
+ const clip=voiceClip=new Audio('./voice/'+k+'.mp3');
+ clip.preload='auto';clip.volume=['1','5'].includes(k[0])||k.length>2?1:.8;
+ clip.onplaying=()=>{if(spokenLine===line)line.active=true};
+ clip.onpause=()=>{if(spokenLine===line)line.active=false};
+ clip.onended=()=>{if(spokenLine===line){spokenLine=null;voiceClip=null;}};
+ const fallback=()=>{
+  if(voiceClip!==clip||spokenLine!==line)return;
+  voiceClip=null;clip.onplaying=clip.onpause=clip.onended=clip.onerror=null;clip.pause();
+  line.active=false;speakLocal(text,line);
+ };
+ clip.onerror=fallback;try{Promise.resolve(clip.play()).catch(fallback)}catch{fallback()}
 }
 function sound(freq=520,len=.6,v=.1,wait=0){
  if(!AC||!prefs.sound)return;
@@ -894,7 +914,7 @@ function menu(p){
  html+='<h2>'+(started?'Journey paused':'Settings')+'</h2><p class="note">The Bells of Orra &nbsp; ✦ &nbsp; '+(started?count()+' / 6 bells &nbsp; · &nbsp; '+Math.floor(S.seconds/60)+' minutes':'An adventure across six shores')+'</p>';
  for(let [k,l] of [['music','Music'],['sound','Bells and effects']])html+='<label class="opt"><input type="range" value="'+prefs[k]+'" min="0" max="100" oninput="opts(\''+k+'\',+this.value)"> '+l+'</label>';
  html+='<div class="actions">'+panelButton('Voices '+(prefs.voice?'on':'off'),"opts('voice',!prefs.voice,true)")+panelButton(prefs.day?'Always daylight':'Day and night',"opts('day',!prefs.day,true)")+panelButton('Graphics · '+(prefs.detail?'High':'Light'),"opts('detail',1-prefs.detail,true)")+panelButton('Full screen','fullscreen()')+'</div>';
- html+='<p class="note">The six practices in this fictional story draw on the Mahāyāna pāramitās. This browser edition keeps the game and bell effects. The Other Shore soundtrack was created for Orra with Suno. Recorded narration is not bundled. Subtitles are always on; optional reading uses a local browser voice when available.</p><div id="tools">'+panelButton(started?'Resume':'Back','back()',true)+(started?panelButton('Save journey','back();notifySave()')+panelButton('Save and quit to title','home()'):'')+(save?panelButton('Export save','backup()'):'')+panelButton('Import save','restore()')+'</div>'
+ html+='<p class="note">The six practices in this fictional story draw on the Mahāyāna pāramitās. This browser edition keeps the game and bell effects. The Other Shore soundtrack was created for Orra with Suno. Recorded dialogue from the original game was created with ElevenLabs (elevenlabs.io) and Kokoro. Subtitles are always on; voices can be turned off in Settings.</p><div id="tools">'+panelButton(started?'Resume':'Back','back()',true)+(started?panelButton('Save journey','back();notifySave()')+panelButton('Save and quit to title','home()'):'')+(save?panelButton('Export save','backup()'):'')+panelButton('Import save','restore()')+'</div>'
  }
  $('modal').innerHTML=html+'</section>';
  if(p==='Map'){
