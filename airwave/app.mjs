@@ -14,7 +14,7 @@ const name=n=>{const q=Math.floor(n),half=n-q===.5,m=half?q:Math.round(n);return
 let audio, osc, color, level, oscBus, articulation, lastStrike=null, lfoDepth, src, tracker, job=0, mode='off', hands=[], px=.5, vol=0, demoV=.55, pointer=null, held=false, flipped=false, muted=false, active=false, last=-1, lastRun=0, lastGoodHands=-Infinity, label='';
 const say=t=>{if(t!==label){$('status').textContent=t;label=t;}};
 function sound(){
- if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio is unavailable');audio=new AC();osc=audio.createOscillator();color=audio.createBiquadFilter();color.type='lowpass';level=audio.createGain();level.gain.value=0;articulation=audio.createGain();oscBus=audio.createGain();osc.connect(oscBus).connect(color).connect(articulation).connect(level);setupFx();
+ if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio is unavailable');try{audio=new AC({latencyHint:'interactive'});}catch{audio=new AC();}osc=audio.createOscillator();color=audio.createBiquadFilter();color.type='lowpass';level=audio.createGain();level.gain.value=0;articulation=audio.createGain();oscBus=audio.createGain();osc.connect(oscBus).connect(color).connect(articulation).connect(level);setupFx();
  const lfo=audio.createOscillator();lfo.frequency.value=5;lfoDepth=audio.createGain();lfo.connect(lfoDepth).connect(osc.detune);lfo.start();osc.start();voice();setupBand();}
  return audio.resume();
 }
@@ -22,8 +22,8 @@ function voice(){if(!audio)return;const v=$('voice').value;setSampleVoice(v);osc
 let cameraZone=null;
 function playingNote(p,tuning,root){const n=note(p,tuning,root);return instrumentViewOn&&$('voice').value!=='classic'?Math.round(n):n;}
 function discretePlay(){return instrumentViewOn?$('voice').value!=='classic':!['free','wide'].includes($('scale').value);}
-function render(p,v,on){const tuning=$('scale').value,root=+$('instrumentKey').value;if(mode==='camera'&&on&&!muted&&v>=.025&&discretePlay()){const zone=playingNote(p,tuning,root);cameraZone=debouncedZone(cameraZone,zone,p,performance.now());p=cameraZone.position;}else cameraZone=null;px=p;vol=v;active=on;const n=playingNote(p,tuning,root);
- if(audio){osc.frequency.setTargetAtTime(freq(n),audio.currentTime,.027);level.gain.setTargetAtTime(muted||!on?0:leadGain(v),audio.currentTime,.022);tuneLayers(n);playRecorded(n,on,v);}
+function render(p,v,on){const tuning=$('scale').value,root=+$('instrumentKey').value;if(mode==='camera'&&on&&!muted&&v>=.025&&discretePlay()){const zone=playingNote(p,tuning,root);cameraZone=debouncedZone(cameraZone,zone,p,performance.now(),58);p=cameraZone.position;}else cameraZone=null;px=p;vol=v;active=on;const n=playingNote(p,tuning,root);
+ if(audio){osc.frequency.setTargetAtTime(freq(n),audio.currentTime,.018);level.gain.setTargetAtTime(muted||!on?0:leadGain(v),audio.currentTime,.016);tuneLayers(n);playRecorded(n,on,v);}
  const meter=(id,b,text,x)=>{$(id).value=text;$(b).style.width=(x*100)+'%';};
  meter('noteRead','pitchBar',on?name(n):'—',on?p:0);
  meter('volumeRead','volumeBar',Math.round((muted||!on?0:v)*100)+'%',muted||!on?0:v);}
@@ -62,7 +62,7 @@ stage.onkeydown=e=>{if(mode!=='demo'||![' ','ArrowUp','ArrowDown','ArrowLeft','A
  render(clamp(px+(e.key==='ArrowRight'?.035:e.key==='ArrowLeft'?-.035:0)),held?demoV:0,held);};
 stage.onkeyup=e=>{if(e.key===' '&&held){held=false;render(px,0,false);}};
 window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();if(document.hidden)stopBand();});
-function tracking(t){if(video.readyState<2||video.currentTime===last||t-lastRun<33){if(active&&!keepHeldNote(t,lastGoodHands,active))clearInput();return;}last=video.currentTime;lastRun=t;const r=tracker.detectForVideo(video,t);
+function tracking(t){if(video.readyState<2||video.currentTime===last||t-lastRun<29){if(active&&!keepHeldNote(t,lastGoodHands,active))clearInput();return;}last=video.currentTime;lastRun=t;const r=tracker.detectForVideo(video,t);
  hands=(r.landmarks||[]).map((points,i)=>{const h=r.handedness?.[i]?.[0];return {points,side:h?.categoryName,score:h?.score??0,y:(points[0].y+points[5].y+points[9].y+points[17].y)/4};});
  const side=s=>hands.filter(h=>h.side===s).sort((a,b)=>b.score-a.score)[0];
  const p=side(flipped?'Left':'Right');const v=side(flipped?'Right':'Left');
@@ -220,13 +220,13 @@ function playGroove(t,beat,root,g){
 }
 
 
-let reverbWet, echoWet, leadOut, masterMix, layers=[];
+let reverbWet, echoWet, leadOut, masterMix, finalMix, layers=[];
 function setupFx(){
  masterMix=audio.createGain();
  // Leave ordinary peaks alone and bound exceptionally loud summed transients.
  const scale=audio.createGain(), ceiling=audio.createWaveShaper();scale.gain.value=.25;
  ceiling.curve=Float32Array.from({length:4097},(_,i)=>softCeiling(4*(2*i/4096-1)));
- ceiling.oversample='2x';masterMix.connect(scale).connect(ceiling).connect(audio.destination);
+ ceiling.oversample='2x';masterMix.connect(scale).connect(ceiling).connect(audio.destination);finalMix=ceiling;
  const leadLimiter=audio.createDynamicsCompressor();
  leadLimiter.threshold.value=-5;leadLimiter.knee.value=6;leadLimiter.ratio.value=12;
  leadLimiter.attack.value=.003;leadLimiter.release.value=.14;
@@ -462,3 +462,74 @@ async function refreshDrones(unlock=false){
  }catch(e){if(rev===droneReload){$('droneStatus').textContent='A drone sample could not load. Tap the drone switch to try again.';console.warn(e);}}
 }
 paintReeds();
+
+// Record the final app mix, with no microphone or camera stream.
+const recButton=$('recordMix'), recLink=$('saveMix'), recShare=$('shareMix'), recStatus=$('recordState');
+const recTypes=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/webm'];
+let take=null, openingTake=false, savedTake=null, takeURL=null;
+function stopTake(){
+ if(take?.state!=='recording')return;
+ recButton.disabled=true;
+ recStatus.textContent='Finishing recording…';
+ take.stop();
+}
+function offerTake(blob){
+ if(!blob.size){recStatus.textContent='No audio captured. Try a longer take.';return;}
+ const ext=blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm';
+ const file=new File([blob],'Airwave-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext,{type:blob.type});
+ if(takeURL)URL.revokeObjectURL(takeURL);
+ savedTake=file;
+ takeURL=URL.createObjectURL(file);
+ recLink.href=takeURL;
+ recLink.download=file.name;
+ recLink.hidden=false;
+ recShare.hidden=true;
+ try { recShare.hidden=!(navigator.canShare?.({files:[file]})); } catch {}
+ recStatus.textContent='Recording ready to export.';
+}
+async function recordTake(){
+ if(take||openingTake)return;
+ openingTake=true;recButton.disabled=true;
+ let bus,timer,failed=false,closed=false;
+ const clean=()=>{
+  if(closed)return;
+  closed=true;
+  clearTimeout(timer);
+  if(bus){
+   try{finalMix.disconnect(bus);}catch{}
+   bus.stream.getTracks().forEach(t=>t.stop());
+  }
+  take=null;
+  recButton.textContent='Record mix';
+  recButton.setAttribute('aria-pressed','false');
+  recButton.disabled=false;
+ };
+ try{
+  if(typeof MediaRecorder!=='function')throw Error('This browser does not support recording. Try Safari, Chrome or Firefox.');
+  await sound();
+  if(audio.state!=='running')throw Error('Start Airwave audio first, then try recording again.');
+  bus=audio.createMediaStreamDestination();
+  finalMix.connect(bus);
+  const mimeType=recTypes.find(type=>MediaRecorder.isTypeSupported?.(type));
+  const recorder=new MediaRecorder(bus.stream,mimeType?{mimeType}:undefined);
+  const parts=[];
+  recorder.addEventListener('dataavailable',({data})=>{if(data.size)parts.push(data);});
+  recorder.addEventListener('error',()=>{failed=true;clean();recStatus.textContent='Could not save that take. You can try again.';});
+  recorder.addEventListener('stop',()=>{clean();if(!failed)offerTake(new Blob(parts,{type:recorder.mimeType||parts[0]?.type||'audio/webm'}));});
+  recorder.start(1000);
+  take=recorder;
+  timer=setTimeout(stopTake,15*60*1000);
+  recButton.textContent='Stop recording';
+  recButton.setAttribute('aria-pressed','true');
+  recStatus.textContent='Recording the app mix…';
+ }catch(e){clean();recStatus.textContent=e.message||'Could not start recording.';}
+ finally{openingTake=false;recButton.disabled=false;}
+}
+recButton.onclick=()=>take?stopTake():recordTake();
+recShare.onclick=async()=>{
+ if(!savedTake||!navigator.share)return;
+ try{await navigator.share({files:[savedTake]});}
+ catch(e){if(e.name!=='AbortError')recStatus.textContent='Sharing was unavailable. Use Download recording instead.';}
+};
+// Finalize rather than hold an incomplete take if a mobile browser suspends.
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTake();});
