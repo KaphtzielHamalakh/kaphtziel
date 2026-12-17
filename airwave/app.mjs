@@ -1,6 +1,8 @@
 const $=s=>document.getElementById(s);
 const stage=$('stage'), video=$('video'), canvas=$('screen'), pen=canvas.getContext('2d');
 const clamp=(x)=>Math.max(0,Math.min(1,x));
+export const leadGain=v=>{const x=clamp(v);return x**1.55*(.22+.60*x*x);};
+export function softCeiling(v){const magnitude=Math.abs(v);return magnitude<=.78?v:Math.sign(v)*(.78+.21*(1-Math.exp(-(magnitude-.78)/.21)));}
 export const lift=y=>clamp((.78-y)/.58);
 const scales={pentatonic:[0,2,4,7,9],minorPent:[0,3,5,7,10],major:[0,2,4,5,7,9,11],dorian:[0,2,3,5,7,9,10],minor:[0,2,3,5,7,8,10],phrygianDom:[0,1,4,5,7,8,10],harmonicMinor:[0,2,3,5,7,8,11],blues:[0,3,5,6,7,10],hamsadhwani:[0,2,4,7,11],bhupali:[0,2,4,7,9],durga:[0,2,5,7,9],malkauns:[0,3,5,8,10],hijaz:[0,1,4,5,7,8,10],nahawand:[0,2,3,5,7,8,11],kurd:[0,1,3,5,7,8,10],rast:[0,2,3.5,5,7,9,10.5],bayati:[0,1.5,3,5,7,8,10]};
 export function note(p,mode,root=0){const m=48+36*clamp(p);if(mode==='wide')return 36+72*clamp(p);if(mode==='free')return m;if(!scales[mode])return Math.round(m);const step=scales[mode].some(x=>!Number.isInteger(x))?.5:1,ns=Array.from({length:1+48/step},(_,i)=>i*step+42).filter(k=>scales[mode].includes((k-root+12)%12));return ns.reduce((a,b)=>Math.abs(m-b)<Math.abs(m-a)?b:a);}
@@ -15,7 +17,7 @@ function sound(){
 }
 function voice(){if(!audio)return;const v=$('voice').value;setSampleVoice(v);osc.type='sine';color.frequency.setTargetAtTime(2200,audio.currentTime,.025);lfoDepth.gain.setTargetAtTime(0,audio.currentTime,.03);for(const [o] of layers)o.type='sine';articulation.gain.setTargetAtTime(1,audio.currentTime,.01);}
 function render(p,v,on){px=p;vol=v;active=on;const n=note(p,$('scale').value,+$('instrumentKey').value);
- if(audio){osc.frequency.setTargetAtTime(freq(n),audio.currentTime,.027);level.gain.setTargetAtTime(muted||!on?0:.22*v**1.55,audio.currentTime,.022);tuneLayers(n);playRecorded(n,on,v);}
+ if(audio){osc.frequency.setTargetAtTime(freq(n),audio.currentTime,.027);level.gain.setTargetAtTime(muted||!on?0:leadGain(v),audio.currentTime,.022);tuneLayers(n);playRecorded(n,on,v);}
  const meter=(id,b,text,x)=>{$(id).value=text;$(b).style.width=(x*100)+'%';};
  meter('noteRead','pitchBar',on?name(n):'—',on?p:0);
  meter('volumeRead','volumeBar',Math.round((muted||!on?0:v)*100)+'%',muted||!on?0:v);}
@@ -98,7 +100,7 @@ requestAnimationFrame(tick);
 
 let bandGain, trackSource, trackUrl, timer, nextBeat=0, beat=0, bandMode=new Set(), groove=null, noise;
 const track=$('backing');
-function setupBand(){bandGain=audio.createGain();bandGain.gain.value=0;bandGain.connect(audio.destination);trackSource=audio.createMediaElementSource(track);trackSource.connect(bandGain);bandVolume();}
+function setupBand(){bandGain=audio.createGain();bandGain.gain.value=0;bandGain.connect(masterMix);trackSource=audio.createMediaElementSource(track);trackSource.connect(bandGain);bandVolume();}
 function bandVolume(){if(bandGain)bandGain.gain.setTargetAtTime(muted?0:+$('bandVol').value/100,audio.currentTime,.035);}
 function stopBand(){++recordingRev;droneStopAll();bandMode.clear();for(const id of ['drone','tabla','blues'])$(id).setAttribute('aria-pressed','false');track.pause();setGroove(null);if(timer){clearInterval(timer);timer=null;}}
 const estimatedRecordingKeys={1:4,2:2,3:0,4:7,5:7,6:9,7:9,8:2,9:7,10:4,11:4};
@@ -206,9 +208,17 @@ function playGroove(t,beat,root,g){
 }
 
 
-let reverbWet, echoWet, leadOut, layers=[];
+let reverbWet, echoWet, leadOut, masterMix, layers=[];
 function setupFx(){
- leadOut=audio.createGain();leadOut.connect(audio.destination);level.connect(leadOut);
+ masterMix=audio.createGain();
+ // Leave ordinary peaks alone and bound exceptionally loud summed transients.
+ const scale=audio.createGain(), ceiling=audio.createWaveShaper();scale.gain.value=.25;
+ ceiling.curve=Float32Array.from({length:4097},(_,i)=>softCeiling(4*(2*i/4096-1)));
+ ceiling.oversample='2x';masterMix.connect(scale).connect(ceiling).connect(audio.destination);
+ const leadLimiter=audio.createDynamicsCompressor();
+ leadLimiter.threshold.value=-5;leadLimiter.knee.value=6;leadLimiter.ratio.value=12;
+ leadLimiter.attack.value=.003;leadLimiter.release.value=.14;
+ leadOut=audio.createGain();leadOut.connect(leadLimiter).connect(masterMix);level.connect(leadOut);
  const rev=audio.createConvolver(), len=Math.floor(audio.sampleRate*2.1), ir=audio.createBuffer(2,len,audio.sampleRate);
  for(let ch=0;ch<2;ch++){const out=ir.getChannelData(ch);for(let i=Math.floor(audio.sampleRate*.015);i<len;i++)out[i]=(Math.random()*2-1)*(1-i/len)**3.5;}
  rev.buffer=ir;reverbWet=audio.createGain();level.connect(rev).connect(reverbWet).connect(leadOut);
