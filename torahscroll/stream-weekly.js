@@ -12,7 +12,7 @@ const YT_ID=/^[A-Za-z0-9_-]{11}$/;
 const srcHosts=new Set(['www.sefaria.org','sefaria.org']); // only commentary origin IDs are used to deduplicate familiar entries
 let catalogByParsha=new Map(),catalogReady=false;
 const continuator=window.TorahScrollContinuation;
-const newContinuation=key=>({key,anchors:[],index:0,working:false,buffer:[],extra:[],replays:[],retryAfter:0,round:0});
+const newContinuation=key=>({key,anchors:[],index:0,working:false,buffer:[],extra:[],intro:[],replays:[],retryAfter:0,round:0});
 let movement=newContinuation('');
 function catalogRow(c){
  if(!c||typeof c!=='object'||!Object.hasOwn(KINDS,c.type))return null;
@@ -345,7 +345,7 @@ async function editorialJSON(slug,file,cloudRevision,allowCloud=true){
  if(payload?.schemaVersion!==1)throw Error('Editorial schema');
  return payload;
 }
-async function extendWeek(){
+async function extendWeek({fresh=false}={}){
  if(!qualifyContinuation()||movement.working||!catalogReady)return;
  const m=movement;
  m.working=true;
@@ -389,10 +389,13 @@ async function extendWeek(){
     }
    }catch{if(m!==movement)return; /* Keep reviewed cards intact when an index is unavailable. */}
   }
-  if(m.extra.length+cards.length>originalCount)per=Math.max(per,originalCount+BATCH);
+  if(m.extra.length+cards.length>originalCount){
+   if(fresh){m.intro=m.extra.slice(0,4);per=BATCH}
+   else per=Math.max(per,originalCount+BATCH)
+  }
  }finally{
   m.working=false;
-  if(m===movement){render();requestAnimationFrame(autofillIfNear);}
+  if(m===movement){render(fresh);requestAnimationFrame(autofillIfNear);}
  }
 }
 const PALETTES=['sand','plum','moss','sky','rose'];
@@ -639,13 +642,21 @@ const readTracker=typeof IntersectionObserver==='function'?new IntersectionObser
  if(current&&cards.some(row=>row[0]===current))put('weekly-progress-v1',{date:edition.date,card:current});
 },{threshold:[.58]}):null;
 resume.onclick=()=>{
- const i=cards.findIndex(row=>row[0]===returnToReading?.card);
+ const i=uniqueWeekRows().findIndex(row=>row[0]===returnToReading?.card);
  if(i<0)return;
  filter='All';$('#search').value='';render(true);
  per=Math.ceil((i+1)/BATCH)*BATCH;render();
  const target=[...$('#feed').children].find(node=>node.dataset.cardId===returnToReading.card);
  if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:'instant'});}
 };
+function uniqueWeekRows(){
+ const intro=movement.intro;
+ if(!intro.length)return cards.concat(movement.extra);
+ const picked=new Set(intro.map(row=>row[0]));
+ const result=[...cards];
+ for(const [i,row] of intro.entries())result.splice(Math.min(2*i+1,result.length),0,row);
+ return result.concat(movement.extra.filter(row=>!picked.has(row[0])));
+}
 function render(reset=false){
  if(reset){per=BATCH;stopPlayer();videoStages.clear();videoFocus=null;readTracker?.disconnect();}
  const fs=$('#filters');if(!fs.children.length){
@@ -659,7 +670,7 @@ function render(reset=false){
  for(const b of document.querySelectorAll('.dock [data-view]')){if(b.dataset.view===(filter==='Saved'?'Saved':'All'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  $('#video-settings').hidden=filter==='Saved';$('#notebook-toolbar').hidden=filter!=='Saved';
  const box=$('#search');box.placeholder=filter==='Saved'?'Search your notebook':'Search this week’s feed';
- const f=$('#feed'),q=box.value, varied=cards.concat(movement.extra,qualifyContinuation()?movement.replays:[]);
+ const f=$('#feed'),q=box.value, varied=uniqueWeekRows().concat(qualifyContinuation()?movement.replays:[]);
  const rows=(filter==='Saved'?Object.values(saved).sort((a,b)=>Number(pinned.has(b[0]))-Number(pinned.has(a[0]))):varied.filter(c=>inFilter(c,filter))).filter(c=>Array.isArray(c)&&c.length>=6), list=matchCards(rows,q);
  resume.hidden=filter!=='All'||!!q.trim()||!edition||edition.date!==returnToReading?.date||!cards.some(row=>row[0]===returnToReading.card);
  const mainLabel=filter==='Saved'?'Your notebook':filter==='All'?'This week’s stream':filter;
@@ -715,7 +726,7 @@ function revisitOrder(rows,previous,random=Math.random){
 }
 function loadMore(){
  if($('#more').hidden||$('#more').disabled||!catalogReady)return;
- const unique=cards.concat(movement.extra);
+ const unique=uniqueWeekRows();
  if(!qualifyContinuation()||$('#feed').children.length<unique.length+movement.replays.length){per+=BATCH;render();requestAnimationFrame(autofillIfNear);}
  else if(movement.editorial?.length)void extendWeek();
  else if(unique.length>1){
@@ -771,7 +782,7 @@ async function refreshWeek(){
  try{
   await Promise.all([load(true),loadCatalog(),loadPodcast()]);
   render(true);
-  if(qualifyContinuation())await extendWeek();
+  if(qualifyContinuation())await extendWeek({fresh:true});
   status.textContent='Feed refreshed';
  }finally{refreshBusy=false;control.disabled=false;}
 }
@@ -786,4 +797,4 @@ window.addEventListener('touchend',event=>{
  if(start&&t&&window.scrollY<=2&&t.clientY-start.y>=75&&Math.abs(t.clientX-start.x)<50)void refreshWeek();
 },{passive:true});
 window.addEventListener('touchcancel',()=>{pullStart=null;},{passive:true});
-void loadCatalog();void load();void loadPodcast();
+void Promise.all([loadCatalog(),load()]).then(()=>{if(!refreshBusy&&qualifyContinuation())void extendWeek({fresh:true})});void loadPodcast();
