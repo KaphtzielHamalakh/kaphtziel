@@ -303,7 +303,41 @@ function updateContinuation(e){
   movement.editorial=e?[...parshaNames(e)].filter(x=>/^[a-z]+$/.test(x)).reverse().map(slug=>({slug,next:1,pages:0})):[];
  }
 }
-async function editorialJSON(slug,file){
+let editorialCloudConfig;
+function publicEditorialConfig(){
+ return editorialCloudConfig??=(async()=>{
+  try{
+   const r=await fetch('./data/supabase-catalog.json',{signal:AbortSignal.timeout(1800)});
+   if(!r.ok)return null;
+   const c=await r.json();
+   if(!/^https:\/\/[a-z]{20}\.supabase\.co\/?$/.test(c.url)||!/^sb_publishable_[\w-]+$/.test(c.key))return null;
+   return c;
+  }catch{return null}
+ })();
+}
+function validEditorialManifest(p){return p?.schemaVersion===1&&Number.isInteger(p.pages)&&p.pages>=1&&p.pages<=2000&&Number.isInteger(p.pageSize)&&p.pageSize>=1&&p.pageSize<=100&&Number.isInteger(p.count)&&Math.ceil(p.count/p.pageSize)===p.pages}
+async function editorialJSON(slug,file,cloudRevision,allowCloud=true){
+ if(allowCloud&&(file==='index'||cloudRevision)){
+  try{
+   const c=await publicEditorialConfig();
+   if(c){
+    const u=new URL('/rest/v1/torahscroll_catalog_pages',c.url);
+    u.search=new URLSearchParams({select:'payload',portion:'eq.'+slug,
+     edition:'eq.'+(cloudRevision||'current'),page:'eq.'+(file==='index'?0:file),limit:'1'});
+    const r=await fetch(u,{headers:{apikey:c.key},signal:AbortSignal.timeout(3000)});
+    if(r.ok){
+     const p=(await r.json())?.[0]?.payload;
+     if(file==='index'&&validEditorialManifest(p)&&/^[a-f0-9]{32}$/.test(p.revision))return p;
+     if(file!=='index'&&p?.schemaVersion===1&&Array.isArray(p.cards)&&p.cards.length>0&&p.cards.length<=100&&
+       p.cards.every(c=>c?.parsha===slug&&c?.type==='commentary'&&c?.editorialStatus==='reviewed'&&
+        /^(https:\/\/(?:www\.)?sefaria\.org\/|https:\/\/he\.wikisource\.org\/)/i.test(c.sourceUrl||'')&&
+        clean(c.excerpt,900).split(/\s+/).length>=8)&&p.cards.every(c=>catalogRow(c)))return p;
+    }
+   }
+  }catch{}
+ }
+ // A cloud generation's page offsets are valid only for that generation.
+ if(cloudRevision)throw Error('Cloud editorial page unavailable');
  const u=new URL('./data/editorial/'+encodeURIComponent(slug)+'/'+file+'.json',location.href);
  const res=await fetch(u,{signal:AbortSignal.timeout(8000)});
  if(!res.ok)throw Error('Editorial page unavailable');
@@ -326,9 +360,17 @@ async function extendWeek(){
      if(!Number.isInteger(p.pages)||p.pages<1||p.pages>2000||
         !Number.isInteger(p.pageSize)||p.pageSize<1||p.pageSize>100||
         !Number.isInteger(p.count)||Math.ceil(p.count/p.pageSize)!==p.pages)continue;
-     item.pages=p.pages;item.pageSize=p.pageSize;
+     item.pages=p.pages;item.pageSize=p.pageSize;item.cloudRevision=p.revision;
     }
-    const page=await editorialJSON(item.slug,item.next);
+    let page;
+    try{page=await editorialJSON(item.slug,item.next,item.cloudRevision)}
+    catch(error){
+     if(!item.cloudRevision)throw error;
+     const p=await editorialJSON(item.slug,'index',false,false);
+     if(!validEditorialManifest(p))throw error;
+     item.pages=p.pages;item.pageSize=p.pageSize;item.cloudRevision=undefined;item.next=1;
+     page=await editorialJSON(item.slug,item.next);
+    }
     if(m!==movement)return;
     if(!Array.isArray(page.cards)||page.cards.length>item.pageSize)continue;
     if(++item.next<=item.pages)m.editorial.push(item);
