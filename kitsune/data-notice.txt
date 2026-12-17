@@ -1,0 +1,40 @@
+KITSUNE TRAIL — STUDY DATA NOTICE
+
+The companion lesson-data.json.gz is the same adapted study data used by this
+browser edition, separate from the app and usable without the app. It
+is available under Creative Commons Attribution-ShareAlike 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Source acknowledgements:
+- OpenJLPT contributors (v0.3.0, CC BY-SA 4.0):
+  https://github.com/evanclan/OpenJLPT
+- Jonathan Waller's community JLPT lists (level labels and vocabulary glosses):
+  https://www.tanos.co.uk/jlpt/
+- James William Breen and the Electronic Dictionary Research and Development
+  Group (JMdict and KANJIDIC2, CC BY-SA 4.0):
+  https://www.edrdg.org/edrdg/licence.html
+  https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project
+  https://www.edrdg.org/wiki/index.php/KANJIDIC_Project
+- Supplemental dictionary data from jmdict-simplified:
+  https://github.com/scriptin/jmdict-simplified
+- Frequency groupings use Robyn Speer's wordfreq, with Japanese input corpora
+  including Google Books, Leeds Internet Corpus, Wikipedia, ParaCrawl,
+  and OPUS OpenSubtitles:
+  https://github.com/rspeer/wordfreq
+
+Changes: The game groups and extends the upstream lessons with difficulty
+bands, exercises, and practice templates. Vocabulary example pairs were compared verbatim with the October 2008 public-
+domain Tanaka Corpus archive hosted by EDRDG. Both texts match for 10,024
+distinct bilingual pairs, which are retained under their historical IDs.
+The other 2,505 distinct pairs and imported reading annotations were omitted.
+The historical Japanese and English examples remain in the public domain:
+https://www.edrdg.org/pub/Nihongo/examples_pd.gz
+https://www.edrdg.org/wiki/Tanaka_Corpus.html
+Vocabulary and kanji entries, pattern guidance, and original exercises remain.
+JLPT level assignments are community estimates, not official exam lists.
+
+The app, visual assets, bundled libraries and fonts are separate from this
+data-only notice, and their existing notices or terms continue to apply.
+No endorsement by the sources above is implied.
+
+The data download is gzip-compressed JSON. The world-data scripts contain the same records in browser-loadable form.
