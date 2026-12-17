@@ -1,10 +1,26 @@
 import {N,key,trace,room,scoreRoom} from './engine.mjs?v=4';
 const el=id=>document.getElementById(id);
 const svg=el('art'), tiles=el('tiles'), status=el('instruction'), overlay=el('overlay');
-const opts={sound:true,haptic:true,ads:true};let best=0, saved={};
-try{Object.assign(opts,JSON.parse(localStorage.getItem('omc-options')||'{}'));best=Number(localStorage.getItem('omc-best-points')||0);saved=JSON.parse(localStorage.getItem('omc-progress-v1')||'{}')||{}}catch{}
+const opts={music:true,sound:true,haptic:true};let best=0, saved={};
+try{const stored=JSON.parse(localStorage.getItem('omc-options')||'{}')||{};for(const k of Object.keys(opts))if(typeof stored[k]==='boolean')opts[k]=stored[k];best=Number(localStorage.getItem('omc-best-points')||0);saved=JSON.parse(localStorage.getItem('omc-progress-v1')||'{}')||{}}catch{}
 const persist=()=>{try{localStorage.setItem('omc-options',JSON.stringify(opts));localStorage.setItem('omc-best-points',best);localStorage.setItem('omc-progress-v1',JSON.stringify({level:endlessIndex,points:endlessPoints}))}catch{}};
-for(const k of Object.keys(opts)){el(k).checked=opts[k];el(k).onchange=e=>{opts[k]=e.target.checked;persist();if(k==='sound')tone([440]);if(k==='haptic')buzz(16)}}
+const music=el('candleMusic'), musicStatus=el('musicStatus');let musicUnlocked=false,musicAttempt=0,musicStarting=false;
+function musicMessage(message){musicStatus.textContent=message;musicStatus.hidden=!message;}
+function syncMusic(){
+ if(!opts.music||document.hidden||!musicUnlocked){++musicAttempt;musicStarting=false;music.pause();return;}
+ if(!music.paused||musicStarting)return;
+ const attempt=++musicAttempt;musicStarting=true;
+ Promise.resolve(music.play()).then(()=>{if(attempt!==musicAttempt)return;musicStarting=false;musicMessage('');if(!opts.music||document.hidden)music.pause();}).catch(()=>{
+  if(attempt!==musicAttempt)return;musicStarting=false;musicMessage('Tap a game control to start the music.');
+ });
+}
+music.addEventListener('error',()=>{if(opts.music&&musicUnlocked)musicMessage('The music track could not load. Sound effects are separate.');});
+for(const k of Object.keys(opts)){el(k).checked=opts[k];el(k).onchange=e=>{opts[k]=e.target.checked;persist();if(k==='music'){if(opts.music)musicUnlocked=true;else musicMessage('');syncMusic();}if(k==='sound'&&opts.sound)tone([440]);if(k==='haptic'&&opts.haptic)buzz(16);};}
+document.querySelector('main').addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('button')&&!e.target.closest('.audio-settings')){musicUnlocked=true;syncMusic();}});
+document.addEventListener('visibilitychange',syncMusic);
+window.addEventListener('pagehide',()=>{++musicAttempt;musicStarting=false;music.pause();});
+window.addEventListener('pageshow',syncMusic);
+
 let audio;
 function tone(notes, gap=.09, kind='sine', volume=.07, duration=.15){
  if(!opts.sound)return;
@@ -52,7 +68,6 @@ function render(){
 function open(tag,headline,body,action,onNext){el('ovTag').textContent=tag;el('ovTitle').textContent=headline;el('ovText').textContent=body;el('ovAction').textContent=action;el('ovAction').onclick=onNext;overlay.hidden=false;render();el('ovAction').focus({preventScroll:true});}
 function close(){overlay.hidden=true}
 function begin(i,keepClock=false){close();index=i;if(!keepClock)roomStarted=performance.now();el('scorecard').hidden=true; p=room(index,offset);m={...p.mirrors};history=[];moves=0;solved=false;selected=null;showHint=mode==='endless'&&i===0?Object.keys(m)[0]:null;el('room-name').textContent=p.name??(i===0?'First light':p.rails.length?'Sliding mirrors':'A bend in the beam');previousLit=render().lit.size;status.textContent=showHint?'Start here: tap the highlighted mirror to bend the beam up to the last candle.':p.tip??(p.rails.length?'Tap a mirror to turn it. Tap the empty dotted slot to slide it.':'Turn mirrors until the beam touches every candle. Hint highlights your next move.');}
-function demoAd(next){open('TEST AD · NO TRACKING','The Midnight Record Shop','A fictional ad for bargain-bin vinyl. This break is just a placement demo.','Skip test ad',next);}
 function showPoints(value){el('points').textContent=value.toLocaleString()}
 function addPoints(){
   const {base,bonus,total}=scoreRoom(performance.now()-roomStarted);
@@ -81,7 +96,7 @@ function turn(k){if(solved||!overlay.hidden||(mode==='rush'&&deadline<=performan
  else buzz(mirror?13:22);
 }
 for(let y=0;y<N;y++)for(let x=0;x<N;x++){const b=document.createElement('button');b.dataset.key=key(x,y);b.onclick=()=>turn(b.dataset.key);tiles.append(b)}
-el('next').onclick=()=>{const next=()=>begin(endlessIndex);if(opts.ads&&endlessIndex%3===0)demoAd(next);else next();};
+el('next').onclick=()=>begin(endlessIndex);
 el('undo').onclick=()=>{if(!history.length)return;m=history.pop();moves=Math.max(0,moves-1);selected=null;showHint=null;previousLit=render().lit.size;tone([170],.01,'triangle',.04,.08);};
 el('reset').onclick=()=>begin(index,true);
 el('hint').onclick=()=>{const misplaced=p.rails.find(([a,b])=>!Object.hasOwn(m,a)&&Object.hasOwn(m,b));if(misplaced){showHint=misplaced[0];status.textContent='Hint: slide into the glowing dotted slot.';}else{showHint=Object.keys(p.solution).find(k=>p.solution[k]!==m[k])??null;status.textContent=showHint?'Hint: turn the highlighted mirror.':'Follow the beam.';}render()};
@@ -100,7 +115,7 @@ function startRush(){
    const s=Math.ceil(Math.max(0,deadline-performance.now())/1000);el('right').textContent=s+'s';
    if(s>0)return;clearInterval(timer);deadline=0;best=Math.max(best,points);persist();tone([660,440],.13,'triangle',.065,.25);buzz([22,45,32]);
    const showResult=()=>open('TIME’S UP',points.toLocaleString()+' points',done+' '+(done===1?'room':'rooms')+' lit. Your best: '+best.toLocaleString()+' points.','Play again',()=>choose('rush'));
-   if(opts.ads)demoAd(showResult);else showResult();
+   showResult();
  },100);
 }
 el('endless').onclick=()=>{if(mode!=='endless')choose('endless')};el('rush').onclick=()=>{if(mode!=='rush')choose('rush')};choose('endless');

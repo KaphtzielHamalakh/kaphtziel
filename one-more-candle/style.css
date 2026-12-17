@@ -3,3 +3,5 @@
 .status{grid-template-columns:repeat(4,minmax(0,1fr))}.status span{letter-spacing:.08em}.status strong{font-variant-numeric:tabular-nums}.score strong{color:#ffe1a4}#scorecard:not([hidden]){display:block;text-align:center;padding:7px 5px;margin:-3px 0 9px;border:1px solid #a87942;background:#342213;color:#ffe2ac;border-radius:6px;font-weight:700;font-size:.94rem}.score-rules{color:var(--dim);font-size:.85rem;text-align:center;margin:12px 0 10px}
 
 .room-name{margin:.35rem 0 .5rem;color:#ffd891;font-size:.88rem;letter-spacing:.09em;text-transform:uppercase;text-align:center}
+
+.audio-settings{display:flex;flex-wrap:wrap;gap:3px 12px;margin:8px 0;padding:2px 8px;border:1px solid var(--line,#806b4f);border-radius:6px;min-width:0}.audio-settings legend{color:var(--dim);font-size:.75rem}.audio-settings label{display:inline-flex;align-items:center;min-height:42px;gap:5px;font-size:.82rem;cursor:pointer}.audio-settings input{width:1.1rem;height:1.1rem;margin:0}.audio-settings input:focus-visible{outline:2px solid #fff0c9;outline-offset:2px}#musicStatus{flex-basis:100%;font-size:.77rem;color:var(--dim)}footer #best{margin:0}.soundtrack{font-size:.73rem;color:var(--dim)}
