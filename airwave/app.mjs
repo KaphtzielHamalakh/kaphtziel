@@ -1,6 +1,8 @@
 const $=s=>document.getElementById(s);
 const stage=$('stage'), video=$('video'), canvas=$('screen'), pen=canvas.getContext('2d');
 const clamp=(x)=>Math.max(0,Math.min(1,x));
+const TRACKING_GRACE_MS=250;
+export const keepHeldNote=(time,lastValid,playing)=>playing&&time-lastValid<=TRACKING_GRACE_MS;
 export const leadGain=v=>{const x=clamp(v);return x**1.55*(.22+.60*x*x);};
 export function softCeiling(v){const magnitude=Math.abs(v);return magnitude<=.78?v:Math.sign(v)*(.78+.21*(1-Math.exp(-(magnitude-.78)/.21)));}
 export const lift=y=>clamp((.78-y)/.58);
@@ -8,7 +10,7 @@ const scales={pentatonic:[0,2,4,7,9],minorPent:[0,3,5,7,10],major:[0,2,4,5,7,9,1
 export function note(p,mode,root=0){const m=48+36*clamp(p);if(mode==='wide')return 36+72*clamp(p);if(mode==='free')return m;if(!scales[mode])return Math.round(m);const step=scales[mode].some(x=>!Number.isInteger(x))?.5:1,ns=Array.from({length:1+48/step},(_,i)=>i*step+42).filter(k=>scales[mode].includes((k-root+12)%12));return ns.reduce((a,b)=>Math.abs(m-b)<Math.abs(m-a)?b:a);}
 export const freq=n=>440*2**((n-69)/12);
 const name=n=>{const q=Math.floor(n),half=n-q===.5,m=half?q:Math.round(n);return ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][m%12]+(Math.floor(m/12)-1)+(half?' +50¢':'');};
-let audio, osc, color, level, oscBus, articulation, lastStrike=null, lfoDepth, src, tracker, job=0, mode='off', hands=[], px=.5, vol=0, demoV=.55, pointer=null, held=false, flipped=false, muted=false, active=false, last=-1, lastRun=0, label='';
+let audio, osc, color, level, oscBus, articulation, lastStrike=null, lfoDepth, src, tracker, job=0, mode='off', hands=[], px=.5, vol=0, demoV=.55, pointer=null, held=false, flipped=false, muted=false, active=false, last=-1, lastRun=0, lastGoodHands=-Infinity, label='';
 const say=t=>{if(t!==label){$('status').textContent=t;label=t;}};
 function sound(){
  if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio is unavailable');audio=new AC();osc=audio.createOscillator();color=audio.createBiquadFilter();color.type='lowpass';level=audio.createGain();level.gain.value=0;articulation=audio.createGain();oscBus=audio.createGain();osc.connect(oscBus).connect(color).connect(articulation).connect(level);setupFx();
@@ -21,7 +23,7 @@ function render(p,v,on){px=p;vol=v;active=on;const n=note(p,$('scale').value,+$(
  const meter=(id,b,text,x)=>{$(id).value=text;$(b).style.width=(x*100)+'%';};
  meter('noteRead','pitchBar',on?name(n):'—',on?p:0);
  meter('volumeRead','volumeBar',Math.round((muted||!on?0:v)*100)+'%',muted||!on?0:v);}
-function clearInput(){hands=[];resetGestureFx();pointer=null;touches.clear();stage.classList.remove('splitTouch');held=false;render(px,0,false);}
+function clearInput(){hands=[];lastGoodHands=-Infinity;resetGestureFx();pointer=null;touches.clear();stage.classList.remove('splitTouch');held=false;render(px,0,false);}
 function stop(){job++;mode='off';clearInput();src?.getTracks().forEach(t=>t.stop());src=null;video.srcObject=null;video.hidden=true;$('camera').textContent='Start camera';$('camera').disabled=false;$('demo').setAttribute('aria-pressed','false');$('center').hidden=false;say('Camera off. The sound and hand tracking run on your device.');}
 const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
 const model='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
@@ -55,12 +57,12 @@ stage.onkeydown=e=>{if(mode!=='demo'||![' ','ArrowUp','ArrowDown','ArrowLeft','A
  render(clamp(px+(e.key==='ArrowRight'?.035:e.key==='ArrowLeft'?-.035:0)),held?demoV:0,held);};
 stage.onkeyup=e=>{if(e.key===' '&&held){held=false;render(px,0,false);}};
 window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();if(document.hidden)stopBand();});
-function tracking(t){if(video.readyState<2||video.currentTime===last||t-lastRun<33){if(t-lastRun>220&&active)clearInput();return;}last=video.currentTime;lastRun=t;const r=tracker.detectForVideo(video,t);
+function tracking(t){if(video.readyState<2||video.currentTime===last||t-lastRun<33){if(active&&!keepHeldNote(t,lastGoodHands,active))clearInput();return;}last=video.currentTime;lastRun=t;const r=tracker.detectForVideo(video,t);
  hands=(r.landmarks||[]).map((points,i)=>{const h=r.handedness?.[i]?.[0];return {points,side:h?.categoryName,score:h?.score??0,y:(points[0].y+points[5].y+points[9].y+points[17].y)/4};});
  const side=s=>hands.filter(h=>h.side===s).sort((a,b)=>b.score-a.score)[0];
  const p=side(flipped?'Left':'Right');const v=side(flipped?'Right':'Left');
- if(p&&v){updateGestureFx(p.points,v.points);render(lift(p.y),lift(v.y),true);say('Playing · raise either hand to increase its control.');}
- else{resetGestureFx();render(px,0,false);say(p?'Show your volume hand to play.':v?'Show your pitch hand to play.':'Show both hands to play.');}}
+ if(p&&v){lastGoodHands=t;updateGestureFx(p.points,v.points);render(lift(p.y),lift(v.y),true);say('Playing · raise either hand to increase its control.');}
+ else if(!keepHeldNote(t,lastGoodHands,active)){resetGestureFx();render(px,0,false);say(p?'Show your volume hand to play.':v?'Show your pitch hand to play.':'Show both hands to play.');}}
 const bones=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 let instrumentViewOn=false;
 $('instrumentView').onclick=()=>{
@@ -268,12 +270,24 @@ export function sustainBounds(y,sr,hz){
  }
  return {a,b,fade};
 }
+// Preserve the pluck, then gently bring low-level sustained material up to a playable level.
+export function sustainBoost(rms,peak){
+ return Math.max(1,Math.min(4,.09/Math.max(.0001,rms),.75/Math.max(.0001,peak)));
+}
 function sustainSample(original,pitch){
  const sr=original.sampleRate,{a,b,fade}=sustainBounds(original.getChannelData(0),sr,freq(pitch));
  const buffer=audio.createBuffer(original.numberOfChannels,b,sr);
+ let energy=0,peak=0;
+ for(let c=0;c<original.numberOfChannels;c++){
+  const y=original.getChannelData(c);
+  for(let j=Math.max(0,a-fade);j<b;j++){const v=y[j];energy+=v*v;peak=Math.max(peak,Math.abs(v));}
+ }
+ const boost=sustainBoost(Math.sqrt(energy/(Math.max(1,b-a+fade)*original.numberOfChannels)),peak);
+ const rampEnd=Math.max(1,a-fade),rampStart=Math.max(0,rampEnd-Math.round(sr*.10));
  for(let c=0;c<buffer.numberOfChannels;c++){
-  const y=original.getChannelData(c),out=buffer.getChannelData(c);out.set(y.subarray(0,b));
-  for(let k=0;k<fade;k++){const w=k/(fade-1);out[b-fade+k]=y[b-fade+k]*(1-w)+y[a-fade+k]*w;}
+  const y=original.getChannelData(c),out=buffer.getChannelData(c);
+  for(let j=0;j<b;j++){const v=clamp((j-rampStart)/Math.max(1,rampEnd-rampStart));out[j]=y[j]*(1+(boost-1)*v*v*(3-2*v));}
+  for(let k=0;k<fade;k++){const w=k/Math.max(1,fade-1);out[b-fade+k]=out[b-fade+k]*(1-w)+out[a-fade+k]*w;}
  }
  return {buffer,loopStart:a/sr,loopEnd:b/sr};
 }
