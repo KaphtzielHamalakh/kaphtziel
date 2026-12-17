@@ -244,7 +244,7 @@ async function refreshVideoLibrary(){
   try{localStorage.setItem(VIDEO_CACHE,JSON.stringify(raw));}catch{}
   if(JSON.stringify(incoming)===JSON.stringify(VIDEO_ITEMS))return;
   VIDEO_ITEMS=incoming;
-  catalog=[...window.STILL_CARDS,...VIDEO_ITEMS];
+  catalog=composeCatalog();
   for(const item of VIDEO_ITEMS)byId.set(item.id,item);
   renderFilters();
   if(tab==='feed'&&group==='All'&&!$('feedSearch').value.trim()&&window.scrollY<24&&!document.activeElement?.closest('.card')){
@@ -254,8 +254,117 @@ async function refreshVideoLibrary(){
 }
 
 
-let catalog=[...window.STILL_CARDS,...VIDEO_ITEMS];
+// Public-only supplemental catalog; never send notes, account data, or local reading state.
+const publicCardsURL='https://hbzfcpuvolezsilokyev.supabase.co/rest/v1/wisdom_cards';
+const publicCardsKey="sb_publishable_jzVbSVZYJrukjwLALkOg9g_UiqNhZVf";
+const publicPageSize=500, publicCatalogCap=100000;
+let publicCards=[], publicCardIDs=new Set(), publicLoad=null, publicRevision=null;
+const savedCardKey='wisdom-saved-public-card-v1';
+const publicID=id=>typeof id==='string'&&/^[A-Za-z0-9_.:-]{1,140}$/.test(id)&&!['constructor','prototype','__proto__'].includes(id);
+const safeSource=value=>{
+ if(value===null||value==='')return true;
+ if(typeof value!=='string'||value.length>3000)return false;
+ try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}
+};
+function checkedPublicCard(row){
+ const c=row?.card;
+ if(!publicID(row?.card_id)||!c||typeof c!=='object'||Array.isArray(c)||c.id!==row.card_id||c.video||!['reading','art'].includes(row.kind)||Boolean(c.art)!==(row.kind==='art'))return null;
+ for(const k of ['group','theme','text','author','source','kind'])if(typeof c[k]!=='string'||!c[k].trim()||c[k].length>(k==='text'?24000:2000))return null;
+ for(const k of ['url','rightsURL','imageURL'])if(c[k]!==undefined&&!safeSource(c[k]))return null;
+ if(c.inlineSvg!==undefined&&(typeof c.inlineSvg!=='string'||c.inlineSvg.length>32000||!/^\s*<svg\b/i.test(c.inlineSvg)))return null;
+ if(c.art&&(typeof c.art!=='string'||!/^[\w./-]{1,128}$/.test(c.art)||c.art.startsWith('/')||c.art.split('/').some(p=>p==='.'||p==='..')))return null;
+ for(const k of ['width','height'])if(c[k]!==undefined&&(!Number.isFinite(c[k])||c[k]<1||c[k]>20000))return null;
+ for(const k of ['alt','title','credit'])if(c[k]!=null&&(typeof c[k]!=='string'||c[k].length>4000))return null;
+ return c;
+}
+async function fetchPublicCards(signal, transport=fetch){
+ const rows=[], seen=new Set();let cursor=null,total=null;
+ for(let pages=0;pages<=Math.ceil(publicCatalogCap/publicPageSize);pages++){
+  const q=new URLSearchParams({select:'card_id,kind,card',published:'eq.true',order:'card_id.asc',limit:String(publicPageSize)});
+  if(cursor!==null)q.set('card_id','gt.'+cursor);
+  const r=await transport(publicCardsURL+'?'+q,{headers:{apikey:publicCardsKey,...(cursor===null?{Prefer:'count=exact'}:{})},credentials:'omit',cache:'no-store',redirect:'error',signal});
+  if(!r.ok)return null;
+  if(cursor===null){
+   const m=(r.headers.get('content-range')??'').match(/\/(\d+)$/);
+   total=m?Number(m[1]):null;
+   if(total===null||total>publicCatalogCap)return null;
+  }
+  const page=await r.json();
+  if(!Array.isArray(page)||page.length>publicPageSize)return null;
+  for(const row of page){
+   const c=checkedPublicCard(row);if(!c||seen.has(c.id))return null;
+   seen.add(c.id);rows.push(c);cursor=c.id;
+  }
+  if(rows.length>total)return null;
+  if(page.length<publicPageSize)return rows.length===total?rows:null;
+ }
+ return null;
+}
+function composeCatalog(){
+ const merged=new Map(window.STILL_CARDS.map(c=>[c.id,c]));
+ for(const c of publicCards)merged.set(c.id,c);
+ for(const c of VIDEO_ITEMS)if(!merged.has(c.id))merged.set(c.id,c);
+ return [...merged.values()];
+}
+function restoredPublicSaves(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(savedCardKey)||'[]');
+  if(!Array.isArray(raw)||raw.length>2000)return [];
+  return raw.map(checkedPublicCard).filter(Boolean);
+ }catch{return [];}
+}
+function persistPublicSaves(){
+ const snapshots=[];
+ for(const id of Object.keys(shelf)){
+  const c=byId.get(id);
+  if(c&&(publicCardIDs.has(id)||!catalog.some(a=>a.id===id))&&!c.video)snapshots.push({card_id:id,kind:c.art?'art':'reading',card:c});
+ }
+ if(snapshots.length>2000)throw Error('Saved catalog limit');
+ localStorage.setItem(savedCardKey,JSON.stringify(snapshots));
+}
+async function probePublicCards(signal, transport=fetch){
+ const q=new URLSearchParams({select:'updated_at',published:'eq.true',order:'updated_at.desc,card_id.desc',limit:'1'});
+ const r=await transport(publicCardsURL+'?'+q,{headers:{apikey:publicCardsKey,Prefer:'count=exact'},credentials:'omit',cache:'no-store',redirect:'error',signal});
+ if(!r.ok)return null;
+ const m=(r.headers.get('content-range')??'').match(/\/(\d+)$/);
+ const count=m?Number(m[1]):null, page=await r.json();
+ if(count===null||count>publicCatalogCap||!Array.isArray(page)||page.length!==(count?1:0))return null;
+ const latest=page[0]?.updated_at??'';
+ if(count&&(typeof latest!=='string'||!Number.isFinite(Date.parse(latest))))return null;
+ return {count,token:count+':'+latest};
+}
+function refreshPublicCards(){
+ if(publicLoad)return publicLoad;
+ const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),90000);
+ publicLoad=(async()=>{
+  try{
+   const before=await probePublicCards(abort.signal);
+   if(!before)return false;
+   if(before.token===publicRevision)return true;
+   const out=await fetchPublicCards(abort.signal);
+   if(out===null||out.length!==before.count)return false;
+   const after=await probePublicCards(abort.signal);
+   if(!after||after.token!==before.token)return false;
+   publicRevision=before.token;publicCards=out;publicCardIDs=new Set(out.map(c=>c.id));
+   catalog=composeCatalog();
+   for(const c of catalog)byId.set(c.id,c);
+   // Keep current viewport/order. New cards join the tail, or are redistributed at the top.
+   const live=new Map(catalog.map(c=>[c.id,c])), current=new Set(C.map(c=>c.id));
+   const safeTop=tab==='feed'&&window.scrollY<=24&&!$('modal').open&&!document.activeElement?.closest('.card')&&!document.hidden;
+   C=safeTop?freshOrder(C.map(c=>c.id)):C.filter(c=>live.has(c.id)).map(c=>live.get(c.id)).concat(catalog.filter(c=>!current.has(c.id)));
+   renderFilters();
+   if(safeTop)renderFeed();
+   if(tab==='notes')renderNotebook();
+   if(safeTop&&location.hash.startsWith('#card='))openShared();
+   return true;
+  }catch{return false;}finally{clearTimeout(timer);publicLoad=null;}
+ })();
+ return publicLoad;
+}
+
+let catalog=composeCatalog();
 const byId=new Map(catalog.map(c=>[c.id,c]));
+for(const c of restoredPublicSaves())if(!byId.has(c.id))byId.set(c.id,c);
 const STORE='kaphtziel-wisdomstream-stillwater-notebook-v1', batch=6;
 const attrs={feed:'<path d="M3 5h18M3 12h18M3 19h18"/>',book:'<path d="M4 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM14 8a3 3 0 0 1 3-3h3v13h-3a3 3 0 0 0-3 3"/>',save:'<path d="M6 4h12v17l-6-4-6 4z"/>',share:'<path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/>',spark:'<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/>', pin:'<path d="m13 3 8 8-3 1-3 5-3-1-5 5-1-1 5-5-1-3 5-3z"/>',pen:'<path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/>'};
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+attrs[k]+'</svg>';
@@ -371,7 +480,7 @@ let shelf={},storageOK=true,group='All',limit=batch,tab='feed',toastTime;
 function validated(x){const out={};if(!x||typeof x!=='object'||Array.isArray(x))return out;for(const id of Object.keys(x)){const v=x[id];if(!byId.has(id)||!v||typeof v!=='object'||Array.isArray(v))continue;out[id]={note:typeof v.note==='string'?v.note.slice(0,4000):'',history: Array.isArray(v.history)?v.history.filter(h=>h&&typeof h.note==='string'&&Number.isFinite(h.at)).slice(0,30).map(h=>({note:h.note.slice(0,4000),at:h.at})):[], reflectedAt:Number.isFinite(v.reflectedAt)?v.reflectedAt:0,pin:v.pin===true,at:typeof v.at==='number'&&Number.isFinite(v.at)?Math.max(0,v.at):0};}return out;}
 try{shelf=validated(JSON.parse(localStorage.getItem(STORE)||'{}'));}catch(e){storageOK=false;}
 const count=()=>Object.keys(shelf).length;
-function persist(){try{localStorage.setItem(STORE,JSON.stringify(shelf));storageOK=true;return true;}catch(e){storageOK=false;return false;}}
+function persist(){try{persistPublicSaves();localStorage.setItem(STORE,JSON.stringify(shelf));storageOK=true;return true;}catch(e){storageOK=false;return false;}}
 function toast(message){clearTimeout(toastTime);$('status').textContent=message;toastTime=setTimeout(()=>$('status').textContent='',3000);}
 function change(update,message){update();const ok=persist();syncButtons();if(tab==='notes')renderNotebook();toast(ok?message:'Kept for this session only. Export to keep a copy.');}
 function saved(c){return Object.hasOwn(shelf,c.id);}
@@ -659,6 +768,7 @@ function freshFeed(explicit=false){
  C=freshOrder([...previous,...C.map(c=>c.id)]);rememberOrder(C);limit=batch;
  renderFeed();window.scrollTo(0,0);
  if(explicit)toast('Feed refreshed');
+ if(explicit)void refreshPublicCards();
  return true;
 }
 $('freshMix').addEventListener('click',()=>freshFeed(true));
@@ -702,4 +812,4 @@ function installFeedPull(surface,canPull,refresh){
 }
 installFeedPull($('feedPage'),()=>tab==='feed'&&!$('modal').open&&!document.hidden&&Math.abs(window.scrollY)<5&&((window.visualViewport?.scale??1)<1.05)&&!document.activeElement?.matches('input,select,textarea,[contenteditable]'),()=>freshFeed(true));
 rememberDiscovery(C.slice(0,batch).map(c=>c.id));
-renderFilters();renderFeed();openShared();refreshVideoLibrary();
+renderFilters();renderFeed();openShared();refreshVideoLibrary();void refreshPublicCards();
