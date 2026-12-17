@@ -282,11 +282,29 @@ function sustainSample(original,pitch){
   const y=original.getChannelData(c);
   for(let j=Math.max(0,a-fade);j<b;j++){const v=y[j];energy+=v*v;peak=Math.max(peak,Math.abs(v));}
  }
- const boost=sustainBoost(Math.sqrt(energy/(Math.max(1,b-a+fade)*original.numberOfChannels)),peak);
+ const rms=Math.sqrt(energy/(Math.max(1,b-a+fade)*original.numberOfChannels));
+ const boost=sustainBoost(rms,peak);
  const rampEnd=Math.max(1,a-fade),rampStart=Math.max(0,rampEnd-Math.round(sr*.10));
+ // Remove slow level drift within the loop, not the sound's fast texture or initial pluck.
+ const lo=Math.max(0,a-fade),hop=Math.max(16,Math.round(sr*.008)),radius=Math.max(hop,Math.round(sr*.035));
+ const channels=Array.from({length:original.numberOfChannels},(_,c)=>original.getChannelData(c));
+ const power=new Float64Array(b-lo+1);
+ for(let j=lo;j<b;j++){let p=0;for(const y of channels)p+=y[j]*y[j];power[j-lo+1]=power[j-lo]+p;}
+ const gains=[];
+ for(let off=0;off<=b-lo+hop;off+=hop){
+  const center=Math.min(b-lo-1,off),l=Math.max(0,center-radius),r=Math.min(b-lo,center+radius+1);
+  const local=Math.sqrt((power[r]-power[l])/Math.max(1,(r-l)*channels.length));
+  const correction=rms<.004?1:Math.max(.52,Math.min(2.1,(rms/Math.max(.004,local))**.88));
+  gains.push(Math.min(6,boost*correction));
+ }
  for(let c=0;c<buffer.numberOfChannels;c++){
-  const y=original.getChannelData(c),out=buffer.getChannelData(c);
-  for(let j=0;j<b;j++){const v=clamp((j-rampStart)/Math.max(1,rampEnd-rampStart));out[j]=y[j]*(1+(boost-1)*v*v*(3-2*v));}
+  const y=channels[c],out=buffer.getChannelData(c);
+  for(let j=0;j<b;j++){
+   const x=Math.max(0,j-lo)/hop,k=Math.floor(x),fraction=x-k;
+   const target=gains[k]*(1-fraction)+gains[k+1]*fraction;
+   const blend=clamp((j-rampStart)/Math.max(1,rampEnd-rampStart));
+   out[j]=y[j]*(1+(target-1)*blend*blend*(3-2*blend));
+  }
   for(let k=0;k<fade;k++){const w=k/Math.max(1,fade-1);out[b-fade+k]=out[b-fade+k]*(1-w)+out[a-fade+k]*w;}
  }
  return {buffer,loopStart:a/sr,loopEnd:b/sr};
@@ -329,7 +347,7 @@ function applyRecordedNotes(notes,t,pluck=false){
  for(let i=0;i<notes.length;i++){
   const m=notes[i];let entry=sampleSources[i];
   const closest=nearSample(sampleSet,m).pitch;
-  if(!entry||(closest!==entry.pitch&&Math.abs(m-entry.pitch)>5.5)){
+  if(!entry||(closest!==entry.pitch&&Math.abs(m-entry.pitch)>5.5&&Math.abs(m-entry.pitch)-Math.abs(m-closest)>1.5)){
    retireSample(entry,t);entry=laySample(m,t,pluck);sampleSources[i]=entry;
   }else if(Math.abs(m-entry.note)>.001){
    entry.source.playbackRate.setTargetAtTime(2**((m-entry.pitch)/12),t,.026);entry.note=m;
