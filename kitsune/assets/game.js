@@ -1,3 +1,4 @@
+(async function bootKitsune(){
 
 'use strict';
 const $=id=>document.getElementById(id);
@@ -5,11 +6,20 @@ const icons={"Volume2":"<svg class=\"volume2\" viewBox=\"0 0 24 24\" aria-hidden
 const ico=n=>icons[n];
 const face='./assets/art-e7d825a23c.png';
 // The lesson data in this file is shared under CC BY-SA 4.0. See Study journal → Sources.
-const {catalog,templates}=window.kitsuneLessons||{};
-if(!Array.isArray(catalog)||catalog.length!==5||!templates) {
- document.body.insertAdjacentHTML('afterbegin','<p role="alert" style="padding:14px;background:#fff;color:#111">Kitsune’s lesson data could not load. Please refresh the page.</p>');
- throw new Error('Missing lesson data');
+const complete=(data)=>!!data&&Array.isArray(data.catalog)&&Array.isArray(data.templates)&&[0,1,2,3,4].every(i=>Array.isArray(data.catalog[i])&&data.catalog[i].length===4&&Array.isArray(data.templates[i]));
+let lessons=window.kitsuneLessons;
+if(!complete(lessons)) {
+ try {
+  const response=await fetch('./lesson-data.json.gz');
+  if(!response.ok||!response.body)throw new Error('Lesson data download failed');
+  lessons=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+ } catch(error) { console.warn('Kitsune could not recover its lesson data',error); }
 }
+if(!complete(lessons)) {
+ document.body.insertAdjacentHTML('afterbegin','<p role="alert" style="position:fixed;z-index:9999;top:0;left:0;right:0;padding:14px;background:#fff;color:#111">Kitsune’s lesson data could not load. Please refresh the page.</p>');
+ return;
+}
+const {catalog,templates}=lessons;
 delete window.kitsuneLessons;
 const grammarBook=[];
 const deck=catalog.map(([kanji,vocabulary,patterns,original],w)=>{
@@ -1271,3 +1281,5 @@ function boot(){checkDate();hud();initGfx();if(!unavailable)requestAnimationFram
 boot();
 
 
+
+})().catch(error=>console.error('Kitsune could not start',error));
