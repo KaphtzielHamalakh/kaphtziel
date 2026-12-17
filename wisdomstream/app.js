@@ -344,10 +344,6 @@ function showResume(){
  const candidates=gateCandidates();const today=candidates[day%candidates.length];
  daily.replaceChildren(el('strong',null,'One quiet moment'),el('p',null,'A passage for today, or pick up where you left off.'),start);
 
- row.append(btn('Fresh mix','small secondary',()=>{
-   freshFeed(true);
-   $('feedResume').querySelector('button')?.focus({preventScroll:true});
- }));
  if(next)row.append(btn('Continue where you left off','small secondary',()=>{
    if(resumeOrder.length)C=restoreOrder(resumeOrder);
    const i=C.findIndex(c=>c.id===resumeId);
@@ -656,26 +652,54 @@ let stopSit=null;
 new MutationObserver(videoSchedule).observe($('modal'),{attributes:true,attributeFilter:['open']});
 $('modal').addEventListener('close',()=>{if(!$('modal').open){stopSit?.();stopSit=null;}});
 function freshFeed(explicit=false){
- if(tab!=='feed'||$('modal').open||document.hidden)return;
- if(!explicit&&(window.scrollY>24||group!=='All'||$('feedSearch').value.trim()||document.activeElement?.closest('.card')))return;
- if(explicit){$('feedSearch').value='';group='All';syncFilters();}
- rememberDiscovery(C.slice(0,batch).map(c=>c.id));
- C=freshOrder(C.map(c=>c.id));rememberOrder(C);limit=batch;
- rememberDiscovery(C.slice(0,batch).map(c=>c.id));renderFeed();window.scrollTo(0,0);
+ if(tab!=='feed'||$('modal').open||document.hidden)return false;
+ if(!explicit&&(window.scrollY>24||group!=='All'||$('feedSearch').value.trim()||document.activeElement?.closest('.card')))return false;
+ const previous=[...$('feed').children].map(node=>node.dataset.card).filter(Boolean);
+ rememberDiscovery(previous.slice(0,batch));
+ C=freshOrder([...previous,...C.map(c=>c.id)]);rememberOrder(C);limit=batch;
+ renderFeed();window.scrollTo(0,0);
+ if(explicit)toast('Feed refreshed');
+ return true;
 }
-let hiddenAt=0, pullStart=null;
+$('freshMix').addEventListener('click',()=>freshFeed(true));
+let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)hiddenAt=Date.now();
  else if(hiddenAt&&Date.now()-hiddenAt>60000)freshFeed();
 });
-window.addEventListener('touchstart',e=>{
- pullStart=window.scrollY<8&&e.touches.length===1&&!e.target.closest('button,input,select,textarea,dialog,iframe')
-  ? {x:e.touches[0].clientX,y:e.touches[0].clientY}:null;
-},{passive:true});
-window.addEventListener('touchcancel',()=>{pullStart=null;},{passive:true});
-window.addEventListener('touchend',e=>{
- const end=e.changedTouches[0],start=pullStart;pullStart=null;
- if(start&&end&&window.scrollY<8&&end.clientY-start.y>95&&Math.abs(end.clientX-start.x)<55)freshFeed(true);
-},{passive:true});
+function installFeedPull(surface,canPull,refresh){
+ let start=null;
+ const blocked='a,button,input,select,textarea,label,dialog,iframe,video,audio,[contenteditable],[role="button"],.chips';
+ function reset(){start=null;}
+ function offsets(t){return {dx:Math.abs(t.clientX-start.x),dy:t.clientY-start.y};}
+ surface.addEventListener('touchstart',e=>{
+  reset();
+  if(e.touches.length!==1||!canPull()||e.target.closest?.(blocked))return;
+  const t=e.touches[0];
+  if(t.clientX<24||t.clientX>window.innerWidth-24)return;
+  start={id:t.identifier,x:t.clientX,y:t.clientY,locked:false};
+ },{passive:true});
+ // Reset even if a second finger lands outside the feed.
+ window.addEventListener('touchstart',e=>{if(e.touches.length!==1)reset();},{passive:true});
+ surface.addEventListener('touchmove',e=>{
+  if(!start)return;
+  if(!canPull()||e.touches.length!==1||e.touches[0].identifier!==start.id){reset();return;}
+  const {dx,dy}=offsets(e.touches[0]);
+  if(dx>42||dy < -8||(!start.locked&&dx>8&&dx>=Math.abs(dy))){reset();return;}
+  if(!start.locked&&(dy<10||dy<dx*1.5))return;
+  if(!e.cancelable){reset();return;} // Browser already owns this scroll.
+  start.locked=true;
+  e.preventDefault();
+ },{passive:false});
+ surface.addEventListener('touchcancel',reset,{passive:true});
+ surface.addEventListener('touchend',e=>{
+  const t=e.changedTouches[0];
+  const pulled=start?.locked&&e.touches.length===0&&t?.identifier===start.id&&canPull();
+  const qualified=pulled&&t.clientY-start.y>=82&&Math.abs(t.clientX-start.x)<42;
+  reset();
+  if(qualified)refresh();
+ },{passive:true});
+}
+installFeedPull($('feedPage'),()=>tab==='feed'&&!$('modal').open&&!document.hidden&&Math.abs(window.scrollY)<5&&((window.visualViewport?.scale??1)<1.05)&&!document.activeElement?.matches('input,select,textarea,[contenteditable]'),()=>freshFeed(true));
 rememberDiscovery(C.slice(0,batch).map(c=>c.id));
 renderFilters();renderFeed();openShared();refreshVideoLibrary();
