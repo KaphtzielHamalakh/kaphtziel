@@ -640,16 +640,19 @@ let speaker=null;
 const KEY='orra-tides-save-1',PREF='orra-settings-1';
 function get(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 function store(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true}catch{return false}}
-let prefs={voice:false,sound:43,day:false,detail:1,...get(PREF)};
+let prefs={voice:false,music:35,sound:43,day:false,detail:1,...get(PREF)};
 function blank(){return {x:0,z:155,hp:5,yaw:0,start:'',steps:[0,0,0,0,0,0],lamps:[],memos:[],party:[],seen:[],stock:0,fruit:[],cleared:[],seconds:0,track:0,ending:'',gift:'',last:7,opened:[],day:0}}
 let save=get(KEY),S=blank(),mode='home',page='',started=false,hidden=false,clock=0,toastEnd=0,held={},choices=[],trackIdx=0,nowVoice='',pick=0,dialogSerial=0,action=null,guideUntil=0,styleSave=true;
 const done=i=>S.steps[i]===3,count=()=>S.steps.filter(x=>x===3).length,able=i=>S.party.includes(i);
 const skills=['Restore two hearts','Block the next hit','Still nearby spirits','Send a second pulse','Double your range','Restore all stamina'];
-let AC;
+const music=new Audio();let AC;
+const musicFiles=['./music/shore-1.m4a','./music/shore-2.m4a'];
 function resumeAudio(){
  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch{}}
  if(AC?.state==='suspended')AC.resume().catch(()=>{});
+ if(prefs.music&&music.paused&&!document.hidden){if(!music.getAttribute('src'))music.src=musicFiles[trackIdx];music.volume=.001;music.play().catch(()=>{});}
 }
+music.onended=()=>{trackIdx=1-trackIdx;music.src=musicFiles[trackIdx];resumeAudio();};
 function silence(){if('speechSynthesis' in window)window.speechSynthesis.cancel();nowVoice=''}
 function speak(k){
  silence();const text=lines[k];if(!text)return;nowVoice=k;
@@ -845,7 +848,7 @@ function drawMap(ctx,small){
  ctx.beginPath();ctx.moveTo(0,-n);ctx.lineTo(n*.72,n);ctx.lineTo(0,n*.62);ctx.lineTo(-n*.72,n);ctx.closePath();ctx.fillStyle='white';ctx.strokeStyle='#152e37';ctx.lineWidth=2;ctx.fill();ctx.stroke();ctx.restore()
 }
 function panelButton(label,act,primary=false){return '<button class="choice '+(primary?'primary':'')+'" onclick="'+act+'">'+label+'</button>'}
-function opts(k,v,render=false){prefs[k]=v;store(PREF,prefs);if(k==='voice'&&!v)silence();if(k==='detail')resize();if(render)menu(page)}
+function opts(k,v,render=false){prefs[k]=v;store(PREF,prefs);if(k==='voice'&&!v)silence();if(k==='music'){if(!v)music.pause();else resumeAudio();}if(k==='detail')resize();if(render)menu(page)}
 function switchParty(i){
  let b=S.party.indexOf(i);if(b!==-1)S.party.splice(b,1);else if(S.party.length<2)S.party.push(i);else return;
  followers=[];persist();menu('Party')
@@ -881,9 +884,9 @@ function menu(p){
  html+='</div><p class="note">Spirits flash red before they rush you. Dodge or use a pulse within 8 m. Calming a spirit restores a heart. At zero hearts you wake at your last haven. Your browser autosaves. Use Export save in Settings to make a backup.</p>'+panelButton('Return','back()',true)
  }else{
  html+='<h2>'+(started?'Journey paused':'Settings')+'</h2><p class="note">The Bells of Orra &nbsp; ✦ &nbsp; '+(started?count()+' / 6 bells &nbsp; · &nbsp; '+Math.floor(S.seconds/60)+' minutes':'An adventure across six shores')+'</p>';
- for(let [k,l] of [['sound','Bells and effects']])html+='<label class="opt"><input type="range" value="'+prefs[k]+'" min="0" max="100" oninput="opts(\''+k+'\',+this.value)"> '+l+'</label>';
+ for(let [k,l] of [['music','Music'],['sound','Bells and effects']])html+='<label class="opt"><input type="range" value="'+prefs[k]+'" min="0" max="100" oninput="opts(\''+k+'\',+this.value)"> '+l+'</label>';
  html+='<div class="actions">'+panelButton('Voices '+(prefs.voice?'on':'off'),"opts('voice',!prefs.voice,true)")+panelButton(prefs.day?'Always daylight':'Day and night',"opts('day',!prefs.day,true)")+panelButton('Graphics · '+(prefs.detail?'High':'Light'),"opts('detail',1-prefs.detail,true)")+panelButton('Full screen','fullscreen()')+'</div>';
- html+='<p class="note">The six practices in this fictional story draw on the Mahāyāna pāramitās. This browser edition keeps the game and bell effects. Recorded music and narration are not bundled. Subtitles are always on; optional reading uses a local browser voice when available.</p><div id="tools">'+panelButton(started?'Resume':'Back','back()',true)+(started?panelButton('Save journey','back();notifySave()')+panelButton('Save and quit to title','home()'):'')+(save?panelButton('Export save','backup()'):'')+panelButton('Import save','restore()')+'</div>'
+ html+='<p class="note">The six practices in this fictional story draw on the Mahāyāna pāramitās. This browser edition keeps the game and bell effects. The Other Shore soundtrack was created for Orra with Suno. Recorded narration is not bundled. Subtitles are always on; optional reading uses a local browser voice when available.</p><div id="tools">'+panelButton(started?'Resume':'Back','back()',true)+(started?panelButton('Save journey','back();notifySave()')+panelButton('Save and quit to title','home()'):'')+(save?panelButton('Export save','backup()'):'')+panelButton('Import save','restore()')+'</div>'
  }
  $('modal').innerHTML=html+'</section>';
  if(p==='Map'){
@@ -1259,6 +1262,7 @@ function step(ms){
  if(mode==='play')advance(dt);
  let u=!started||prefs.day?1:cos((S.seconds-54)*T/620);
  night=1-sm(-.62,.12,u);dusk=.84*(1-sm(.01,.53,abs(u-.08)));
+ if(!music.paused)music.volume=mix(music.volume,prefs.music*.0058*('speechSynthesis' in window&&window.speechSynthesis.speaking ? .28 : 1),min(1,dt*6));
  $('wash').style.boxShadow=flash>0?'inset 0 0 145px rgba(229,38,41,'+flash*.72+')':'none';
  follow();meadow(player.x,player.z);things();upload(live,true);render([player.x,player.y,player.z]);fx();requestAnimationFrame(step)
 }
@@ -1291,7 +1295,7 @@ C.onpointerup=e=>{if(drag?.d<5&&e.button===0)ringPulse();drag=null};C.onpointerc
 C.onwheel=e=>{if(mode==='play')zoom=clamp(zoom+e.deltaY*.006,3.6,10)};
 window.addEventListener('blur',()=>{held={};drag=null;persist()});
 window.addEventListener('pagehide',persist);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){silence();held={};persist();if(mode==='play')menu('Settings')}else if(started)resumeAudio()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){music.pause();silence();held={};persist();if(mode==='play')menu('Settings')}else if(started)resumeAudio()});
 window.addEventListener('resize',resize);
 resize();build();paintMap();initWilds();home();$('startWait').hidden=true;requestAnimationFrame(step)
 

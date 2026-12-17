@@ -1,0 +1,1 @@
+Procedural 3D world and lesson drafts adapted from the owner’s Hebrew-World project, with independent local progress and no provider endpoints. Three.js r180 and RoomEnvironment are MIT; see vendor/LICENSE.txt. Using this independent edition does not move or share any existing Mitsumon save. Lesson materials remain bilingual practice drafts, not pronunciation assessment.

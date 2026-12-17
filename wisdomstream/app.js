@@ -1,0 +1,681 @@
+'use strict';
+const $=id=>document.getElementById(id);
+
+const VIDEO_CACHE='kaphtziel-wisdomstream-wisdom-video-catalog-v2';
+const VIDEO_PAGE_SIZE=200, VIDEO_CATALOG_CAP=5000;
+function validatedVideos(input){
+ if(!Array.isArray(input)||input.length>VIDEO_CATALOG_CAP)return null;
+ const seen=new Set(), keep=[];
+ for(const r of input){
+  if(!r||typeof r.video_id!=='string'||!/^[A-Za-z0-9_-]{11}$/.test(r.video_id))return null;
+  const id='video-'+r.video_id.toLowerCase();
+  if(seen.has(id)||!['title','teacher','tradition','publisher'].every(k=>typeof r[k]==='string'&&r[k].trim()&&r[k].length<=250))return null;
+  seen.add(id);
+  keep.push({id,video:r.video_id,author:r.teacher,group:r.tradition,text:r.title,source:r.publisher,channel:r.publisher_url,kind:'Video teaching',url:'https://www.youtube.com/watch?v='+r.video_id});
+ }
+ return keep;
+}
+function readVideoCache(){
+ try{const raw=localStorage.getItem(VIDEO_CACHE);return raw===null?null:validatedVideos(JSON.parse(raw));}catch{return null;}
+}
+// Editorial picks remain available beside the remote catalog and its cache.
+const EDITORIAL_VIDEO_ITEMS=validatedVideos([
+ {"video_id":"XUuAWWfWItY","title":"No Pain, No Gain? Tilopa Says Otherwise","teacher":"Dzongsar Khyentse Rinpoche","tradition":"Tibetan Buddhism","publisher":"Perfect Teacher 上師言教","publisher_url":"https://www.youtube.com/@myperfectteacher"},
+ {"video_id":"Wl4n5ygeiWg","title":"No More Fear of Missing Out","teacher":"Dzongsar Khyentse Rinpoche","tradition":"Tibetan Buddhism","publisher":"Perfect Teacher 上師言教","publisher_url":"https://www.youtube.com/@myperfectteacher"},
+ {"video_id":"-D4RJZytSI8","title":"Buddhism Isn’t About Escaping Life","teacher":"Dzongsar Khyentse Rinpoche","tradition":"Tibetan Buddhism","publisher":"Perfect Teacher 上師言教","publisher_url":"https://www.youtube.com/@myperfectteacher"},
+ {"video_id":"KmZenRHWQbM","title":"One Powerful Thought Before You Say Goodbye","teacher":"Dzongsar Khyentse Rinpoche","tradition":"Tibetan Buddhism","publisher":"Perfect Teacher 上師言教","publisher_url":"https://www.youtube.com/@myperfectteacher"},
+ {"video_id":"MH0elbPmVJI","title":"Confidently Help Others","teacher":"Dzongsar Khyentse Rinpoche","tradition":"Tibetan Buddhism","publisher":"Perfect Teacher 上師言教","publisher_url":"https://www.youtube.com/@myperfectteacher"}
+]);
+function withEditorialVideos(items){
+ const existing=new Set(items.map(item=>item.id));
+ return items.concat(EDITORIAL_VIDEO_ITEMS.filter(item=>!existing.has(item.id)));
+}
+let VIDEO_ITEMS=withEditorialVideos(readVideoCache()??validatedVideos(window.WISDOM_VIDEO_SNAPSHOT??[])??[]);
+const videoSlots=new Set();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let videoFrame=0,videoActive=null,videoRequested=null,apiPromise=null,videoSerial=0;
+function videoSchedule(){if(!videoFrame)videoFrame=requestAnimationFrame(videoScan);}
+function youtubeAPI(){
+ if(window.YT?.Player)return Promise.resolve(window.YT);
+ if(apiPromise)return apiPromise;
+ apiPromise=new Promise((resolve,reject)=>{
+  let timer=setTimeout(()=>fail(),11000);
+  const script=document.createElement('script');
+  function fail(){clearTimeout(timer);script.remove();apiPromise=null;reject(new Error('YouTube player unavailable'));}
+  window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);resolve(window.YT);};
+  script.src='https://www.youtube.com/iframe_api';script.async=true;script.onerror=fail;
+  document.head.append(script);
+ });
+ return apiPromise;
+}
+function videoReset(){
+ const active=videoActive;if(!active)return;
+ videoActive=null;clearTimeout(active.timeout);
+ try{active.player?.destroy();}catch{}
+ active.slot.querySelector('.video-player-host')?.replaceChildren();
+ active.slot.classList.remove('video-active');
+ active.slot.querySelector('.video-sound').hidden=true;
+}
+function videoFail(active){
+ if(videoActive!==active)return;
+ active.slot.dataset.failed='yes';
+ active.slot.querySelector('.video-message').textContent='Inline playback wasn’t available. Try again or open YouTube.';
+ videoReset();
+}
+function playInPlace(slot){
+ const stage=slot.querySelector('.video-stage'), host=slot.querySelector('.video-player-host');
+ const active={slot,player:null,timeout:null};
+ videoActive=active;
+ slot.querySelector('.video-message').textContent='';
+ active.timeout=setTimeout(()=>videoFail(active),14000);
+ youtubeAPI().then(YT=>{
+  if(videoActive!==active||!slot.isConnected)return;
+  const iframe=document.createElement('iframe');
+  const p=new URLSearchParams({autoplay:'0',enablejsapi:'1',playsinline:'1',controls:'1',cc_load_policy:'1',origin:location.origin});
+  iframe.src='https://www.youtube.com/embed/'+slot.dataset.video+'?'+p;
+  iframe.title='YouTube: '+slot.dataset.videoTitle;
+  iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  iframe.allowFullscreen=true;
+  iframe.referrerPolicy='strict-origin-when-cross-origin';
+  host.replaceChildren(iframe);
+  active.player=new YT.Player(iframe,{events:{
+   onReady(event){
+    if(videoActive!==active)return;
+    clearTimeout(active.timeout);
+    const player=event.target;
+    player.mute();
+    slot.classList.add('video-active');
+    slot.querySelector('.video-sound').hidden=false;
+    slot.querySelector('.video-sound').textContent='Unmute';
+    player.playVideo();
+   },
+   onError:()=>videoFail(active),
+   onAutoplayBlocked:()=>{if(videoActive===active)slot.querySelector('.video-message').textContent='Tap Play on the video to watch.';}
+  }});
+ }).catch(()=>videoFail(active));
+}
+function videoScan(){
+ videoFrame=0;
+ if(document.hidden||tab!=='feed'||$('modal').open){videoRequested=null;videoReset();return;}
+ let best=null,ratioBest=0;
+ const top=$('home')?.closest('header')?.getBoundingClientRect().bottom||0;
+ const bottom=document.querySelector('footer')?.getBoundingClientRect().top??innerHeight;
+ for(const slot of videoSlots){
+   if(!slot.isConnected){videoSlots.delete(slot);videoObserver?.unobserve(slot);continue;}
+   if(slot.dataset.failed==='yes')continue;
+   const r=slot.querySelector('.video-stage').getBoundingClientRect();
+   if(r.width<200||r.height<200)continue;
+   const ratio=Math.max(0,Math.min(r.bottom,bottom,innerHeight)-Math.max(0,r.top,top))/r.height;
+   if(ratio>.55&&(!reduced.matches||slot===videoRequested)&&(ratio>ratioBest||slot===videoRequested)){
+    best=slot;ratioBest=slot===videoRequested?2:ratio;
+   }
+ }
+ if(!best){videoReset();return;}
+ if(videoActive?.slot===best)return;
+ if(videoRequested!==best)videoRequested=null;
+ videoReset();playInPlace(best);
+}
+const videoObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(videoSchedule,{threshold:[0,.5,.55,1]}):null;
+window.addEventListener('scroll',videoSchedule,{passive:true});
+window.addEventListener('resize',videoSchedule);
+window.addEventListener('pagehide',videoReset);
+document.addEventListener('visibilitychange',videoSchedule);
+reduced.addEventListener?.('change',videoSchedule);
+function videoCard(c,live){
+ const slot=el('div','video-slot');slot.dataset.video=c.video;slot.dataset.videoTitle=c.text;
+ const stage=el('div','video-stage');
+ const poster=el('img','video-poster');poster.alt='';poster.loading='lazy';poster.decoding='async';
+ poster.referrerPolicy='no-referrer';poster.src='https://i.ytimg.com/vi/'+c.video+'/hqdefault.jpg';
+ const cover=el('div','video-cover');
+ const play=btn('Play here','small secondary',()=>{delete slot.dataset.failed;videoRequested=slot;stage.scrollIntoView({block:'center',behavior:'instant'});videoSchedule();});
+ cover.append(play);
+ stage.append(poster,cover,el('div','video-player-host'));
+ const controls=el('div','video-controls');
+ const source=el('a','small secondary','Watch on YouTube');source.href=c.url;source.target='_blank';source.rel='noopener';
+ const sound=btn('Unmute','small secondary',()=>{
+   if(videoActive?.slot!==slot||!videoActive.player)return;
+   const player=videoActive.player;
+   if(player.isMuted()){
+    $('practiceAudio')?.pause();player.unMute();player.playVideo();sound.textContent='Mute';
+   }else{player.mute();sound.textContent='Unmute';}
+ });
+ sound.classList.add('video-sound');sound.hidden=true;
+ const msg=el('span','video-message');msg.setAttribute('role','status');
+ controls.append(msg,sound,source);slot.append(stage,controls);
+ if(live){
+  videoSlots.add(slot);
+  videoObserver?.observe(stage);
+  videoSchedule();
+ }else{play.hidden=true;}
+ return slot;
+}
+
+const VIDEO_SPACING=6;
+function readingFingerprint(c){
+ if(!c||c.video||c.art)return c?.id;
+ const t=(c.text||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+ if(!t)return c.id;
+ let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);
+ return 't:'+t.length+':'+(h>>>0).toString(36);
+}
+const creatorKey=s=>(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function videoCreator(c){
+ const channel=creatorKey(c.channel), publisher=creatorKey(c.source), teacher=creatorKey(c.author);
+ // Credit the person featured on the card, but treat readings uploaded by
+ // Jayasara as one rotation shelf, even when their featured teachers differ.
+ if([channel,publisher,teacher].some(key=>key.includes('jayasara')||key.includes('jaya sara')))return 'samaneri jayasara';
+ return teacher||channel||publisher||c.id;
+}
+function mixForDiscovery(pool,recent,scoped=false){
+ const ids=new Set(), fingerprints=new Set(), oldText=new Set([...recent].map(id=>readingFingerprint(byId.get(id)))), fresh=[], familiar=[], freshClips=[], familiarClips=[];
+ for(const c of shuffled(pool)){
+  const signature=readingFingerprint(c);
+  if(ids.has(c.id)||fingerprints.has(signature))continue;
+  ids.add(c.id);fingerprints.add(signature);
+  const seen=recent.has(c.id)||oldText.has(signature);
+  (c.video?(seen?familiarClips:freshClips):(seen?familiar:fresh)).push(c);
+ }
+ const arrange=items=>scoped?shuffled(items):balanceCatalog(shuffled(items));
+ const clips=list=>{
+  const shelves=new Map();
+  for(const clip of shuffled(list)){
+   const key=videoCreator(clip);
+   if(!shelves.has(key))shelves.set(key,[]);
+   shelves.get(key).push(clip);
+  }
+  const ordered=[];let previous;
+  while(shelves.size){
+   const keys=shuffled([...shelves.keys()]);
+   if(keys.length>1&&keys[0]===previous)[keys[0],keys[1]]=[keys[1],keys[0]];
+   for(const key of keys){
+    const queue=shelves.get(key);
+    ordered.push(queue.pop());previous=key;
+    if(!queue.length)shelves.delete(key);
+   }
+  }
+  return ordered;
+ };
+ const readings=[...arrange(fresh),...arrange(familiar)];
+ const videos=[...clips(freshClips),...clips(familiarClips)];
+ const out=[];let v=0;
+ for(let i=0;i<readings.length;i++){
+  out.push(readings[i]);
+  if((i+1)%VIDEO_SPACING===0&&v<videos.length)out.push(videos[v++]);
+ }
+ return out.concat(videos.slice(v));
+}
+function balanceCatalog(items){
+ const art=[], video=[], byGroup=new Map();
+ for(const c of items){
+  if(c.art){art.push(c);continue;}
+  if(c.video){video.push(c);continue;}
+  if(!byGroup.has(c.group))byGroup.set(c.group,[]);
+  byGroup.get(c.group).push(c);
+ }
+ const queues=shuffled([...byGroup.values()]), result=[];
+ let read=0;
+ while(queues.length){
+  for(let i=queues.length-1;i>=0;i--){
+    result.push(queues[i].pop());
+    if(++read%4===0&&art.length)result.push(art.pop());
+    if(!queues[i].length)queues.splice(i,1);
+  }
+ }
+ return result.concat(art,video);
+}
+async function refreshVideoLibrary(){
+ const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+  const endpoint="https://hbzfcpuvolezsilokyev.supabase.co/rest/v1/wisdom_video_library?select=video_id,title,teacher,tradition,publisher,publisher_url&enabled=eq.true&order=video_id.asc";
+  const raw=[];
+  let complete=false;
+  for(let offset=0;offset<=VIDEO_CATALOG_CAP;offset+=VIDEO_PAGE_SIZE){
+   const response=await fetch(endpoint+"&limit="+VIDEO_PAGE_SIZE+"&offset="+offset,{headers:{apikey:"sb_publishable_jzVbSVZYJrukjwLALkOg9g_UiqNhZVf"},credentials:'omit',cache:'no-store',signal:controller.signal});
+   if(!response.ok)return;
+   const page=await response.json();
+   if(!Array.isArray(page)||page.length>VIDEO_PAGE_SIZE)return;
+   raw.push(...page);
+   if(page.length<VIDEO_PAGE_SIZE){complete=true;break;}
+  }
+  if(!complete)return;
+  const remote=validatedVideos(raw);
+  if(remote===null)return;
+  const incoming=withEditorialVideos(remote);
+  try{localStorage.setItem(VIDEO_CACHE,JSON.stringify(raw));}catch{}
+  if(JSON.stringify(incoming)===JSON.stringify(VIDEO_ITEMS))return;
+  VIDEO_ITEMS=incoming;
+  catalog=[...window.STILL_CARDS,...VIDEO_ITEMS];
+  for(const item of VIDEO_ITEMS)byId.set(item.id,item);
+  renderFilters();
+  if(tab==='feed'&&group==='All'&&!$('feedSearch').value.trim()&&window.scrollY<24&&!document.activeElement?.closest('.card')){
+    C=freshOrder(C.map(c=>c.id));rememberOrder(C);renderFeed();
+  }
+ }catch{}finally{clearTimeout(timeout);}
+}
+
+
+let catalog=[...window.STILL_CARDS,...VIDEO_ITEMS];
+const byId=new Map(catalog.map(c=>[c.id,c]));
+const STORE='kaphtziel-wisdomstream-stillwater-notebook-v1', batch=6;
+const attrs={feed:'<path d="M3 5h18M3 12h18M3 19h18"/>',book:'<path d="M4 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM14 8a3 3 0 0 1 3-3h3v13h-3a3 3 0 0 0-3 3"/>',save:'<path d="M6 4h12v17l-6-4-6 4z"/>',share:'<path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/>',spark:'<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/>', pin:'<path d="m13 3 8 8-3 1-3 5-3-1-5 5-1-1 5-5-1-3 5-3z"/>',pen:'<path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/>'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+attrs[k]+'</svg>';
+function el(tag,cls,t){const n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n;}
+// These assets are served by the original Stillwater library. Keep existing cards and credits.
+const legacyArtFiles=new Set(["hevajra.jpg","mandala.svg","ripples.svg","artwork/met-37823.jpg","artwork/cma-154073.jpg","artwork/cma-153760.jpg","artwork/met-53205.jpg","artwork/cma-154395.jpg","artwork/cma-147569.jpg","artwork/cma-149682.jpg","artwork/cma-153737.jpg"]);
+const museumImageHosts=new Set(['openaccess-cdn.clevelandart.org','images.metmuseum.org','api.digitale-sammlungen.de','ilanot.info']);
+function makeArtwork(c,cls,lazy=false){
+ const img=el('img',cls);
+ img.alt=c.alt||c.source;
+ if(lazy)img.loading='lazy';
+ img.addEventListener('error',()=>{
+   const fallback=el('p','sw-muted artwork-unavailable','Artwork couldn’t load.');
+   if(c.url){const source=el('a',null,'View at the source');source.href=c.url;fallback.append(' ',source);}
+   fallback.style.padding='.55rem .85rem';
+   img.replaceWith(fallback);
+ },{once:true});
+ if(c.width&&c.height){
+   img.width=c.width;img.height=c.height;
+   img.style.height='auto';img.style.maxHeight='min(120vw, 36rem)';
+   img.style.maxWidth='100%';img.style.objectFit='contain';
+ }
+ if(c.inlineSvg){
+   // Studio art is prebuilt, bundled markup, rendered only as an image.
+   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.inlineSvg);
+ }else if(c.imageURL){
+   const url=new URL(c.imageURL);
+   if(url.protocol==='https:'&&museumImageHosts.has(url.hostname)){
+     img.referrerPolicy='no-referrer';img.src=url.href;
+   }else{queueMicrotask(()=>img.dispatchEvent(new Event('error')));}
+ }else{
+   img.src=legacyArtFiles.has(c.art)
+     ? new URL(c.art,'https://kaphtziel.com/stillwater/').href
+     : new URL(c.art,document.baseURI).href;
+ }
+ return img;
+}
+function btn(label,cls,act,k){const n=el('button',cls);n.type='button';if(k)n.innerHTML=icon(k);n.append(document.createTextNode(label));n.addEventListener('click',act);return n;}
+let scrollMore, readingObserver, feedFrame=0, cycleOrder=[], cycleIndex=0;
+const PROGRESS='kaphtziel-wisdomstream-stillwater-feed-position-v1';
+let lastRead='', readingOrder=null;
+const DISCOVERY_HISTORY='kaphtziel-wisdomstream-wisdom-discovery-recent-v1', HISTORY_MAX=480;
+let discoveryHistory=[];
+try{
+ const stored=JSON.parse(localStorage.getItem(DISCOVERY_HISTORY)||'[]');
+ if(Array.isArray(stored))discoveryHistory=stored.filter(id=>typeof id==='string'&&id.length<200).slice(0,HISTORY_MAX);
+}catch{}
+function rememberDiscovery(ids){
+ if(!ids.length)return;
+ const next=[...new Set([...ids.slice().reverse(),...discoveryHistory])].slice(0,HISTORY_MAX);
+ if(next.length===discoveryHistory.length&&next.every((id,i)=>id===discoveryHistory[i]))return;
+ discoveryHistory=next;
+ try{localStorage.setItem(DISCOVERY_HISTORY,JSON.stringify(next));}catch{}
+}
+try{lastRead=localStorage.getItem(PROGRESS)||'';}catch(e){}
+const resumeId=lastRead;
+const ORDER='kaphtziel-wisdomstream-stillwater-feed-order-v1', RESUME_ORDER='kaphtziel-wisdomstream-stillwater-resume-order-v2';
+function shuffled(items){
+ const out=items.slice();
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+ return out;
+}
+function previousOrder(storageKey){
+ try{const ids=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(ids)?ids.filter(id=>byId.has(id)):[];}catch(e){return [];}
+}
+function rememberOrder(order,storageKey=ORDER){
+ try{localStorage.setItem(storageKey,JSON.stringify(order.map(c=>c.id)));}catch(e){}
+}
+function freshOrder(exclude){
+ return mixForDiscovery(catalog,new Set([...discoveryHistory,...exclude.slice(0,batch*3)]));
+}
+const previous=previousOrder(ORDER);
+const resumeOrder=previousOrder(RESUME_ORDER);
+let C=freshOrder(previous);
+rememberOrder(C);
+function restoreOrder(ids){
+ const known=new Set(ids);
+ return [...ids.map(id=>byId.get(id)),...C.filter(c=>!known.has(c.id))];
+}
+function showResume(){
+ const row=$('feedResume'), next=byId.get(resumeId);
+ row.replaceChildren();row.hidden=group!=='All'||!!$('feedSearch').value.trim();$('todayGate').hidden=row.hidden;
+ if(row.hidden)return;
+ const daily=$('todayGate'), start=btn('Read today’s passage','small primary',()=>{if(today)showGateCard(today,'Today’s passage');});
+ const now=new Date(), day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+ const candidates=gateCandidates();const today=candidates[day%candidates.length];
+ daily.replaceChildren(el('strong',null,'One quiet moment'),el('p',null,'A passage for today, or pick up where you left off.'),start);
+
+ row.append(btn('Fresh mix','small secondary',()=>{
+   freshFeed(true);
+   $('feedResume').querySelector('button')?.focus({preventScroll:true});
+ }));
+ if(next)row.append(btn('Continue where you left off','small secondary',()=>{
+   if(resumeOrder.length)C=restoreOrder(resumeOrder);
+   const i=C.findIndex(c=>c.id===resumeId);
+   if(i>=batch)C=[...C.slice(i),...C.slice(0,i)];
+   rememberOrder(C);limit=Math.min(C.length,batch);
+   renderFeed();
+   focusCard(resumeId);
+ }));
+}
+function watchReading(cards){
+ if(typeof IntersectionObserver!=='function')return;
+ if(!readingObserver)readingObserver=new IntersectionObserver(entries=>{
+   if(tab!=='feed'||group!=='All'||$('feedSearch').value.trim())return;
+   const candidates=entries.filter(e=>e.isIntersecting && e.intersectionRatio>=.62);
+   if(!candidates.length)return;
+  rememberDiscovery(candidates.map(e=>e.target.dataset.card).filter(Boolean));
+  if(window.scrollY<150)return;
+   const id=candidates.at(-1).target.dataset.card;if(byId.get(id)?.video)return;
+   if(id===lastRead)return;
+   lastRead=id;try{localStorage.setItem(PROGRESS,id);if(readingOrder!==C){rememberOrder(C,RESUME_ORDER);readingOrder=C;}}catch(e){}
+ },{threshold:[.62]});
+ for(const n of cards)readingObserver.observe(n);
+}
+let shelf={},storageOK=true,group='All',limit=batch,tab='feed',toastTime;
+function validated(x){const out={};if(!x||typeof x!=='object'||Array.isArray(x))return out;for(const id of Object.keys(x)){const v=x[id];if(!byId.has(id)||!v||typeof v!=='object'||Array.isArray(v))continue;out[id]={note:typeof v.note==='string'?v.note.slice(0,4000):'',history: Array.isArray(v.history)?v.history.filter(h=>h&&typeof h.note==='string'&&Number.isFinite(h.at)).slice(0,30).map(h=>({note:h.note.slice(0,4000),at:h.at})):[], reflectedAt:Number.isFinite(v.reflectedAt)?v.reflectedAt:0,pin:v.pin===true,at:typeof v.at==='number'&&Number.isFinite(v.at)?Math.max(0,v.at):0};}return out;}
+try{shelf=validated(JSON.parse(localStorage.getItem(STORE)||'{}'));}catch(e){storageOK=false;}
+const count=()=>Object.keys(shelf).length;
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(shelf));storageOK=true;return true;}catch(e){storageOK=false;return false;}}
+function toast(message){clearTimeout(toastTime);$('status').textContent=message;toastTime=setTimeout(()=>$('status').textContent='',3000);}
+function change(update,message){update();const ok=persist();syncButtons();if(tab==='notes')renderNotebook();toast(ok?message:'Kept for this session only. Export to keep a copy.');}
+function saved(c){return Object.hasOwn(shelf,c.id);}
+function keep(c){if(saved(c)){toast('Already in your notebook');return;}change(()=>shelf[c.id]={at:Date.now(),note:'',pin:false},'Saved to notebook');}
+function remove(c){if(shelf[c.id]?.note){const part=document.createDocumentFragment();part.append(el('p',null,'This will also remove your note for this passage.'));part.append(btn('Remove passage','small primary',()=>{ $('modal').close();removeNow(c); }));return dialog('Remove from notebook?',part);}removeNow(c);}
+function removeNow(c){change(()=>delete shelf[c.id],'Removed from notebook');}
+function syncButtons(){for(const b of document.querySelectorAll('[data-save]')){const on=Object.hasOwn(shelf,b.dataset.save);b.classList.toggle('saved',on);b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Saved':'Save';}$('tabNotes').querySelector('span').textContent=count()?'Notebook · '+count():'Notebook';}
+function key(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function matches(c,q,note=''){return key([c.group,c.author,c.source,c.text,c.kind,c.credit,note].join(' ')).includes(key(q));}
+let lastFilter;
+function filtered(){
+ const q=$('feedSearch').value, base=group==='All'&&!q.trim()?C:catalog;
+ if(lastFilter?.base===base&&lastFilter.group===group&&lastFilter.q===q)return lastFilter.result;
+ const matchesScope=group==='All'&&!q.trim()?base:base.filter(c=>(group==='All'||group===c.group)&&(!q.trim()||matches(c,q)));
+ const result=group!=='All'&&!q.trim()?mixForDiscovery(matchesScope,new Set(discoveryHistory),true):matchesScope;
+ lastFilter={base,group,q,result};return result;
+}
+const glyphs={'All':'≋','Mishnah':'מ','Talmud':'ת','Kabbalah':'✡','Mussar':'מ','Early Buddhism':'◉','Mahāyāna':'✺','Tibetan Buddhism':'❖','Zen':'◯','Sufism':'☾','Vedanta':'ॐ','Poetry':'✒','Modern thinkers':'✦','Looking':'⊙'};
+function glyph(type){return glyphs[type]||'•';}
+function card(c,mode='feed'){
+ const n=el('article','card');n.dataset.theme=c.theme;n.dataset.card=c.id;n.tabIndex=-1;
+ const head=el('header','post-header');
+ const avatar=el('span','avatar',glyph(c.group));avatar.setAttribute('aria-hidden','true');
+ const name=el('div','post-author');name.append(el('strong',null,c.author),el('span',null,c.group+' · '+c.kind));
+ head.append(avatar,name);n.append(head);
+ if(c.video)n.append(videoCard(c,mode==='feed'));
+ if(c.art)n.append(makeArtwork(c,'artwork',true));
+ const passage=el(c.kind==='Public-domain verse'||c.kind==='English rendering'||c.kind==='Original rendering'||c.kind==='Historical excerpt'?'blockquote':'p','passage',c.text);
+ if(c.art)n.append(passage);else{const tile=el('div','quote-tile');tile.append(passage);n.append(tile);}
+ const inner=el('div','card-inner');
+ const actions=el('div','actions');const save=btn('','action',()=>saved(c)?remove(c):keep(c),'save');save.append(el('span',null,'Save'));save.dataset.save=c.id;
+ const share=btn('Share','action',()=>shareCard(c),'share');
+ if(mode==='notes'){const pinned=shelf[c.id]?.pin;const pin=btn(pinned?'Pinned':'Pin','action'+(pinned?' pin':''),()=>change(()=>shelf[c.id].pin=!pinned,pinned?'Unpinned':'Pinned to the top'),'pin');pin.setAttribute('aria-pressed',String(!!pinned));actions.append(btn('Reflection','action',()=>editNote(c),'pen'),pin,share,save);}
+ else actions.append(btn('Reflect','action',()=>inlineReflect(c,n),'pen'),share,save);
+ if(mode!=='related'&&!c.video)actions.append(btn('Sit with this','action',()=>sitWith(c),'spark'),btn('Follow the thread','action',()=>followThread(c)));
+ inner.append(actions);
+ const a=el('p','attribution');a.append(el('span','context',c.source));if(c.credit)a.append(el('span','context credit',c.credit));inner.append(a);
+ if(c.url){
+   const anchor=el('a','source-link');anchor.href=c.url;anchor.target='_blank';anchor.rel='noopener noreferrer';
+   anchor.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 14 4-4m-7 2-2 2a3.5 3.5 0 0 0 5 5l3-3m-2-8 3-3a3.5 3.5 0 0 1 5 5l-2 2"/></svg>';
+   const host=new URL(c.url).hostname.replace(/^www[.]/,'');
+   anchor.append(el('span',null,c.video?'Open on YouTube':(c.art||c.kind==='Manuscript source')?'View source':'Read source'),el('small',null,host));inner.append(anchor);
+ }
+ if(mode==='notes'&&shelf[c.id]?.note)inner.append(el('p','note-preview sw-lines',shelf[c.id].note));
+ if(mode==='notes'&&shelf[c.id]?.history?.length){const details=el('details','sw-history');details.append(el('summary',null,'Earlier reflections'));for(const h of shelf[c.id].history){details.append(el('p','sw-date',new Date(h.at).toLocaleDateString()),el('p','sw-lines',h.note));}inner.append(details);}
+ n.append(inner);return n;
+}
+function renderFilters(){const n=$('filters');n.replaceChildren();for(const type of ['All','Looking',...new Set(catalog.map(c=>c.group).filter(g=>g!=='Looking'))]){const b=btn('','chip',()=>{group=type;limit=batch;syncFilters();renderFeed();});b.dataset.group=type;
+ const mark=el('span','filter-mark',glyph(type));mark.setAttribute('aria-hidden','true');
+ b.append(mark,el('span','filter-name',type==='All'?'For you':type==='Looking'?'Art':type));n.append(b);}syncFilters();}
+function syncFilters(){for(const b of $('filters').children)b.setAttribute('aria-pressed',String(group===b.dataset.group));}
+function endlessFeed(){return !$('feedSearch').value.trim()&&filtered().length>1;}
+function nextCycleBatch(){
+ const pool=group==='All'?catalog:catalog.filter(c=>c.group===group);
+ if(!pool.length)return;
+ if(cycleIndex>=cycleOrder.length){
+  const prev=cycleOrder.length?cycleOrder:pool;
+  const last=prev.at(-1)?.id;
+  const avoid=new Set([...discoveryHistory,...prev.slice(-batch*3).map(c=>c.id)]);
+  cycleOrder=mixForDiscovery(pool,avoid,group!=='All');
+  if(cycleOrder.length>1&&cycleOrder[0].id===last){
+   const swap=cycleOrder.findIndex(c=>c.id!==last);
+   if(swap>0)[cycleOrder[0],cycleOrder[swap]]=[cycleOrder[swap],cycleOrder[0]];
+  }
+  cycleIndex=0;
+ }
+ const fresh=cycleOrder.slice(cycleIndex,cycleIndex+batch).map(c=>card(c));
+ cycleIndex+=fresh.length;
+ $('feed').append(...fresh);watchReading(fresh);syncButtons();
+}
+function advanceFeed(end){
+ if(tab!=='feed'||document.hidden||end!==$('feedEnd')||end.hidden)return;
+ const list=filtered();
+ if(!list.length)return;
+ if(limit<list.length){limit=Math.min(limit+batch,list.length);renderFeed({append:true});}
+ else if(endlessFeed()){nextCycleBatch();}
+}
+function watchFeedEnd(end){
+ scrollMore?.disconnect();
+ end.hidden=false;
+ if(typeof IntersectionObserver==='function'){
+  let observer=new IntersectionObserver(entries=>{
+   if(observer!==scrollMore||!entries.some(e=>e.isIntersecting))return;
+   observer.disconnect();
+   advanceFeed(end);
+   if(!end.hidden&&observer===scrollMore)observer.observe(end);
+  },{rootMargin:'0px 0px 640px 0px'});
+  scrollMore=observer;
+  observer.observe(end);
+ }else if(!feedFrame){
+  feedFrame=requestAnimationFrame(()=>{
+   feedFrame=0;
+   if(!end.hidden&&end.getBoundingClientRect().top<=innerHeight+640)advanceFeed(end);
+  });
+ }
+}
+window.addEventListener('scroll',()=>{
+ if(typeof IntersectionObserver==='function'||feedFrame||$('feedEnd').hidden)return;
+ watchFeedEnd($('feedEnd'));
+},{passive:true});
+function renderFeed({append=false}={}){
+ const list=filtered(), root=$('feed'), end=$('feedEnd');scrollMore?.disconnect();scrollMore=null;
+ if(!append){videoReset();readingObserver?.disconnect();root.replaceChildren();cycleOrder=[];cycleIndex=0;}
+ showResume();
+ const existing=root.children.length;
+ const ready=list.slice(existing,limit);
+ const fresh=ready.map(c=>card(c));root.append(...fresh);watchReading(fresh);
+ if(!append&&tab==='feed'&&group==='All'&&!$('feedSearch').value.trim())rememberDiscovery(ready.map(c=>c.id));
+ $('feedLabel').textContent=(group==='All'?'Your feed':group==='Looking'?'Art':group);$('surprise').disabled=!gateCandidates().length;
+ end.replaceChildren();
+ end.hidden=true;
+ if(!list.length){end.hidden=false;end.append(el('p',null,'Nothing matches that search. Try another word or tradition.'));return;}
+ if(limit<list.length||endlessFeed())watchFeedEnd(end);
+ syncButtons();
+}
+function renderNotebook(){
+ const root=$('notebook'), q=$('noteSearch').value;root.replaceChildren();
+ const today=Object.keys(shelf).filter(id=>shelf[id].note&&Date.now()-(shelf[id].reflectedAt||shelf[id].at)>=30*86400000).sort((a,b)=>(shelf[b].reflectedAt||shelf[b].at)-(shelf[a].reflectedAt||shelf[a].at))[0];
+ const revisit=$('revisit');revisit.replaceChildren();revisit.hidden=!today||!!q.trim();if(!revisit.hidden){const c=byId.get(today);revisit.append(el('strong',null,'From your notebook'),el('p',null,'Revisit your reflection on '+c.author+' · '+c.source),btn('Revisit','small secondary',()=>editNote(c,true)));}
+ const list=Object.keys(shelf).sort((a,b)=>Number(shelf[b].pin)-Number(shelf[a].pin)||shelf[b].at-shelf[a].at).map(a=>byId.get(a)).filter(c=>matches(c,q,[shelf[c.id].note,...(shelf[c.id].history||[]).map(h=>h.note)].join(' ')));
+ $('noteCount').textContent=count()===1?'1 SAVED PASSAGE':count()+' SAVED PASSAGES';
+ if(!list.length){const box=el('div','empty');box.append(el('h2',null,q?'No matching passages':'What stays with you goes here'),el('p',null,q?'Try a different word.':'Tap Save on any feed card, then find it here to add a reflection.'));if(!q)box.append(btn('Browse the feed','small primary',()=>switchTab('feed')));root.append(box);}
+ else for(const c of list)root.append(card(c,'notes'));
+ syncButtons();
+}
+function switchTab(next){const old=tab;tab=next;$('feedPage').hidden=next!=='feed';$('notesPage').hidden=next!=='notes';$('practicePage').hidden=next!=='practice';for(const [name,id] of [['feed','tabFeed'],['practice','tabPractice'],['notes','tabNotes']]){if(name===next)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');}if(next==='notes')renderNotebook();if(old!==next)window.scrollTo(0,0);videoSchedule();}
+function focusCard(id){const a=[...$('feed').children].find(n=>n.dataset.card===id);if(a){a.focus({preventScroll:true});a.scrollIntoView({behavior:'auto',block:'start'});}}
+const GATE_HISTORY='kaphtziel-wisdomstream-wisdom-random-gate-v1';
+let gateSeen=new Set(), lastGate;
+try{
+ const state=JSON.parse(localStorage.getItem(GATE_HISTORY)||'{}');
+ if(Array.isArray(state.seen))gateSeen=new Set(state.seen.filter(id=>typeof id==='string'));
+ if(typeof state.last==='string')lastGate=state.last;
+}catch{}
+let gateSource=null,gatePool=[];
+function gateCandidates(){
+ if(gateSource===catalog)return gatePool;
+ gateSource=catalog;
+ const unique=new Set();
+ return gatePool=catalog.filter(c=>{
+   if(c.art||c.video||typeof c.text!=='string')return false;
+   const key=c.text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+   if(!key||unique.has(key))return false;
+   unique.add(key);return true;
+ });
+}
+function drawGate(){
+ const pool=gateCandidates();
+ if(!pool.length)return;
+ let fresh=pool.filter(c=>!gateSeen.has(c.id));
+ if(!fresh.length){gateSeen.clear();fresh=pool.filter(c=>pool.length===1||c.id!==lastGate);}
+ const choice=fresh[Math.floor(Math.random()*fresh.length)];
+ gateSeen.add(choice.id);lastGate=choice.id;
+ try{localStorage.setItem(GATE_HISTORY,JSON.stringify({seen:[...gateSeen],last:lastGate}));}catch{}
+ return choice;
+}
+function openRandomGate(){const c=drawGate();if(c)showGateCard(c,'A passage for this moment',true);}
+function showGateCard(c,title,another=false){
+ const part=el('div','random-gate');
+ const passage=card(c,'gate');
+ const next=btn('Open another gate','small secondary',openRandomGate);
+ part.append(passage,el('div','row random-gate-next'));
+ if(another)part.lastElementChild.append(next);
+ dialog(title,part);
+ syncButtons();passage.focus({preventScroll:true});
+}
+function dialog(title,part){stopSit?.();stopSit=null;$('dialogTitle').textContent=title;$('dialogBody').replaceChildren(part);if(!$('modal').open)$('modal').showModal();}
+function reflectionForm(c,finish,asNew=false){
+ const f=el('form','sw-reflection'), l=el('label',null,'What did this bring up for you?');
+ const t=el('textarea');t.maxLength=4000;t.required=true;t.value=asNew?'':shelf[c.id]?.note||'';t.placeholder='A line, a journal entry, or a poem…';l.append(t);
+ const b=el('button','small primary','Save to Notebook');b.type='submit';
+ const row=el('div','row');row.append(b,btn('Cancel','small secondary',finish));
+ f.append(l,el('p','sw-muted','Private on this device unless you choose to share.'),row);
+ f.addEventListener('submit',ev=>{ev.preventDefault();const note=t.value.trim();if(!note){t.setCustomValidity('Write a reflection first.');t.reportValidity();return;}const old=shelf[c.id]||{at:Date.now(),pin:false};let history=old.history||[];if(asNew&&old.note)history=[{note:old.note,at:old.reflectedAt||old.at||Date.now()},...history].slice(0,30);change(()=>shelf[c.id]={...old,history,note,reflectedAt:Date.now()},'Reflection saved to Notebook');finish();});
+ t.addEventListener('input',()=>t.setCustomValidity(''));return {f,t};
+}
+function inlineReflect(c,n){const above=n.querySelector('.sw-reflection');if(above){above.querySelector('textarea').focus();return;}const trigger=document.activeElement;const {f,t}=reflectionForm(c,()=>{f.remove();if(trigger?.isConnected)trigger.focus();});n.querySelector('.card-inner').append(f);t.focus();}
+function editNote(c,asNew=false){const part=el('div');if(asNew&&shelf[c.id]?.note)part.append(el('p','note-preview sw-lines',shelf[c.id].note));const {f,t}=reflectionForm(c,()=>$('modal').close(),asNew);part.append(f);dialog(asNew?'Add a new reflection':'Reflection',part);t.focus();}
+function shareText(c){return c.text+'\n\n'+c.kind+' · '+c.author+' · '+c.source+(c.url?'\n'+c.url:'')+'\n\nWisdom Stream card: SW-'+c.id;}
+function deepLink(c){return 'https://kaphtziel.com/wisdomstream/#card='+encodeURIComponent(c.id);}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copied');}catch(e){const part=el('div');const t=el('textarea');t.readOnly=true;t.value=text;part.append(el('p',null,'Select the text below to copy it.'),t);dialog('Copy passage',part);t.focus();t.select();}}
+function shareCard(c){
+ const panel=el('div'), row=el('div','row'), url=deepLink(c), note=shelf[c.id]?.note;
+ const box=el('input');box.type='checkbox';
+ if(note){const label=el('label','sw-check');label.append(box,document.createTextNode('Include my reflection'));panel.append(label);}
+ const preview=el('textarea');preview.readOnly=true;preview.setAttribute('aria-label','Message preview');
+ const txt=()=>shareText(c)+(url?'\n'+url:'')+(box.checked&&note?'\n\nMy reflection:\n'+note:'');
+ const sms=el('a','small secondary','Text'), mail=el('a','small secondary','Email');
+ function update(){const value=txt();preview.value=value;const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(value.length<1800){sms.href=(apple?'sms:&body=':'sms:?body=')+encodeURIComponent(value);mail.href='mailto:?subject='+encodeURIComponent('A passage from Wisdom Stream')+'&body='+encodeURIComponent(value);sms.hidden=mail.hidden=false;}else{sms.hidden=mail.hidden=true;}}
+ box.onchange=update;update();
+ if(typeof navigator.share==='function')row.append(btn('Share…','small primary',async()=>{try{await navigator.share({title:'Wisdom Stream · '+c.author,text:txt()});}catch(err){if(err.name!=='AbortError')toast('Use Copy to share your message.');}}));
+ row.append(sms,mail,btn('Copy message','small secondary',()=>copy(txt())));
+ if(url)row.append(btn('Copy card link','small secondary',()=>copy(url)));
+ panel.append(preview,row,el('p','sw-muted','A card link contains only the card. Reflection text is included only if you select it above. For long messages, use Share or Copy.'));
+ dialog(note?'Send a reflection':'Share passage',panel);
+}
+function parseCode(input){
+ let str=input.trim();const m=str.match(/(?:\bSW-|#card=)([a-z][a-z0-9-]*)\b/i);const id=(m?m[1]:str).toLowerCase();return byId.get(id);
+}
+function promptImport(){
+ const f=el('form'), l=el('label',null,'Paste the card code, link, or shared message.'), t=el('input'), msg=el('p'), b=el('button','small primary','Add to notebook');l.htmlFor='shareInput';t.id='shareInput';t.type='text';t.autocapitalize='none';t.placeholder='SW-tarfon';b.type='submit';msg.setAttribute('role','status');f.append(l,t,b,msg);
+ f.addEventListener('submit',ev=>{ev.preventDefault();const c=parseCode(t.value);if(!c){msg.textContent='That card code isn’t in this version of Wisdom Stream.';return;} $('modal').close();keep(c);});dialog('Add a shared card',f);t.focus();
+}
+function openShared(){if(!location.hash.startsWith('#card='))return;const c=parseCode(location.hash);if(!c)return;const part=el('div');if(c.art)part.append(makeArtwork(c,'artwork'));if(c.video)part.append(videoCard(c,false));part.append(el('blockquote','passage',c.text),el('p',null,c.kind+' · '+c.author+' · '+c.source),btn('Save to notebook','small primary',()=>{$('modal').close();keep(c);switchTab('notes');},'save'));part.append(btn('Reflect','small secondary',()=>editNote(c),'pen'),btn('Sit with this','small secondary',()=>sitWith(c),'spark'),btn('Follow the thread','small secondary',()=>followThread(c)));dialog(c.video?'A shared video':c.art?'Shared artwork':'A shared passage',part);}
+function exportBackup(){
+
+ const blob=new Blob([JSON.stringify({app:'Stillwater',version:1,entries:shelf},null,2)],{type:'application/json'}), url=URL.createObjectURL(blob), a=el('a');
+ a.href=url;a.download='Wisdom-Stream-notebook-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Notebook backup created');
+}
+async function importBackup(){
+ const f=$('importFile').files[0];$('importFile').value='';if(!f)return;
+ try{if(f.size>1000000)throw 0;const obj=JSON.parse(await f.text());if(obj?.app!=='Stillwater'||obj?.version!==1||!obj.entries||typeof obj.entries!=='object'||Array.isArray(obj.entries))throw 0;const incoming=validated(obj.entries);const fresh=Object.keys(incoming).filter(id=>!Object.hasOwn(shelf,id));if(!fresh.length){toast('No new passages in this backup');return;}change(()=>{for(const id of fresh)shelf[id]=incoming[id];},'Added '+fresh.length+' from backup');}catch(e){toast('Choose a valid notebook backup');}
+}
+function followThread(origin){
+ const part=el('div','sw-thread'), related=window.stillwaterRelated?.(origin,[...byId.values()])||[];
+ part.append(el('p','sw-muted','Read the original beside another perspective. What changes when you read them together?'));
+ const compare=el('div','sw-compare'), initial=card(origin,'related'), next=el('div','sw-related-next');
+ compare.append(initial,next);
+ if(related.length){
+   const options=el('div','row sw-related-options');options.setAttribute('aria-label','Related passages');
+   for(const {card:c,theme} of related){const b=btn(c.group+' · '+c.author,'small secondary',()=>select(c,theme,b));b.setAttribute('aria-pressed','false');options.append(b);}
+   function select(c,theme,b){[...options.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));next.replaceChildren(el('p','sw-muted','Shared thread: '+theme),card(c,'related'));syncButtons();}
+   part.append(options,compare);select(related[0].card,related[0].theme,options.firstChild);
+ }else{part.append(initial,el('p','sw-muted','There isn’t a close companion passage for this card yet.'));}
+ dialog('Follow the thread',part);syncButtons();
+}
+function sitWith(c){
+ const data=window.StillwaterPracticeData||{}, practices=data.practices||[], tracks=data.tracks||[];
+ const part=el('section','sw-sit'), still=el('div','sw-still'+(c.art?' sw-sit-art':''));
+ if(!c.art){const lotus=el('img','sw-lotus');lotus.src='./quiet-lotus.svg?v=1';lotus.alt='';lotus.width=700;lotus.height=280;still.append(lotus);}
+ if(c.art)still.append(makeArtwork(c));
+ still.append(el('blockquote','passage',c.text),el('p','sw-muted',c.author+' · '+c.source));part.append(still);
+ if(!practices.length){part.append(el('p',null,'Try a quiet minute with this passage. Read slowly and notice which words stay with you.'));dialog('Sit with this',part);return;}
+ const settings=el('div','sw-setup'), practice=el('select'), track=el('select'), pl=el('label',null,'Practice'), tl=el('label',null,'Background audio');
+ pl.append(practice);tl.append(track);
+ practices.forEach(p=>{const o=el('option',null,p.title+' · '+p.steps.reduce((a,b)=>a+b.seconds,0)+' sec');o.value=p.id;practice.append(o);});
+ const wanted=c.art?'look-slowly':'sit-with-a-line';if(practices.some(p=>p.id===wanted))practice.value=wanted;
+ const silent=el('option',null,'Silence');silent.value='';track.append(silent);
+ const chakraAudio=window.StillwaterChakraAudio;
+ const chakra=el('optgroup'), attune=el('optgroup');chakra.label='Chakra bowls · Wisdom Stream originals';attune.label='From Attune';
+ chakraAudio?.tracks.forEach(({id,title})=>{const o=el('option',null,title);o.value='chakra:'+id;chakra.append(o);});
+ tracks.filter(t=>t.url).forEach(({title,url})=>{const o=el('option',null,title);o.value=url;attune.append(o);});
+ if(chakra.children.length)track.append(chakra);if(attune.children.length)track.append(attune);
+ settings.append(pl,tl);const audioCredit=el('p','sw-muted');const desc=el('p','sw-muted');const instruction=el('p','sw-instruction'), stamp=el('p','sw-muted sw-clock'), sound=el('p','sw-muted');instruction.setAttribute('aria-live','polite');sound.setAttribute('role','status');
+ const audio=el('audio');audio.loop=true;audio.preload='none';audio.volume=.35;
+ const row=el('div','row');let mode='idle', interval, elapsed=0, last=0, active, endAt=0, stepBefore=-1, audioRun=0;
+ const pick=()=>practices.find(p=>p.id===practice.value)||practices[0];
+ function pauseAudio(){audioRun++;audio.pause();}
+ function playAudio(){if(!audio.getAttribute('src'))return;const token=++audioRun;audio.play().catch(()=>{if(token===audioRun&&mode==='running')sound.textContent='Audio couldn’t play. Your practice can continue in silence.';});}
+ function cleanup(){clearInterval(interval);pauseAudio();audio.removeAttribute('src');audio.load();}
+ function reset(){clearInterval(interval);pauseAudio();audio.removeAttribute('src');mode='idle';stamp.textContent='';instruction.textContent='';sound.textContent='';stepBefore=-1;elapsed=0;practice.disabled=track.disabled=false;desc.textContent=pick().description;controls();}
+ function controls(){row.replaceChildren();if(mode==='idle')row.append(btn('Begin practice','small primary',begin));if(mode==='running')row.append(btn('Pause','small secondary',pause),btn('End practice','small secondary',complete));if(mode==='paused')row.append(btn('Resume','small primary',resume),btn('End practice','small secondary',complete));if(mode==='done')row.append(btn('Write a reflection','small primary',()=>editNote(c,saved(c)&&!!shelf[c.id]?.note),'pen'),btn('Sit again','small secondary',reset));}
+ function begin(){if(mode!=='idle')return;active=pick();endAt=active.steps.reduce((a,b)=>a+b.seconds,0)*1000;practice.disabled=track.disabled=true;$('practiceAudio')?.pause();if(track.value){const src=track.value.startsWith('chakra:')?chakraAudio?.urlFor(track.value.slice(7)):track.value;if(src)audio.src=src;else sound.textContent='Audio unavailable. Your practice can continue in silence.';}resume();}
+ function resume(){mode='running';last=performance.now();controls();playAudio();tick();if(mode==='running')interval=setInterval(tick,250);}
+ function pause(){if(mode!=='running')return;tick();if(mode==='done')return;mode='paused';clearInterval(interval);pauseAudio();controls();}
+ function complete(){clearInterval(interval);pauseAudio();mode='done';instruction.textContent='Take one more unhurried moment before you move on.';stamp.textContent='Practice ended';controls();}
+ function tick(){const now=performance.now();elapsed+=now-last;last=now;if(elapsed>=endAt){complete();return;}let until=0;const i=active.steps.findIndex(s=>(until+=s.seconds*1000)>elapsed);if(i!==stepBefore){instruction.textContent=active.steps[i].text;stepBefore=i;}const left=Math.ceil((endAt-elapsed)/1000);stamp.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' remaining';}
+ practice.onchange=()=>{desc.textContent=pick().description;};
+ track.onchange=()=>{const choice=tracks.find(t=>t.url===track.value);audioCredit.replaceChildren();if(choice?.source){const a=el('a',null,choice.credit||'Original track');a.href=choice.source;a.target='_blank';a.rel='noopener noreferrer';audioCredit.append(a);}};
+ audio.onerror=()=>{if(track.value&&mode==='running')sound.textContent='Audio couldn’t load. Your practice can continue in silence.';};
+ part.append(settings,audioCredit,desc,instruction,stamp,sound,audio,row);dialog('Sit with this',part);stopSit=cleanup;reset();
+}
+
+function about(){
+ const part=el('div');
+ part.append(el('p',null,'A continuing feed of sourced passages, sacred art, teacher videos and quiet practices. Follow the source link to explore a teaching in context.'),el('p',null,'Your notebook stays in this browser and doesn’t sync automatically. Export it to make a backup or move it to another device.'),el('p',null,'On iPhone, choose Share → Add to Home Screen in Safari.'));
+ const p=el('p');const support=el('a',null,'Privacy and support');support.href='./support.html#privacy';p.append(support);part.append(p);
+ if(!storageOK)part.append(el('p','callout','Browser storage is blocked right now. Export anything you want to keep.'));
+ dialog('About Wisdom Stream',part);
+}
+$('tabFeed').innerHTML=icon('feed')+'<span>Feed</span>';$('tabNotes').innerHTML=icon('book')+'<span>Notebook</span>';
+$('tabFeed').onclick=()=>{switchTab('feed');videoSchedule();};$('tabNotes').onclick=()=>switchTab('notes');$('home').onclick=()=>{switchTab('feed');window.scrollTo(0,0);};$('info').onclick=about;
+$('surprise').innerHTML=icon('spark')+'Open a Gate';$('surprise').onclick=openRandomGate;
+$('feedSearch').oninput=()=>{limit=batch;renderFeed();};$('noteSearch').oninput=renderNotebook;
+$('close').onclick=()=>$('modal').close();$('export').onclick=exportBackup;$('importCode').onclick=promptImport;$('importFile').onchange=importBackup;
+window.addEventListener('hashchange',openShared);
+let stopSit=null;
+new MutationObserver(videoSchedule).observe($('modal'),{attributes:true,attributeFilter:['open']});
+$('modal').addEventListener('close',()=>{if(!$('modal').open){stopSit?.();stopSit=null;}});
+function freshFeed(explicit=false){
+ if(tab!=='feed'||$('modal').open||document.hidden)return;
+ if(!explicit&&(window.scrollY>24||group!=='All'||$('feedSearch').value.trim()||document.activeElement?.closest('.card')))return;
+ if(explicit){$('feedSearch').value='';group='All';syncFilters();}
+ rememberDiscovery(C.slice(0,batch).map(c=>c.id));
+ C=freshOrder(C.map(c=>c.id));rememberOrder(C);limit=batch;
+ rememberDiscovery(C.slice(0,batch).map(c=>c.id));renderFeed();window.scrollTo(0,0);
+}
+let hiddenAt=0, pullStart=null;
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)hiddenAt=Date.now();
+ else if(hiddenAt&&Date.now()-hiddenAt>60000)freshFeed();
+});
+window.addEventListener('touchstart',e=>{
+ pullStart=window.scrollY<8&&e.touches.length===1&&!e.target.closest('button,input,select,textarea,dialog,iframe')
+  ? {x:e.touches[0].clientX,y:e.touches[0].clientY}:null;
+},{passive:true});
+window.addEventListener('touchcancel',()=>{pullStart=null;},{passive:true});
+window.addEventListener('touchend',e=>{
+ const end=e.changedTouches[0],start=pullStart;pullStart=null;
+ if(start&&end&&window.scrollY<8&&end.clientY-start.y>95&&Math.abs(end.clientX-start.x)<55)freshFeed(true);
+},{passive:true});
+rememberDiscovery(C.slice(0,batch).map(c=>c.id));
+renderFilters();renderFeed();openShared();refreshVideoLibrary();

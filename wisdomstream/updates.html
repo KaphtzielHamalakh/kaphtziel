@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Wisdom Stream email updates</title>
+<style>
+:root{color-scheme:light;--ink:#25372e;--paper:#f8f7f1;--green:#285343}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 system-ui,sans-serif}main{max-width:34rem;margin:clamp(2rem,12vh,6rem) auto;padding:0 1.25rem}h1{font:500 clamp(2.2rem,8vw,3.4rem)/1.03 Georgia,serif;margin:.4rem 0 1rem}p{margin:0 0 1.2rem}.eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:.77rem;font-weight:700}label{display:block;font-weight:650}input[type=email]{display:block;width:100%;font:inherit;background:#fff;border:1px solid #68776c;border-radius:.55rem;padding:.68rem;margin:.4rem 0 1rem}label.optin{display:flex;align-items:flex-start;gap:.7rem;font-size:.96rem;font-weight:500}input[type=checkbox]{width:1.2rem;height:1.2rem;flex:none;accent-color:var(--green)}button{margin-top:1rem;background:var(--green);color:white;border:0;border-radius:.55rem;padding:.65rem 1.05rem;font:inherit;font-weight:650;min-height:44px}button:disabled{opacity:.65}a{color:#265340}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #51755f;outline-offset:3px}.fine{font-size:.88rem;margin-top:1.5rem}#result{margin-top:.8rem}
+</style></head>
+<body><main>
+<p class="eyebrow">52 Gates: Wisdom Stream</p>
+<h1>Stay in touch</h1>
+<p>Get occasional emails from Ben Newman about new readings, meditations, and app updates. You don’t need to sign up to use Wisdom Stream.</p>
+<form id="signup">
+<label for="address">Email address</label>
+<input id="address" type="email" name="email" autocomplete="email" inputmode="email" required maxlength="254">
+<label class="optin"><input id="consent" type="checkbox" required> <span>Yes, email me occasional Wisdom Stream updates.</span></label>
+<button id="subscribe" type="submit">Sign up for updates</button>
+</form>
+<p id="result" role="status" aria-live="polite"></p>
+<noscript><p>To sign up without JavaScript, <a href="mailto:rabbibennewman@gmail.com?subject=Wisdom%20Stream%20updates%20opt-in">email Ben with “Wisdom Stream updates opt-in.”</a></p></noscript>
+<p class="fine">We use your address for Wisdom Stream updates only. To stop receiving updates or remove your address, <a href="mailto:rabbibennewman@gmail.com?subject=Unsubscribe%20from%20Wisdom%20Stream%20updates">email Ben</a>. <a href="./support.html#privacy">Privacy policy</a>.</p>
+</main>
+<script>
+const form=document.getElementById('signup'),button=document.getElementById('subscribe'),result=document.getElementById('result'),address=document.getElementById('address'),consent=document.getElementById('consent');
+const endpoint='https://hbzfcpuvolezsilokyev.supabase.co/rest/v1/rpc/wisdom_stream_opt_in';
+const key='sb_publishable_jzVbSVZYJrukjwLALkOg9g_UiqNhZVf';
+form.addEventListener('submit',async (event)=>{
+  event.preventDefault();
+  if(!form.reportValidity()||!consent.checked||button.disabled)return;
+  button.disabled=true;result.textContent='Signing you up…';
+  try {
+    const response=await fetch(endpoint,{method:'POST',credentials:'omit',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({p_email:address.value.trim(),p_consent:consent.checked,p_source:new URLSearchParams(location.search).get('source')==='ios'?'ios':'web'}),signal:AbortSignal.timeout(12000)});
+    if(!response.ok||await response.json()!==true)throw new Error('Signup failed');
+    form.reset();form.hidden=true;result.textContent='Thanks. You’re on the Wisdom Stream updates list.';
+  } catch { result.textContent='We couldn’t save your signup. Please try again in a moment.';button.disabled=false; }
+});
+</script></body></html>
