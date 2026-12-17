@@ -5,3 +5,5 @@
 .room-name{margin:.35rem 0 .5rem;color:#ffd891;font-size:.88rem;letter-spacing:.09em;text-transform:uppercase;text-align:center}
 
 .audio-settings{display:flex;flex-wrap:wrap;gap:3px 12px;margin:8px 0;padding:2px 8px;border:1px solid var(--line,#806b4f);border-radius:6px;min-width:0}.audio-settings legend{color:var(--dim);font-size:.75rem}.audio-settings label{display:inline-flex;align-items:center;min-height:42px;gap:5px;font-size:.82rem;cursor:pointer}.audio-settings input{width:1.1rem;height:1.1rem;margin:0}.audio-settings input:focus-visible{outline:2px solid #fff0c9;outline-offset:2px}#musicStatus{flex-basis:100%;font-size:.77rem;color:var(--dim)}footer #best{margin:0}.soundtrack{font-size:.73rem;color:var(--dim)}
+
+.audio-settings .music-level{flex:1 0 100%;gap:.65rem}.audio-settings .music-level input{flex:1;min-width:0;max-width:16rem;width:auto;height:2.1rem;accent-color:#ffcc80}.audio-settings .music-level output{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums;color:#ffdfae}

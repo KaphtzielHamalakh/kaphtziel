@@ -1,13 +1,45 @@
 import {N,key,trace,room,scoreRoom} from './engine.mjs?v=4';
 const el=id=>document.getElementById(id);
 const svg=el('art'), tiles=el('tiles'), status=el('instruction'), overlay=el('overlay');
-const opts={music:true,sound:true,haptic:true};let best=0, saved={};
-try{const stored=JSON.parse(localStorage.getItem('omc-options')||'{}')||{};for(const k of Object.keys(opts))if(typeof stored[k]==='boolean')opts[k]=stored[k];best=Number(localStorage.getItem('omc-best-points')||0);saved=JSON.parse(localStorage.getItem('omc-progress-v1')||'{}')||{}}catch{}
-const persist=()=>{try{localStorage.setItem('omc-options',JSON.stringify(opts));localStorage.setItem('omc-best-points',best);localStorage.setItem('omc-progress-v1',JSON.stringify({level:endlessIndex,points:endlessPoints}))}catch{}};
+const opts={music:true,sound:true,haptic:true};let best=0, saved={}, musicVolume=65;
+try{const stored=JSON.parse(localStorage.getItem('omc-options')||'{}')||{};for(const k of Object.keys(opts))if(typeof stored[k]==='boolean')opts[k]=stored[k];if(Number.isFinite(stored.musicVolume))musicVolume=Math.max(0,Math.min(100,stored.musicVolume));best=Number(localStorage.getItem('omc-best-points')||0);saved=JSON.parse(localStorage.getItem('omc-progress-v1')||'{}')||{}}catch{}
+const persist=()=>{try{localStorage.setItem('omc-options',JSON.stringify({...opts,musicVolume}));localStorage.setItem('omc-best-points',best);localStorage.setItem('omc-progress-v1',JSON.stringify({level:endlessIndex,points:endlessPoints}))}catch{}};
 const music=el('candleMusic'), musicStatus=el('musicStatus');let musicUnlocked=false,musicAttempt=0,musicStarting=false;
 function musicMessage(message){musicStatus.textContent=message;musicStatus.hidden=!message;}
+const volumeSlider=el('musicVolume'),volumeReadout=el('musicVolumeReadout');
+let musicContext,musicGain;
+const scaledMusicGain=()=>2.8*(musicVolume/100)**1.4;
+function applyMusicVolume(immediate=false){
+ if(volumeSlider)volumeSlider.value=String(musicVolume);if(volumeReadout)volumeReadout.textContent=musicVolume+'%';
+ if(musicGain){
+  const now=musicContext.currentTime;
+  musicGain.gain.cancelScheduledValues(now);
+  if(immediate)musicGain.gain.setValueAtTime(scaledMusicGain(),now);
+  else musicGain.gain.setTargetAtTime(scaledMusicGain(),now,.035);
+ }else{music.volume=musicVolume/100;music.muted=musicVolume===0;}
+}
+function unlockMusicVolume(){
+ const C=window.AudioContext||window.webkitAudioContext;
+ if(!C)return;
+ if(!musicContext){
+  try{
+   const ctx=new C(),gain=ctx.createGain(),limiter=ctx.createDynamicsCompressor();
+   limiter.threshold.value=-10;limiter.knee.value=4;limiter.ratio.value=16;limiter.attack.value=.003;limiter.release.value=.12;
+   const source=ctx.createMediaElementSource(music);
+   source.connect(gain).connect(limiter).connect(ctx.destination);
+   musicContext=ctx;musicGain=gain;music.volume=1;music.muted=false;applyMusicVolume(true);
+  }catch{ return; }
+ }
+ if(musicContext.state!=='running')musicContext.resume().catch(()=>{});
+}
+applyMusicVolume();
+volumeSlider?.addEventListener('input',()=>{
+ musicVolume=Number(volumeSlider.value);applyMusicVolume();persist();
+ if(opts.music){musicUnlocked=true;syncMusic();}
+});
 function syncMusic(){
  if(!opts.music||document.hidden||!musicUnlocked){++musicAttempt;musicStarting=false;music.pause();return;}
+ unlockMusicVolume();
  if(!music.paused||musicStarting)return;
  const attempt=++musicAttempt;musicStarting=true;
  Promise.resolve(music.play()).then(()=>{if(attempt!==musicAttempt)return;musicStarting=false;musicMessage('');if(!opts.music||document.hidden)music.pause();}).catch(()=>{
