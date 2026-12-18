@@ -25,7 +25,7 @@ function catalogRow(c){
  const requested=clean(c.rendering,60).toLowerCase();
  const rendering=['translation','paraphrase','reflection'].includes(requested)?requested:/paraphrase|summary/i.test(license)?'paraphrase':c.type==='commentary'?'rendering':'';
  const translationUrl=typeof c.translationUrl==='string'?safeURL(c.translationUrl)?.href:'';
- const media={translation,translationUrl,tradition,era,attribution,license,portion:name,teacher,rendering,seasonal,translationKind};
+ const media={translation,translationUrl,tradition,era,attribution,license,portion:name,portionDisplay:clean(c.parsha,65).replace(/(^|[ -])([a-z])/g,(m,sep,ch)=>sep+ch.toUpperCase()),teacher,rendering,seasonal,translationKind};
  if(c.type==='video'&&YT_ID.test(c.videoId||'')){media.videoId=c.videoId;media.language=c.language==='he'?'Hebrew':'';} 
  if(c.type==='image'){
   const img=safeURL(c.imageUrl,location.href);
@@ -45,7 +45,8 @@ async function loadCatalog(){
   const res=await fetch(new URL('./data/torahscroll-catalog.json',location.href),{cache:'no-cache',signal:AbortSignal.timeout(10000)});
   if(!res.ok)throw Error('Catalog response');
   catalogByParsha=indexCatalog(await res.json());
-  if(edition){cards=selectCards(edition);render(true);}
+  if(edition)cards=selectCards(edition);
+  if(edition||$('#search').value.trim())render(true);
  }catch(e){console.info('TorahScroll: using bundled weekly cards.')}
  finally{catalogReady=true;openSharedCard();requestAnimationFrame(autofillIfNear);}
 }
@@ -276,7 +277,7 @@ function scanVideos(){
   return;
  }
  videoFocus=null;
- if(!optIn||reduce.matches){stopPlayer();return;}
+ if(!optIn||reduce.matches||$('#search').value.trim()){stopPlayer();return;}
  let best=null, score=.53;
  for(const info of videoStages){
   if(!info.stage.isConnected){videoStages.delete(info);continue;}
@@ -527,7 +528,7 @@ function notebookTools(){
  showCardDialog('Notebook tools',el('p','Back up reflections and catalog posts, or add a post shared with you. Source-only recommendations aren’t included in backups.'),line,controls,file,status);
 }
 $('#notebook-tools').onclick=notebookTools;
-function post(row,{shared=false}={}){
+function post(row,{shared=false,displaysPortion=false}={}){
  const [id,kind,title,body,credit,url,he,meta={}]=row;
  const c=el('article',null,'card');c.dataset.kind=kind;c.dataset.cardId=id;c.dataset.tone=toneFor(id);
  if(meta.revisit)c.dataset.revisit='true';
@@ -536,7 +537,7 @@ function post(row,{shared=false}={}){
  avatar.append(icon(kind));const parts=String(credit).split(' · '), commentary=kind==='Commentary';
  const who=commentary?(meta.teacher||meta.attribution||parts[0]):parts[0];
  const renderingLabel={paraphrase:'Teaching in our words',translation:'TorahScroll translation',reflection:'Reflection',rendering:'TorahScroll rendering'};
- by.append(el('strong',who),el('span',[meta.revisit?'Revisit this week':meta.library?'Sefaria library':kind,meta.tradition,meta.era,meta.seasonal,meta.language,...parts.slice(1)].filter(Boolean).join(' · ')));
+ by.append(el('strong',who),el('span',[meta.revisit?'Revisit this week':meta.library?'Sefaria library':kind,displaysPortion?meta.portionDisplay:null,meta.tradition,meta.era,meta.seasonal,meta.language,...parts.slice(1)].filter(Boolean).join(' · ')));
  header.append(avatar,by);c.append(header);
  const copy=el('div',null,(kind==='Torah'&&he)||(kind==='Commentary'&&!meta.library)?'post-copy quote':'post-copy');copy.append(el('h2',title));if(body)copy.append(el('p',body));c.append(copy);
  if(kind==='Video'&&meta.videoId&&filter!=='Saved'&&!shared)c.append(stageVideo(title,meta.videoId));
@@ -657,6 +658,78 @@ function uniqueWeekRows(){
  for(const [i,row] of intro.entries())result.splice(Math.min(2*i+1,result.length),0,row);
  return result.concat(movement.extra.filter(row=>!picked.has(row[0])));
 }
+// Only current public manifests select a revision. Never search historical editions.
+let searchRemoteRows=[],searchSnapshotState='idle',searchSnapshotTime=0,searchSnapshotGeneration=0;
+async function refreshCatalogSearch(force=false){
+ if(!force&&(searchSnapshotState==='loading'||((searchSnapshotState==='ready'&&Date.now()-searchSnapshotTime<300000)||(searchSnapshotState==='partial'&&Date.now()-searchSnapshotTime<20000))))return;
+ const generation=++searchSnapshotGeneration;
+ searchSnapshotState='loading';if($('#search').value.trim()&&filter!=='Saved')render(true);
+ let partial=false,next=[];
+ try{
+  const config=await publicEditorialConfig();if(!config)throw Error('Editorial service unavailable');
+  const url=new URL('/rest/v1/torahscroll_catalog_pages',config.url);
+  const fetchRows=async(params)=>{
+   url.search=new URLSearchParams(params);
+   const res=await fetch(url.href,{headers:{apikey:config.key},signal:AbortSignal.timeout(8000),cache:'no-cache'});
+   if(!res.ok)throw Error('Editorial search response');
+   const rows=await res.json();if(!Array.isArray(rows))throw Error('Editorial search schema');return rows;
+  };
+  const manifests=await fetchRows({select:'portion,payload',edition:'eq.current',page:'eq.0',order:'portion.asc',limit:'200'});
+  if(manifests.length>=200)throw Error('Editorial search manifest limit');
+  const byPortion=new Map();
+  for(const {portion,payload} of manifests){
+   if(!/^[a-z]+$/.test(portion)||!validEditorialManifest(payload)||!/^[a-f0-9]{32}$/.test(payload.revision)){partial=true;continue;}
+   byPortion.set(portion,payload);
+  }
+  const plan=[...byPortion],batchSize=12;
+  let budget=1000;
+  const catalogCount=plan.reduce((n,[,p])=>n+p.count,0);
+  if(catalogCount>25000)partial=true;
+  // Paginate page records in small groups. Match each portion to its own revision.
+  for(let start=0;start<plan.length;start+=8){
+   if(generation!==searchSnapshotGeneration)return;
+   const group=plan.slice(start,start+8),expected=group.reduce((n,[,p])=>n+p.pages,0),state=new Map(group.map(([slug,p])=>[slug,{manifest:p,pages:new Set(),count:0}]));
+   const or='('+group.map(([slug,p])=>'and(portion.eq.'+slug+',edition.eq.'+p.revision+',page.gte.1,page.lte.'+p.pages+')').join(',')+')';
+   try{
+    for(let offset=0;offset<expected;offset+=batchSize){
+     if(budget<=0||next.length>=25000){partial=true;break;}
+     budget-=batchSize;
+     const rows=await fetchRows({select:'portion,page,payload',or,order:'portion.asc,page.asc',limit:String(batchSize),offset:String(offset)});
+     if(rows.length!==Math.min(batchSize,expected-offset))partial=true;
+     if(!rows.length)break;
+     for(const {portion,page,payload} of rows){
+      const st=state.get(portion);
+      if(!st||!Number.isInteger(page)||page<1||page>st.manifest.pages||st.pages.has(page)||payload?.schemaVersion!==1||!Array.isArray(payload.cards)||payload.cards.length>st.manifest.pageSize){partial=true;continue;}
+      st.pages.add(page);st.count+=payload.cards.length;
+      for(const c of payload.cards){
+       if(c?.parsha!==portion||c?.type!=='commentary'||c?.editorialStatus!=='reviewed'||!/^https:\/\/(?:www\.)?sefaria\.org\/|^https:\/\/he\.wikisource\.org\//i.test(c.sourceUrl||''))continue;
+       const converted=catalogRow(c);if(converted&&next.length<25000)next.push(converted.row);
+      }
+     }
+    }
+   }catch{partial=true;}
+   for(const {manifest,pages,count} of state.values())if(pages.size!==manifest.pages||count!==manifest.count)partial=true;
+  }
+ }catch{partial=true;}
+ if(generation!==searchSnapshotGeneration)return;
+ searchRemoteRows=next;searchSnapshotTime=Date.now();searchSnapshotState=partial?'partial':'ready';
+ if($('#search').value.trim()&&filter!=='Saved')render(true);
+}
+function rankCatalogRows(rows,query){
+ const fold=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase();
+ const needle=fold(query).trim().replace(/\s+/g,' '),words=needle.split(' ');
+ return rows.map((row,i)=>{
+  const d=row[7]||{},title=fold(row[2]),source=fold([row[4],d.attribution,d.portion].join(' '));
+  const body=fold([row[3],row[6],d.translation,d.tradition,d.era,d.teacher].join(' '));
+  if(!words.every(w=>[title,source,body].some(s=>s.includes(w))))return null;
+  return {row,i,rank:(title===needle?100:0)+(title.includes(needle)?40:0)+(source.includes(needle)?20:0)+(body.includes(needle)?10:0)+words.reduce((n,w)=>n+(title.includes(w)?4:source.includes(w)?2:1),0)};
+ }).filter(Boolean).sort((a,b)=>b.rank-a.rank||a.i-b.i).map(x=>x.row);
+}
+function wholeCatalogRows(){
+ const seen=new Set();
+ return [...catalogByParsha.values()].flat().concat(searchRemoteRows,cards).filter(row=>row&&row[0]&&!seen.has(row[0])&&seen.add(row[0]));
+}
+
 function render(reset=false){
  if(reset){per=BATCH;stopPlayer();videoStages.clear();videoFocus=null;readTracker?.disconnect();}
  const fs=$('#filters');if(!fs.children.length){
@@ -669,16 +742,18 @@ function render(reset=false){
  gateButton.hidden=filter!=='All'||!!$('#search').value.trim();gateButton.disabled=!cards.length||!window.TorahScrollDiscovery;
  for(const b of document.querySelectorAll('.dock [data-view]')){if(b.dataset.view===(filter==='Saved'?'Saved':'All'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  $('#video-settings').hidden=filter==='Saved';$('#notebook-toolbar').hidden=filter!=='Saved';
- const box=$('#search');box.placeholder=filter==='Saved'?'Search your notebook':'Search this week’s feed';
+ const box=$('#search');box.placeholder=filter==='Saved'?'Search your notebook':'Search all Torah portions';
  renderPodcast();
  const f=$('#feed'),q=box.value, varied=uniqueWeekRows().concat(qualifyContinuation()?movement.replays:[]);
- const rows=(filter==='Saved'?Object.values(saved).sort((a,b)=>Number(pinned.has(b[0]))-Number(pinned.has(a[0]))):varied.filter(c=>inFilter(c,filter))).filter(c=>Array.isArray(c)&&c.length>=6), list=matchCards(rows,q);
+ const globalSearch=filter!=='Saved'&&!!q.trim();
+ const rows=(filter==='Saved'?Object.values(saved).sort((a,b)=>Number(pinned.has(b[0]))-Number(pinned.has(a[0]))):globalSearch?wholeCatalogRows().filter(c=>inFilter(c,filter)):varied.filter(c=>inFilter(c,filter))).filter(c=>Array.isArray(c)&&c.length>=6), list=globalSearch?rankCatalogRows(rows,q):matchCards(rows,q);
+ const searchScope=globalSearch?(searchSnapshotState==='loading'||searchSnapshotState==='idle'?' · checking the full catalog…':(searchSnapshotState==='partial'||!catalogByParsha.size)?' · some sources could not load':' · across all portions'):'';
  resume.hidden=filter!=='All'||!!q.trim()||!edition||edition.date!==returnToReading?.date||!cards.some(row=>row[0]===returnToReading.card);
  const mainLabel=filter==='Saved'?'Your notebook':filter==='All'?'This week’s stream':filter;
- $('#section').textContent=q.trim()?list.length+' matching '+(list.length===1?'post':'posts'):mainLabel+(qualifyContinuation()&&cards.length?' · '+cards.length+' selected posts':list.length?' · '+list.length+' '+(list.length===1?'post':'posts'):'');
+ $('#section').textContent=q.trim()?list.length+' matching '+(list.length===1?'post':'posts')+searchScope:mainLabel+(qualifyContinuation()&&cards.length?' · '+cards.length+' selected posts':list.length?' · '+list.length+' '+(list.length===1?'post':'posts'):'');
  if(reset||!list.length)f.replaceChildren();
- for(let i=f.children.length;i<Math.min(per,list.length);i++){const node=post(list[i]);f.append(node);if(filter==='All'&&!q.trim()&&i<cards.length)readTracker?.observe(node);}
- if(!list.length&&$('#portion-podcast').hidden)f.append(el('p',q.trim()?'No posts match this search.':filter==='Saved'?'Save a post or write a reflection to find it here later.':edition?'Nothing in this category yet. Try All or Torah.':'The calendar is unavailable. Try again when you’re online.','note'));
+ for(let i=f.children.length;i<Math.min(per,list.length);i++){const node=post(list[i],{displaysPortion:globalSearch});f.append(node);if(filter==='All'&&!q.trim()&&i<cards.length)readTracker?.observe(node);}
+ if(!list.length&&$('#portion-podcast').hidden)f.append(el('p',q.trim()?(globalSearch&&searchSnapshotState==='loading'?'Checking all portions…':'No posts match this search.'):filter==='Saved'?'Save a post or write a reflection to find it here later.':edition?'Nothing in this category yet. Try All or Torah.':'The calendar is unavailable. Try again when you’re online.','note'));
  const canContinue=qualifyContinuation()&&(movement.editorial?.length>0||cards.length+movement.extra.length>1);
  $('#more').hidden=list.length<=per&&!canContinue;
  $('#more').disabled=canContinue&&movement.working;
@@ -716,7 +791,7 @@ async function load(keepCurrent=false){
   if(request!==serial)return;put('calendar-'+mode,j.items);show(chosen,'live');
  }catch{if(request===serial)show(e,'offline')}
 }
-$('#search').addEventListener('input',()=>render(true));for(const b of document.querySelectorAll('.dock button[data-view]'))b.onclick=()=>setView(b.dataset.view,true);
+$('#search').addEventListener('input',()=>{render(true);if(filter!=='Saved'&&$('#search').value.trim())void refreshCatalogSearch();});for(const b of document.querySelectorAll('.dock button[data-view]'))b.onclick=()=>setView(b.dataset.view,true);
 $('#locale').value=calendar;$('#locale').onchange=()=>{calendar=$('#locale').value==='on'?'on':'off';put('locale',calendar);void load()};
 function revisitOrder(rows,previous,random=Math.random){
  const shuffled=[...rows];
@@ -748,7 +823,7 @@ if('IntersectionObserver'in window){new IntersectionObserver(entries=>{if(entrie
 var podcastDirectory={};
 function renderPodcast(){
  const target=$('#portion-podcast');
- target.hidden=filter!=='Audio'||!edition;
+ target.hidden=filter!=='Audio'||!edition||!!$('#search').value.trim();
  if(target.hidden)return;
  target.replaceChildren();
  const q=$('#search').value.trim().toLocaleLowerCase();
@@ -783,6 +858,7 @@ async function refreshWeek(){
  updateContinuation(edition);editorialCloudConfig=undefined;
  try{
   await Promise.all([load(true),loadCatalog(),loadPodcast()]);
+  if(filter!=='Saved'&&$('#search').value.trim())await refreshCatalogSearch(true);
   render(true);
   if(qualifyContinuation())await extendWeek({fresh:true});
   status.textContent='Feed refreshed';
