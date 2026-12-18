@@ -242,7 +242,7 @@ async function refreshVideoLibrary(){
   if(remote===null)return;
   const incoming=withEditorialVideos(remote);
   try{localStorage.setItem(VIDEO_CACHE,JSON.stringify(raw));}catch{}
-  if(JSON.stringify(incoming)===JSON.stringify(VIDEO_ITEMS))return;
+  if(JSON.stringify(incoming)===JSON.stringify(VIDEO_ITEMS))return true;
   VIDEO_ITEMS=incoming;
   catalog=composeCatalog();
   for(const item of VIDEO_ITEMS)byId.set(item.id,item);
@@ -250,7 +250,8 @@ async function refreshVideoLibrary(){
   if(tab==='feed'&&group==='All'&&!$('feedSearch').value.trim()&&window.scrollY<24&&!document.activeElement?.closest('.card')){
     C=freshOrder(C.map(c=>c.id));rememberOrder(C);renderFeed();
   }
- }catch{}finally{clearTimeout(timeout);}
+  return true;
+ }catch{return false;}finally{clearTimeout(timeout);}
 }
 
 
@@ -353,7 +354,8 @@ function refreshPublicCards(){
    const safeTop=tab==='feed'&&window.scrollY<=24&&!$('modal').open&&!document.activeElement?.closest('.card')&&!document.hidden;
    C=safeTop?freshOrder(C.map(c=>c.id)):C.filter(c=>live.has(c.id)).map(c=>live.get(c.id)).concat(catalog.filter(c=>!current.has(c.id)));
    renderFilters();
-   if(safeTop)renderFeed();
+   if(activeCatalogQuery())redrawCatalogSearch();
+   else if(safeTop)renderFeed();
    if(tab==='notes')renderNotebook();
    if(safeTop&&location.hash.startsWith('#card='))openShared();
    return true;
@@ -490,12 +492,69 @@ function removeNow(c){change(()=>delete shelf[c.id],'Removed from notebook');}
 function syncButtons(){for(const b of document.querySelectorAll('[data-save]')){const on=Object.hasOwn(shelf,b.dataset.save);b.classList.toggle('saved',on);b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'Saved':'Save';}$('tabNotes').querySelector('span').textContent=count()?'Notebook · '+count():'Notebook';}
 function key(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
 function matches(c,q,note=''){return key([c.group,c.author,c.source,c.text,c.kind,c.credit,note].join(' ')).includes(key(q));}
+// Search the existing published catalog snapshot without sending query or notebook data.
+const catalogSearchFields=new WeakMap();
+const normalizedWords=value=>key(String(value??'')).replace(/[\u2018\u2019]/gu,"'").replace(/[^\p{L}\p{N}'-]+/gu,' ').trim();
+function catalogSearchSpec(value){
+ const phrase=normalizedWords(String(value??'').slice(0,160));
+ return {phrase,words:[...new Set(phrase.split(/\s+/).filter(Boolean))]};
+}
+function searchableFields(c){
+ let fields=catalogSearchFields.get(c);
+ if(!fields){
+  fields=[[c.title,24],[c.text,c.video?22:8],[c.author,16],[c.source,13],[c.group,6],[c.credit,3],[c.kind,3]].map(([text,weight])=>[normalizedWords(text),weight]).filter(([text])=>text);
+  catalogSearchFields.set(c,fields);
+ }
+ return fields;
+}
+function catalogSearchScore(c,{phrase,words}){
+ if(!words.length)return 0;
+ const fields=searchableFields(c);
+ let rank=0;
+ for(const word of words){
+  let best=0;
+  for(const [field,weight] of fields){
+   if(field===word)best=Math.max(best,weight*5);
+   else if((' '+field+' ').includes(' '+word+' '))best=Math.max(best,weight*3);
+   else if(field.includes(word))best=Math.max(best,weight);
+  }
+  if(!best)return 0;
+  rank+=best;
+ }
+ if(words.length>1){
+  for(const [field,weight] of fields)if(field.includes(phrase))rank+=weight*2;
+ }
+ return rank;
+}
+function searchCatalog(base,scope,query){
+ const spec=catalogSearchSpec(query);
+ if(!spec.words.length)return [];
+ return base.filter(c=>scope==='All'||scope===c.group).map((card,index)=>({card,index,rank:catalogSearchScore(card,spec)}))
+  .filter(result=>result.rank>0).sort((a,b)=>b.rank-a.rank||a.index-b.index).map(result=>result.card);
+}
+const activeCatalogQuery=()=>$('feedSearch').value.trim();
+let searchTimer,searchDirty=false;
+const catalogSearchPending=new Set(['reading','video']),catalogSearchFailed=new Set();
+function redrawCatalogSearch(){
+ if(!activeCatalogQuery()){searchDirty=false;return false;}
+ if(tab!=='feed'||document.hidden||$('modal').open){searchDirty=true;return false;}
+ searchDirty=false;renderFeed();return true;
+}
+function finishCatalogSearchSource(source,ok){
+ catalogSearchPending.delete(source);
+ if(ok===true)catalogSearchFailed.delete(source);else catalogSearchFailed.add(source);
+ if(activeCatalogQuery())redrawCatalogSearch();
+}
+function renderScheduledCatalogSearch(){
+ clearTimeout(searchTimer);
+ if(!activeCatalogQuery()){limit=batch;renderFeed();return;}
+ searchTimer=setTimeout(()=>{limit=batch;redrawCatalogSearch();},145);
+}
 let lastFilter;
 function filtered(){
- const q=$('feedSearch').value, base=group==='All'&&!q.trim()?C:catalog;
+ const q=activeCatalogQuery(),base=group==='All'&&!q?C:catalog;
  if(lastFilter?.base===base&&lastFilter.group===group&&lastFilter.q===q)return lastFilter.result;
- const matchesScope=group==='All'&&!q.trim()?base:base.filter(c=>(group==='All'||group===c.group)&&(!q.trim()||matches(c,q)));
- const result=group!=='All'&&!q.trim()?mixForDiscovery(matchesScope,new Set(discoveryHistory),true):matchesScope;
+ const result=q?searchCatalog(base,group,q):group==='All'?base:mixForDiscovery(base.filter(c=>c.group===group),new Set(discoveryHistory),true);
  lastFilter={base,group,q,result};return result;
 }
 const glyphs={'All':'≋','Mishnah':'מ','Talmud':'ת','Kabbalah':'✡','Mussar':'מ','Early Buddhism':'◉','Mahāyāna':'✺','Tibetan Buddhism':'❖','Zen':'◯','Sufism':'☾','Vedanta':'ॐ','Poetry':'✒','Modern thinkers':'✦','Looking':'⊙'};
@@ -578,7 +637,7 @@ function watchFeedEnd(end){
  }
 }
 window.addEventListener('scroll',()=>{
- if(typeof IntersectionObserver==='function'||feedFrame||$('feedEnd').hidden)return;
+ if(activeCatalogQuery()||typeof IntersectionObserver==='function'||feedFrame||$('feedEnd').hidden)return;
  watchFeedEnd($('feedEnd'));
 },{passive:true});
 function renderFeed({append=false}={}){
@@ -589,11 +648,26 @@ function renderFeed({append=false}={}){
  const ready=list.slice(existing,limit);
  const fresh=ready.map(c=>card(c));root.append(...fresh);watchReading(fresh);
  if(!append&&tab==='feed'&&group==='All'&&!$('feedSearch').value.trim())rememberDiscovery(ready.map(c=>c.id));
- $('feedLabel').textContent=(group==='All'?'Your feed':group==='Looking'?'Art':group);$('surprise').disabled=!gateCandidates().length;
+ const searching=Boolean(activeCatalogQuery());
+ const label=group==='All'?'Your feed':group==='Looking'?'Art':group;
+ const scope=group==='All'?'':(' in '+label);
+ const pending=catalogSearchPending.size?' · checking live catalog':catalogSearchFailed.size?' · available catalog only':'';
+ $('feedLabel').textContent=searching?(list.length.toLocaleString()+(list.length===1?' result':' results')+scope+pending):label;$('surprise').disabled=!gateCandidates().length;
  end.replaceChildren();
  end.hidden=true;
- if(!list.length){end.hidden=false;end.append(el('p',null,'Nothing matches that search. Try another word or tradition.'));return;}
- if(limit<list.length||endlessFeed())watchFeedEnd(end);
+ if(!list.length){
+  end.hidden=false;
+  end.append(el('p',null,searching&&catalogSearchPending.size?'Checking the live catalog…':searching?'No cards match. Try another word or clear the tradition filter.':'No cards in this tradition yet.'));
+  return;
+ }
+ if(searching&&limit<list.length){
+  end.hidden=false;
+  const more=btn('Load more results','small secondary',()=>{
+   const first=root.children.length;advanceFeed(end);
+   root.children[first]?.focus({preventScroll:true});
+  });
+  end.append(more);
+ }else if(!searching&&(limit<list.length||endlessFeed()))watchFeedEnd(end);
  syncButtons();
 }
 function renderNotebook(){
@@ -606,7 +680,7 @@ function renderNotebook(){
  else for(const c of list)root.append(card(c,'notes'));
  syncButtons();
 }
-function switchTab(next){const old=tab;tab=next;$('feedPage').hidden=next!=='feed';$('notesPage').hidden=next!=='notes';$('practicePage').hidden=next!=='practice';for(const [name,id] of [['feed','tabFeed'],['practice','tabPractice'],['notes','tabNotes']]){if(name===next)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');}if(next==='notes')renderNotebook();if(old!==next)window.scrollTo(0,0);videoSchedule();}
+function switchTab(next){const old=tab;tab=next;$('feedPage').hidden=next!=='feed';$('notesPage').hidden=next!=='notes';$('practicePage').hidden=next!=='practice';for(const [name,id] of [['feed','tabFeed'],['practice','tabPractice'],['notes','tabNotes']]){if(name===next)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');}if(next==='notes')renderNotebook();if(next==='feed'&&searchDirty)redrawCatalogSearch();if(old!==next)window.scrollTo(0,0);videoSchedule();}
 function focusCard(id){const a=[...$('feed').children].find(n=>n.dataset.card===id);if(a){a.focus({preventScroll:true});a.scrollIntoView({behavior:'auto',block:'start'});}}
 const GATE_HISTORY='kaphtziel-wisdomstream-wisdom-random-gate-v1';
 let gateSeen=new Set(), lastGate;
@@ -754,21 +828,24 @@ function about(){
 $('tabFeed').innerHTML=icon('feed')+'<span>Feed</span>';$('tabNotes').innerHTML=icon('book')+'<span>Notebook</span>';
 $('tabFeed').onclick=()=>{switchTab('feed');videoSchedule();};$('tabNotes').onclick=()=>switchTab('notes');$('home').onclick=()=>{switchTab('feed');window.scrollTo(0,0);};$('info').onclick=about;
 $('surprise').innerHTML=icon('spark')+'Open a Gate';$('surprise').onclick=openRandomGate;
-$('feedSearch').oninput=()=>{limit=batch;renderFeed();};$('noteSearch').oninput=renderNotebook;
+$('feedSearch').addEventListener('compositionend',renderScheduledCatalogSearch);
+ $('feedSearch').oninput=event=>{if(!event.isComposing)renderScheduledCatalogSearch();};
+ $('noteSearch').oninput=renderNotebook;
 $('close').onclick=()=>$('modal').close();$('export').onclick=exportBackup;$('importCode').onclick=promptImport;$('importFile').onchange=importBackup;
 window.addEventListener('hashchange',openShared);
 let stopSit=null;
 new MutationObserver(videoSchedule).observe($('modal'),{attributes:true,attributeFilter:['open']});
-$('modal').addEventListener('close',()=>{if(!$('modal').open){stopSit?.();stopSit=null;}});
+$('modal').addEventListener('close',()=>{if(!$('modal').open){stopSit?.();stopSit=null;if(searchDirty)redrawCatalogSearch();}});
 function freshFeed(explicit=false){
  if(tab!=='feed'||$('modal').open||document.hidden)return false;
  if(!explicit&&(window.scrollY>24||group!=='All'||$('feedSearch').value.trim()||document.activeElement?.closest('.card')))return false;
+ if(activeCatalogQuery()){if(explicit){void refreshPublicCards().then(ok=>finishCatalogSearchSource('reading',ok));}return true;}
  const previous=[...$('feed').children].map(node=>node.dataset.card).filter(Boolean);
  rememberDiscovery(previous.slice(0,batch));
  C=freshOrder([...previous,...C.map(c=>c.id)]);rememberOrder(C);limit=batch;
  renderFeed();window.scrollTo(0,0);
  if(explicit)toast('Feed refreshed');
- if(explicit)void refreshPublicCards();
+ if(explicit)void refreshPublicCards().then(ok=>finishCatalogSearchSource('reading',ok));
  return true;
 }
 $('freshMix').addEventListener('click',()=>freshFeed(true));
@@ -812,4 +889,4 @@ function installFeedPull(surface,canPull,refresh){
 }
 installFeedPull($('feedPage'),()=>tab==='feed'&&!$('modal').open&&!document.hidden&&Math.abs(window.scrollY)<5&&((window.visualViewport?.scale??1)<1.05)&&!document.activeElement?.matches('input,select,textarea,[contenteditable]'),()=>freshFeed(true));
 rememberDiscovery(C.slice(0,batch).map(c=>c.id));
-renderFilters();renderFeed();openShared();refreshVideoLibrary();void refreshPublicCards();
+renderFilters();renderFeed();openShared();void refreshVideoLibrary().then(ok=>finishCatalogSearchSource('video',ok));void refreshPublicCards().then(ok=>finishCatalogSearchSource('reading',ok));
