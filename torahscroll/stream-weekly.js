@@ -670,6 +670,7 @@ function render(reset=false){
  for(const b of document.querySelectorAll('.dock [data-view]')){if(b.dataset.view===(filter==='Saved'?'Saved':'All'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  $('#video-settings').hidden=filter==='Saved';$('#notebook-toolbar').hidden=filter!=='Saved';
  const box=$('#search');box.placeholder=filter==='Saved'?'Search your notebook':'Search this week’s feed';
+ renderPodcast();
  const f=$('#feed'),q=box.value, varied=uniqueWeekRows().concat(qualifyContinuation()?movement.replays:[]);
  const rows=(filter==='Saved'?Object.values(saved).sort((a,b)=>Number(pinned.has(b[0]))-Number(pinned.has(a[0]))):varied.filter(c=>inFilter(c,filter))).filter(c=>Array.isArray(c)&&c.length>=6), list=matchCards(rows,q);
  resume.hidden=filter!=='All'||!!q.trim()||!edition||edition.date!==returnToReading?.date||!cards.some(row=>row[0]===returnToReading.card);
@@ -677,7 +678,7 @@ function render(reset=false){
  $('#section').textContent=q.trim()?list.length+' matching '+(list.length===1?'post':'posts'):mainLabel+(qualifyContinuation()&&cards.length?' · '+cards.length+' selected posts':list.length?' · '+list.length+' '+(list.length===1?'post':'posts'):'');
  if(reset||!list.length)f.replaceChildren();
  for(let i=f.children.length;i<Math.min(per,list.length);i++){const node=post(list[i]);f.append(node);if(filter==='All'&&!q.trim()&&i<cards.length)readTracker?.observe(node);}
- if(!list.length)f.append(el('p',q.trim()?'No posts match this search.':filter==='Saved'?'Save a post or write a reflection to find it here later.':edition?'Nothing in this category yet. Try All or Torah.':'The calendar is unavailable. Try again when you’re online.','note'));
+ if(!list.length&&$('#portion-podcast').hidden)f.append(el('p',q.trim()?'No posts match this search.':filter==='Saved'?'Save a post or write a reflection to find it here later.':edition?'Nothing in this category yet. Try All or Torah.':'The calendar is unavailable. Try again when you’re online.','note'));
  const canContinue=qualifyContinuation()&&(movement.editorial?.length>0||cards.length+movement.extra.length>1);
  $('#more').hidden=list.length<=per&&!canContinue;
  $('#more').disabled=canContinue&&movement.working;
@@ -744,22 +745,23 @@ function autofillIfNear(){
 }
 $('#more').onclick=loadMore;
 if('IntersectionObserver'in window){new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))loadMore();},{rootMargin:'0px 0px 300px 0px'}).observe($('#feed-sentinel'))}
-let podcastDirectory={};
+var podcastDirectory={};
 function renderPodcast(){
  const target=$('#portion-podcast');
+ target.hidden=filter!=='Audio'||!edition;
+ if(target.hidden)return;
  target.replaceChildren();
- if(!edition)return;
- const items=[...new Map([...parshaNames(edition)].flatMap(s=>podcastDirectory[s]||[]).map(x=>[x.url,x])).values()];
+ const q=$('#search').value.trim().toLocaleLowerCase();
+ const items=[...new Map([...parshaNames(edition)].flatMap(s=>podcastDirectory?.[s]||[]).map(x=>[x.url,x])).values()];
  const list=el('ul');
  for(const item of items){
   const u=safeURL(item?.url), title=clean(item?.title,180);
-  if(!u||u.hostname!=='soundcloud.com'||!/^\/rabbi-ben-newman\/[a-z0-9-]+$/.test(u.pathname)||!title)continue;
+  if(!u||u.hostname!=='soundcloud.com'||!/^\/rabbi-ben-newman\/[a-z0-9-]+$/.test(u.pathname)||!title||(q&&!('the neshamah project '+title.toLocaleLowerCase()).includes(q)))continue;
   const li=el('li');li.append(anchor(title,u.href));list.append(li);
  }
+ if(q&&!list.children.length){target.hidden=true;return}
  target.append(el('h2','The Neshamah Project'));
- if(list.children.length){
-  const details=el('details');details.append(el('summary','Episodes on this parsha ('+list.children.length+')'),list);target.append(details);
- }
+ if(list.children.length)target.append(list);
  target.append(anchor('Browse the podcast on Apple Podcasts','https://podcasts.apple.com/us/podcast/the-neshamah-project/id979100756'));
 }
 async function loadPodcast(){
@@ -787,14 +789,36 @@ async function refreshWeek(){
  }finally{refreshBusy=false;control.disabled=false;}
 }
 $('#refresh-week').onclick=refreshWeek;
-let pullStart=null;
+let pullStart=null, pullCue='';
+function finishPull(event){
+ const t=event?.changedTouches[0], start=pullStart;
+ pullStart=null;
+ if(t&&start?.claimed&&!refreshBusy&&t.clientY-start.y>=64&&Math.abs(t.clientX-start.x)<50){
+  pullCue='';
+  void refreshWeek();
+ }else if(pullCue&&!refreshBusy){
+  $('#week-refresh-status').textContent='';
+  pullCue='';
+ }
+}
 window.addEventListener('touchstart',event=>{
- pullStart=window.scrollY<=2&&event.touches.length===1&&!event.target.closest('button,input,select,a,dialog')?
-  {x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
+ pullStart=!refreshBusy&&filter!=='Saved'&&window.scrollY<=2&&event.touches.length===1&&
+   event.target instanceof Element&&event.target.closest('main')&&!event.target.closest('button,input,select,a,dialog,summary,.filters')?
+  {x:event.touches[0].clientX,y:event.touches[0].clientY,claimed:false}:null;
 },{passive:true});
-window.addEventListener('touchend',event=>{
- const t=event.changedTouches[0], start=pullStart;pullStart=null;
- if(start&&t&&window.scrollY<=2&&t.clientY-start.y>=75&&Math.abs(t.clientX-start.x)<50)void refreshWeek();
-},{passive:true});
-window.addEventListener('touchcancel',()=>{pullStart=null;},{passive:true});
+window.addEventListener('touchmove',event=>{
+ if(!pullStart)return;
+ if(event.touches.length!==1){finishPull();return}
+ const t=event.touches[0], y=t.clientY-pullStart.y, x=Math.abs(t.clientX-pullStart.x);
+ if(!pullStart.claimed){
+  if(y< -8||x>Math.max(18,y)||window.scrollY>2){finishPull();return}
+  if(y<10)return;
+  pullStart.claimed=true;
+ }
+ if(event.cancelable)event.preventDefault();
+ const cue=y>=64&&x<50?'Release to refresh':'Pull down to refresh';
+ if(cue!==pullCue){pullCue=cue;$('#week-refresh-status').textContent=cue}
+},{passive:false});
+window.addEventListener('touchend',finishPull,{passive:true});
+window.addEventListener('touchcancel',()=>finishPull(),{passive:true});
 void Promise.all([loadCatalog(),load()]).then(()=>{if(!refreshBusy&&qualifyContinuation())void extendWeek({fresh:true})});void loadPodcast();
