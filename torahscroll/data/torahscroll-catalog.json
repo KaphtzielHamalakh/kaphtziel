@@ -8248,6 +8248,44 @@
       "license": "Original summary; the full essay is linked. No source text or image reproduced.",
       "rendering": "paraphrase",
       "editorialStatus": "reviewed"
+    },
+    {
+      "parsha": "vayechi",
+      "type": "audio",
+      "era": "Contemporary",
+      "license": "Original publisher link only; audio not rehosted.",
+      "id": "vayechi-audio-sacks-transforming-the-story",
+      "title": "Transforming the Story",
+      "sourceRef": "Covenant & Conversation · Transforming the Story · Genesis 50:15–21",
+      "sourceUrl": "https://rabbisacks.org/covenant-conversation/vayechi/transforming-the-story/",
+      "excerpt": "After Jacob dies, Joseph’s brothers are still afraid he’ll take revenge. Rabbi Sacks reads Joseph’s reply as a way to acknowledge the harm and give the story a different ending: Joseph chooses to feed and care for the brothers who sold him.",
+      "attribution": "Rabbi Lord Jonathan Sacks · The Rabbi Sacks Legacy"
+    },
+    {
+      "parsha": "vayechi",
+      "type": "audio",
+      "era": "Contemporary",
+      "license": "Original publisher link only; audio not rehosted.",
+      "id": "vayechi-audio-urj-eight-lessons-genesis",
+      "title": "Vayechi: 8 Lessons for Today’s World in the Book of Genesis",
+      "sourceRef": "On the Other Hand: Ten Minutes of Torah · Vayechi: 8 Lessons",
+      "sourceUrl": "https://reformjudaism.org/podcasts/other-hand-ten-minutes-torah/other-hand-ten-minutes-torah-vayechi-8-lessons-todays-world",
+      "excerpt": "As Vayechi closes Genesis, Rabbi Rick Jacobs looks back across the whole book. He asks what its stories teach about welcoming strangers, helping the next generation make Jewish life their own, and noticing holiness in ordinary encounters.",
+      "attribution": "Rabbi Rick Jacobs · Union for Reform Judaism",
+      "tradition": "Reform"
+    },
+    {
+      "parsha": "vayechi",
+      "type": "audio",
+      "era": "Contemporary",
+      "license": "Original publisher link only; audio not rehosted.",
+      "id": "vayechi-audio-harmoniyah-hamalach-mclaughlin",
+      "title": "Hamalach Hagoel (music)",
+      "sourceRef": "Harmoniyah · Caitlin McLaughlin’s Hamalach Hagoel · Genesis 48:16",
+      "sourceUrl": "https://www.reconstructingjudaism.org/harmoniyah/",
+      "excerpt": "Hear Jacob’s blessing for Joseph’s children set to music by Caitlin McLaughlin. In Genesis 48:16, Jacob asks the angel who has protected him to bless the children, words that can also be sung in a family’s Shabbat blessing.",
+      "attribution": "Caitlin McLaughlin · Harmoniyah, Reconstructing Judaism",
+      "tradition": "Reconstructionist"
     }
   ]
 }
