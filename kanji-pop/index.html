@@ -47,20 +47,45 @@ summary{cursor:pointer}
 #prompt{max-width:100%;overflow-wrap:anywhere}
 #results div{gap:8px;overflow-wrap:anywhere}
 @media(max-width:700px){#answers button{padding:0 6px 3px}#answers button.long{font-size:15px}#course,#round,#count{font-size:14px}#prompt{font-size:18px}}
+
+[hidden]{display:none!important}
+#homeNav{width:auto;padding:0 10px;font-size:15px}
+#homeScreen{gap:18px;max-width:460px;margin:12px auto 0;text-align:center}
+#homeHero{margin:1vh 0 3px}
+#homeHero .jp{font:700 clamp(46px,9vh,76px)/1.1 'Yu Mincho',serif}
+#homeHero h1{font-size:clamp(38px,8vw,55px);line-height:1.15;letter-spacing:-2px;margin:9px 0 4px;text-shadow:0 2px white}
+#homeHero h1 span{color:#ee524b}
+#homeHero p{margin:0;font-size:18px;text-shadow:0 1px white}
+#homeStats{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#homeStats div,#homePathCard{border:3px solid var(--ink);border-radius:18px;box-shadow:0 4px var(--ink)}
+#homeStats div{display:flex;flex-direction:column;justify-content:center;min-height:85px;padding:8px}
+#homeStats div:nth-child(1){background:#a4e7ce}
+#homeStats div:nth-child(2){background:#ffe185}
+#homeStats div:nth-child(3){background:#ffb5b9}
+#homeStats b{font-size:25px;overflow-wrap:anywhere;line-height:1.2}
+#homeStats span{font-size:14px}
+#homePathCard{width:100%;background:var(--paper);padding:17px;text-align:left}
+#homePathCard h2{margin:4px 0 12px;font-size:26px}
+#homePathCard p{margin:8px 0 15px;font-size:15px}
+#homePathCard button,#homeDictionary{width:100%;min-height:49px;margin:12px 0 0;line-height:1.2;padding:8px}
+#homeStart{background:#a4e7ce;font-size:21px}
+#homeDictionary{background:#ffe185;margin:0}
+#summaryHome{width:100%;margin-top:12px}
+@media(max-width:700px){#homeNav{padding:0 8px;font-size:13px}#homeScreen{gap:15px}header:has(#homeNav:not([hidden])) #logo{display:none}header:has(#homeNav:not([hidden])) strong{font-size:19px}}
 </style>
 <canvas></canvas>
 <header>
 <svg id=logo style="height:53px;width:min(12vw,53px)" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#282536" d="M9 2h14v2h4v4h2v6h2v12h-2v3h-4v2H7v-2H3v-3H1V14h2V8h2V4h4z"/><path fill="#fa5547" d="M9 4h14v2h2v3h2v6h2v10h-3v2H6v-2H3V15h2V9h2V6h2z"/><path fill="#fff7de" d="M10 7h12v2h3v8h-3v2H10v-2H7V9h3z"/><path fill="#272639" d="M8 8h4v2h2v1h-4v-1H8zm16 0h-4v2h-2v1h4v-1h2zM10 12h3v4h-3zm9 0h3v4h-3zm-5 4h4v1h-4z"/><path fill="#ffdb63" d="M9 21h2v4H9zm6 1h2v4h-2zm6-1h2v4h-2z"/></svg>
-<strong>Kanji<span>Pop</span></strong>
+<button id="homeNav" hidden aria-label="Home">⌂ Home</button><strong>Kanji<span>Pop</span></strong>
 <div class=chip title="Correct in a row"><svg viewBox="0 0 24 24"><path d="M11 2Q12 8 6 12L5 8C-3 24 19 28 21 16Q22 11 17 7L16 11Q17 5 11 2Z" fill="#ff7443" stroke="currentColor" stroke-width="1.8"/><path fill="#ffd44f" d="M12 12Q5 21 12 21Q18 21 12 12"/></svg><b id=streak>0</b></div>
 <div class=chip><svg viewBox="0 0 24 24"><path d="M12 2L15.3 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8Z" fill="#ffd348" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b id=xp>0 XP</b></div>
 <button aria-label="Settings" onclick="settings.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 2h4l1 3 2 1 3-.3 2 4-2 2v1l2 2-2 4-3-.6-2 1-1 3h-4l-1-3-2-1-3 .6-2-4 2-2v-1l-2-2 2-4 3 .3 2-1Z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4"/></svg></button></header>
-<main><div class=row><button id=course aria-label="Choose study level"></button><span id=round></span><span id=count></span></div><div id=track></div>
+<main id="homeScreen"><section id="homeHero"><div class="jp" lang="ja">漢字</div><h1>Kanji<span>Pop</span></h1><p>Your daily Japanese adventure</p></section><div id="homeStats"><div><b id="homeKnown">0</b><span>Known</span></div><div><b id="homeXP">0</b><span>XP</span></div><div><b id="homeStreak">0</b><span>Streak</span></div></div><section id="homePathCard"><span style="font-size:14px">YOUR STUDY PATH</span><h2 id="homePath"></h2><progress id="homeMeter"></progress><p id="homeProgress"></p><p id="homeRound"></p><button id="homeStart">Start studying →</button><button id="homeChoose">Choose study path</button></section><button id="homeDictionary">▤ Open dictionary</button></main><main id="quizMain" hidden><div class=row><button id=course aria-label="Choose study level"></button><span id=round></span><span id=count></span></div><div id=track></div>
 <div id=card><div id=glyph lang=ja></div><button id=listen aria-label="Hear reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button></div>
 <div id=prompt aria-live=polite></div><div id=answers></div><button id=action></button></main>
 <dialog id=settings><div class=row>Settings<button onclick="settings.close()">Done</button></div>
 <label class=row>Sound effects<input id=sfx type=checkbox></label><label class=row>Background music<input id=music type=checkbox></label><label class=row>Haptic feedback<input id=buzz type=checkbox></label><div style="font-size:16px;margin:18px 0">Listen to Sakura Steps on Suno<div class="row" style="margin-top:6px"><a href="https://suno.com/song/aa3c7e28-768c-4b24-8157-146584091270" target="_blank" rel="noopener">Version 1 ↗</a><a href="https://suno.com/song/14fc2fde-5e25-4b38-8e9f-b5f1544aecd7" target="_blank" rel="noopener">Version 2 ↗</a></div></div><div id=notice></div></dialog>
-<dialog id=summary><div id=score></div><div id=results></div><button id=again></button></dialog>
+<dialog id=summary><div id=score></div><div id=results></div><button id=again></button><button id="summaryHome">⌂ Home</button></dialog>
 <script>function landscape(){
 const c=document.querySelector('canvas'),g=c.getContext('2d'),w=c.width=480,h=c.height=300
 let seed=19
@@ -157,16 +182,62 @@ if(el.checked&&el===sfx)tone(660)}
 if(!navigator.vibrate){buzz.disabled=true;buzz.checked=false;notice.textContent='This browser doesn’t support vibration.'}
 const names=['Beyond N1','N1','N2','N3','N4','N5','Newspaper']
 const paths=names.map((_,level)=>level===6?deck.filter(r=>r[4]).sort((a,b)=>a[4]-b[4]):deck.filter(r=>r[3]===level))
+if(!Number.isInteger(state.path)||state.path<0||state.path>=names.length)state.path=5
 const known=new Set(state.known)
 const learned=r=>known.has(r[0])
 const pool=()=>paths[state.path]
 const progressOf=list=>list.filter(learned).length.toLocaleString('en')+' / '+list.length.toLocaleString('en')
-let cards,pos,missed,done,review,choices,hinted
+let cards,pos,missed,done,review,choices,hinted,selectedIndex,readingShown,complete=false
+const $=id=>document.getElementById(id)
+const homeEl=$('homeScreen'),quizEl=$('quizMain'),homeNav=$('homeNav')
+const hasStartedRound=()=>pos>0||done||hinted||readingShown||review||complete
+function saveRound(){
+ try{localStorage.kanjiPopRound=JSON.stringify({path:state.path,cards:cards.map(r=>r[0]),pos,missed:missed.map(r=>r[0]),done,review,choices,hinted,selectedIndex,readingShown,complete})}catch{}
+}
+function restoreRound(){
+ try{
+  const r=JSON.parse(localStorage.kanjiPopRound)
+  if(!r||r.path!==state.path||!Array.isArray(r.cards)||!r.cards.length||!Number.isInteger(r.pos)||r.pos<0||r.pos>=r.cards.length||!Array.isArray(r.choices)||r.choices.length!==4||!Array.isArray(r.missed))return false
+  const index=new Map(deck.map(row=>[row[0],row]))
+  const savedCards=r.cards.map(k=>index.get(k)),savedMissed=r.missed.map(k=>index.get(k))
+  if(savedCards.some(x=>!x)||savedMissed.some(x=>!x)||!r.choices.includes(savedCards[r.pos][1])|| (r.done && (!Number.isInteger(r.selectedIndex)||r.selectedIndex<0||r.selectedIndex>3)))return false
+  cards=savedCards;missed=savedMissed;pos=r.pos;done=!!r.done;review=!!r.review;choices=r.choices;hinted=!!r.hinted
+  selectedIndex=r.selectedIndex;readingShown=!!r.readingShown;complete=!!r.complete
+  draw(true);return true
+ }catch{return false}
+}
+function updateHome(){
+ $('homeKnown').textContent=known.size.toLocaleString('en')
+ $('homeXP').textContent=state.points
+ $('homeStreak').textContent=state.combo
+ $('homePath').textContent=state.path>=1&&state.path<=5?'JLPT '+names[state.path]:names[state.path]
+ $('homeMeter').max=pool().length;$('homeMeter').value=pool().filter(learned).length
+ $('homeProgress').textContent=progressOf(pool())+' kanji learned'
+ $('homeRound').textContent=complete?'Round complete · Results saved':hasStartedRound()?(pos+(done?1:0))+' of '+cards.length+' answered · Progress saved':'A short round of 10 kanji awaits.'
+ $('homeStart').textContent=complete?'View results →':hasStartedRound()?'Continue round →':'Start studying →'
+}
+function showHome(){
+ if(summary.open)summary.close()
+ window.speechSynthesis?.cancel()
+ quizEl.hidden=true;homeNav.hidden=true;homeEl.hidden=false
+ saveRound();updateHome();window.scrollTo(0,0)
+}
+function openQuiz(){
+ homeEl.hidden=true;quizEl.hidden=false;homeNav.hidden=false
+ window.scrollTo(0,0)
+ if(complete)showResults(false)
+}
+$('homeStart').onclick=openQuiz
+$('homeChoose').onclick=openLevels
+$('homeDictionary').onclick=()=>{library.showModal();query.focus();query.oninput()}
+homeNav.onclick=showHome
+$('summaryHome').onclick=showHome
+summary.addEventListener('cancel',e=>{e.preventDefault();showHome()})
 function start(retry){
  review=!!retry
  const left=pool().filter(r=>!learned(r))
  cards=retry||(left.length?left:shuffle(pool())).slice(0,10)
- missed=[];pos=0;draw()
+ missed=[];pos=0;complete=false;draw();saveRound();updateHome()
 }
 function options(row){
  const exclude=new Set([row[1],...row[5]].map(x=>x.toLowerCase()))
@@ -189,7 +260,11 @@ function openLevels(){
   const btn=document.createElement('button')
   btn.innerHTML='<span>'+names[id]+'</span><span>'+progressOf(paths[id])+'</span>'
   btn.classList.toggle('active',state.path===id)
-  btn.onclick=()=>{state.path=id;save();levels.close();start()}
+  btn.onclick=()=>{
+    if(id===state.path){levels.close();return}
+    if(hasStartedRound()&&!window.confirm('Change study path? Your learned kanji, XP and streak stay saved. Changing paths starts a new round.'))return
+    state.path=id;save();levels.close();start()
+   }
   pathsEl.append(btn)
  }
  levels.showModal()
@@ -232,16 +307,17 @@ function romaji(kana){
  return out
 }
 function stats(){xp.textContent=state.points+' XP';streak.textContent=state.combo}
-function draw(){
+function draw(restore=false){
 let [k,meaning]=cards[pos]
-stats();done=hinted=false
+stats()
+if(!restore){done=hinted=readingShown=false;selectedIndex=null}
 course.textContent=names[state.path]+' ▾'
 round.textContent=review?'Review':progressOf(pool())
 count.textContent=(pos+1)+' / '+cards.length
 track.innerHTML=cards.map((_,i)=>'<i class="'+(i<=pos?'lit':'')+'"></i>').join('')
 glyph.textContent=k
 promptText('What does this kanji mean?')
-choices=k==='山'&&!review&&!pos?['River','Mountain','Tree','Fire']:options(cards[pos])
+if(!restore)choices=k==='山'&&!review&&!pos?['River','Mountain','Tree','Fire']:options(cards[pos])
 answers.replaceChildren()
 choices.forEach((label,i)=>{
 let el=document.createElement('button')
@@ -250,11 +326,16 @@ el.append(label)
 el.classList.toggle('long',label.length>9)
 el.onclick=()=>answer(i);answers.append(el)})
 action.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="#ffdc56"><path d="M9 17c0-4-4-4-4-9a7 7 0 0114 0c0 5-4 5-4 9zM9 21h6"/></svg> Show hint'
+ if(restore){
+  if(done)renderAnswer(selectedIndex)
+  else if(hinted){promptText(reading());action.textContent='Starts with '+cards[pos][1][0]+'…'}
+  else if(readingShown)promptText(reading())
+ }
 }
 function promptText(t){document.getElementById('prompt').textContent=t}
 function reading(){return cards[pos][2]+' · '+romaji(cards[pos][2])}
 listen.onclick=()=>{
-promptText(reading())
+readingShown=true;promptText(reading());saveRound()
 let synth=window.speechSynthesis
 if(!synth)return
 let voice=synth.getVoices().find(v=>v.lang.startsWith('ja'))
@@ -267,7 +348,7 @@ synth.speak(phrase)
 window.speechSynthesis?.getVoices()
 function answer(i){
 if(done)return
-audioStart();done=true
+audioStart();done=true;selectedIndex=i
 let right=choices.indexOf(cards[pos][1]),win=i===right
 if(win){
 if(!known.has(cards[pos][0])){
@@ -279,6 +360,10 @@ else{missed.push(cards[pos]);state.combo=0}
 stats();save()
 if(state.sfx)(win?[523,659,784]:[294,220]).forEach((f,j)=>tone(f,.32,j*.085))
 if(state.buzz)navigator.vibrate?.(win?22:[40,55,60])
+renderAnswer(i);saveRound();updateHome()
+}
+function renderAnswer(i){
+let right=choices.indexOf(cards[pos][1]),win=i===right
 Array.from(answers.children).forEach((b,j)=>{
 b.className=(choices[j].length>9?'long ':'')+' '+(j===right?'good':j===i?'bad':'dim')
 if(j===right||j===i)b.firstChild.textContent=j===right?'✓':'×'
@@ -289,23 +374,27 @@ action.textContent=pos+1===cards.length?'See results →':'Next →'
 action.onclick=()=>{
 if(!done){
 hinted=true;promptText(reading())
-action.textContent='Starts with '+cards[pos][1][0]+'…';return}
-if(pos+1<cards.length){pos++;draw();return}
+action.textContent='Starts with '+cards[pos][1][0]+'…';saveRound();updateHome();return}
+if(pos+1<cards.length){pos++;draw();saveRound();updateHome();return}
+complete=true;saveRound();updateHome();showResults(true)
+}
+function showResults(playSound){
 score.textContent=(review?'Review':names[state.path])+' · '+(cards.length-missed.length)+' / '+cards.length+' correct'
 results.innerHTML=cards.map(([k,m,r],i)=>'<div class="row"><span>'+(missed.includes(cards[i])?'×':'✓')+' '+k+' '+m+'</span>'+r+'</div>').join('')
 again.textContent=missed.length?'Practice missed kanji →':pool().every(learned)?'Choose next level →':'Next round →'
 summary.showModal()
-if(state.sfx)[523,659,784,1046].forEach((f,j)=>tone(f,.45,j*.115))
+if(playSound&&state.sfx)[523,659,784,1046].forEach((f,j)=>tone(f,.45,j*.115))
 }
 again.onclick=()=>{summary.close()
 if(missed.length)start(missed)
 else{start();if(pool().every(learned))openLevels()}}
 document.onkeydown=e=>{
-if(document.querySelector('dialog[open]')||e.repeat)return
+if(quizEl.hidden||document.querySelector('dialog[open]')||e.repeat)return
 if(/^[1-4]$/.test(e.key))answers.children[e.key-1].click()
 if(done&&e.key==='Enter'){e.preventDefault();action.click()}
 }
-start()
+if(!restoreRound())start()
+showHome()
 </script></html>
 <!--Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
