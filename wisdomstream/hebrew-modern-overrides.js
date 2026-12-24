@@ -390,6 +390,111 @@
     "source": "Ecclesiastes 7:13–15",
     "text": "Look at the work of God: who can straighten what God has bent?\nIn a good day, enjoy the good; on a difficult day, consider this: God made the one alongside the other so that people cannot know anything of what will follow.\nI have seen everything in the days of my fleeting life: righteous people perish despite their righteousness, and wicked people prolong their lives despite their wickedness.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a759703ea9cd5c8851": {
+    "source": "Psalms 89:25–28",
+    "text": "My emunah (faithfulness) and my chesed (steadfast love) will be with him; in my name his horn (symbol of strength) will be lifted high.\nI will set his hand upon the sea and his right hand upon the rivers.\nHe will call to me, “You are my Parent (avi, father), my God, the rock of my deliverance.”\nI, too, will make him my firstborn, highest among the rulers of the earth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a80193a6a62859c514": {
+    "source": "Psalms 102:13–16",
+    "text": "But You, Eternal One, remain enthroned forever; the memory of You endures from generation to generation.\nYou will rise and show rachamim (compassion) for Zion, for it is time to show her grace. The appointed time has come.\nFor Your servants cherish her stones and feel tenderness for her dust.\nThe nations will stand in awe of the name of the Eternal, and all the rulers of the earth in awe of Your kavod (glory).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-08d3f30bb69c9b3c83": {
+    "source": "Psalms 89:49–52",
+    "text": "Who can live and never see death? Who can rescue their nefesh (living self) from the hand of sheol (realm of the dead)? Selah.\nWhere is Your former chesed (steadfast love), Adonai (Divine Sovereign), which You swore to David in Your emunah (faithfulness)?\nRemember, Adonai, the insults directed at Your servants, how I carry in my heart the scorn of so many peoples,\nthe taunts of Your enemies, Eternal One, who have mocked the footsteps of Your anointed one.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0d16eb928fab10ea82": {
+    "source": "Psalms 102:25–28",
+    "text": "I say, my God, do not take me away halfway through my days. Your years continue from generation to generation.\nLong ago You laid the foundations of the earth; the heavens are the work of Your hands.\nThey will perish, but You will remain. All of them will wear out like clothes; like a garment You will change them, and they will pass away.\nBut You remain the same, and Your years will never end.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-157b94d23e33c03ed9": {
+    "source": "Psalms 102:21–24",
+    "text": "to hear the groan of the prisoner and to set free those who were condemned to die,\nso that in Zion people might tell of the Eternal's name and of the Divine's praise in Jerusalem,\nwhen peoples gather together, and kingdoms, to serve the Eternal.\nGod weakened my strength along the way and shortened my days.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2b537fd46391ec8491": {
+    "source": "Psalms 102:29",
+    "text": "The children of Your servants will dwell securely, and their descendants will be established in Your presence.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2ee886964475f6d226": {
+    "source": "Psalms 102:9–12",
+    "text": "All day my enemies taunt me; those who mock me use my name as a curse.\nFor I have eaten ashes like bread and mixed my drink with tears,\nbecause of Your fury and anger: You lifted me up and threw me aside.\nMy days are like a lengthening shadow, and I wither like grass.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-34283b06cea18608b0": {
+    "source": "Psalms 89:41–44",
+    "text": "You have torn down all his walls and reduced his fortresses to ruins.\nEveryone who passes by has plundered him; he has become a disgrace to his neighbors.\nYou have raised the right hand of his adversaries; You have made all his enemies rejoice.\nYou have turned back the edge of his sword and have not sustained him in battle.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3af900fe0069d8e8ac": {
+    "source": "Psalms 102:17–20",
+    "text": "For the Eternal has rebuilt Zion and has appeared in kavod (glory).\nGod turned toward the prayer of the destitute and did not dismiss their prayer.\nMay this be written for a later generation, and a people yet to be created will praise Yah.\nFor the Eternal looked down from the heights of holiness, gazing from the heavens to the earth,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5df59e0eafb13ebf66": {
+    "source": "Psalms 102:5–8",
+    "text": "My heart is struck down and withered like grass, for I forget to eat my bread.\nFrom the sound of my groaning, my bones cling to my flesh.\nI am like a desert bird (qa'at), like an owl among ruins.\nI lie awake; I am like a solitary bird on a rooftop.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-81a2f18f22292d9d3f": {
+    "source": "Psalms 102:1–4",
+    "text": "A tefillah (prayer) of one who is suffering, when overwhelmed and pouring out their complaint before the Eternal.\nEternal One, hear my prayer; let my cry for help reach You.\nDo not hide Your presence from me on the day of my distress. Turn Your ear to me; on the day I call, answer me quickly.\nFor my days vanish like smoke, and my bones are scorched as if in a fire.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-822f6c2408e853f297": {
+    "source": "Psalms 89:33–36",
+    "text": "I will confront their rebellion with a rod and their wrongdoing with blows.\nYet I will not withdraw my chesed (steadfast love) from him or betray my emunah (faithfulness).\nI will not violate my brit (covenant) or change what has come from my lips.\nOnce and for all, I have sworn by my holiness; I will not lie to David.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-87a5c76d8e19a80f35": {
+    "source": "Psalms 89:9–12",
+    "text": "Eternal One, God of heavenly hosts, who is like You? Mighty Yah, Your emunah (faithfulness) surrounds You.\nYou rule the rising sea. When its waves surge, You calm them.\nYou crushed Rahav (the mythic sea monster) like a slain body; with Your strong arm You scattered Your enemies.\nThe heavens are Yours, and the earth is Yours. You established the world and all that fills it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9aa1b1e6d75c346ac7": {
+    "source": "Psalms 89:1–4",
+    "text": "A maskil (reflective song) of Ethan the Ezrahite.\nI will sing forever of the Eternal's acts of chesed (steadfast love); with my mouth I will make Your emunah (faithfulness) known from generation to generation.\nFor I have said that the world is built through chesed: in the heavens You establish Your emunah.\nI have made a brit (covenant) with my chosen one. I have sworn an oath to David, my servant.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a4d5798921db88fc4d": {
+    "source": "Psalms 89:21–24",
+    "text": "I have found David, my servant; with my holy oil I have anointed him.\nMy hand will remain firmly with him; my arm will strengthen him.\nNo enemy will outwit him, nor will a wrongdoer oppress him.\nI will crush his adversaries before him and strike those who hate him.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a614081b1a0bec83b2": {
+    "source": "Psalms 89:5–8",
+    "text": "I will establish your descendants forever and build your throne for generation after generation. Selah.\nThe heavens thank You for Your wonders, Eternal One, and for Your faithfulness in the assembly of holy beings.\nFor who in the sky can be compared with the Eternal? Who among the heavenly beings resembles the Eternal?\nGod inspires great awe in the council of the holy ones, and reverence among all who surround the Divine.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bf2ef84f0d6a519fec": {
+    "source": "Psalms 89:37–40",
+    "text": "His descendants will endure forever, and his throne will be like the sun before me.\nIt will be established forever like the moon, a faithful witness in the sky. Selah.\nBut You have rejected and cast aside Your anointed one; You have grown angry with him.\nYou have repudiated the brit (covenant) with Your servant; You have profaned his crown in the dust.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ca0c40500b3fb23003": {
+    "source": "Psalms 89:45–48",
+    "text": "You have put an end to his splendor and cast his throne to the earth.\nYou have cut short the days of his youth and covered him with shame. Selah.\nHow long, Eternal One? Will You hide forever? Will Your anger burn like fire?\nRemember how fleeting my life is. For what emptiness have You created all human beings?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e82c3872d2e694098c": {
+    "source": "Psalms 89:13–16",
+    "text": "You created north and south; Tabor and Hermon sing for joy in Your name.\nYours is an arm of gevurah (strength); Your hand is strong, Your right hand raised high.\nTzedek (righteousness) and justice are the foundation of Your throne; chesed (steadfast love) and truth go before You.\nHappy are the people who know the teruah (joyful shofar call); Eternal One, they walk in the light of Your presence.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ec48320824b0b689b9": {
+    "source": "Psalms 89:17–20",
+    "text": "In Your name they rejoice all day, and through Your righteousness they are lifted up.\nFor You are the splendor of their strength, and by Your favor our horn (symbol of strength) rises.\nFor our shield belongs to the Eternal, and our king to the Holy One of Israel.\nThen You spoke in a vision to Your faithful ones: I have placed help upon a mighty one; I have raised up a young man from among the people.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f26cd3a25e8cab5401": {
+    "source": "Psalms 89:29–32",
+    "text": "I will maintain my chesed (steadfast love) for him forever, and my brit (covenant) with him will remain faithful.\nI will establish his descendants forever, his throne as enduring as the heavens.\nIf his descendants abandon my Torah (teaching) and do not walk according to my judgments,\nif they profane my statutes and do not keep my mitzvot (commandments),",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
