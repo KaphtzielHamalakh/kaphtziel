@@ -197,6 +197,22 @@ input[type=checkbox]:checked:before{left:21px}
 .sample .attribution{font-size:11px;font-weight:600;color:#6a6272;margin-top:4px}
 .question .feedback .sample{border-color:#95b8a355;padding:10px 0 0;margin-top:10px}.sample ruby{ruby-position:over}.sample rt{font-size:10px}
 .sample [lang=ja]{font-weight:500;line-height:1.9}.sample .listen{flex-shrink:0}
+
+/* Expandable exploration controls fit the existing safe area and mobile HUD. */
+#expedition-hud{position:absolute;left:var(--left,var(--pad));top:calc(var(--top,var(--pad)) + 158px);display:flex;flex-direction:column;align-items:flex-start;gap:5px;z-index:3;pointer-events:none}
+#expedition-hud button{pointer-events:auto;min-height:42px;padding:9px 12px;border-radius:15px;font-size:13px;font-weight:900;box-shadow:0 3px 9px #26353847;border:1.5px solid white}
+#expedition-hud #explore-launch{background:#246c62;color:#fff}#expedition-hud #explore-indicator{background:#fffbeb;color:#32485a;font-size:11px;min-height:32px}#expedition-hud #explore-log{background:#fff7e8;color:#253e41;min-height:34px}
+#expedition-hud [hidden],.explore-pin[hidden]{display:none!important}
+.explore-pin{color:#244f49;background:#fff9e9;--theme:#f3ae56;padding:8px 13px;font-size:13px;border:2px solid #fff;max-width:200px;white-space:normal;text-align:center}
+.lore-map{max-width:320px;margin:10px auto}.lore-map svg{width:100%;display:block}.lore-story{background:#fff8e8;padding:14px 16px;border:1px solid #e5cf9e;border-radius:17px;margin:15px 0}.lore-story p{margin:0;line-height:1.57}.lore-japanese{font-size:22px;color:#805849;font-weight:800}.lore-stones{display:flex;gap:8px;margin:10px 0}.lore-stones span{font-size:29px;line-height:54px;text-align:center;width:54px;background:#efe9d3;border-radius:12px;color:#8f8579;border:2px solid #d1c4ac}.lore-stones span.found{background:#fef0a9;color:#704c21;border-color:#d29e43}.lore-entry{justify-content:space-between;min-height:48px}.lore-entry:disabled{opacity:.65}.lore-entry small{font-size:12px}.lore-complete{color:#1a6b52;font-weight:800}
+@media(max-width:740px),(max-height:540px){#expedition-hud{top:calc(var(--top,var(--pad)) + 111px);gap:4px}#expedition-hud button{min-height:38px;font-size:12px;padding:7px 9px}#expedition-hud #explore-indicator{font-size:10px;min-height:29px}#expedition-hud #explore-log{min-height:30px}}
+@media(max-height:540px) and (orientation:landscape){#expedition-hud{top:calc(var(--top,var(--pad)) + 107px);flex-direction:row;flex-wrap:wrap;max-width:45vw}#expedition-hud #explore-indicator,#expedition-hud #explore-log{font-size:10px}}
+
+
+.lore-reading{border-left:3px solid #c6904c;padding:8px 13px;margin:10px 0;background:#fffdf4;border-radius:7px}.lore-reading p{font-size:18px;font-weight:700;margin:0 0 3px}.lore-reading small{color:#695d51;font-size:13px}
+
+#content .lore-map svg{display:block;width:100%;height:auto;max-width:264px;margin:0 auto;stroke:none;fill:initial;overflow:visible}#content .lore-map{width:100%;max-width:264px;margin:10px auto} @media(max-height:620px){#content .lore-map{max-width:210px}}
+
 </style>
 </head>
 <body>
@@ -205,6 +221,7 @@ input[type=checkbox]:checked:before{left:21px}
 <div id="vignette"></div><div id="pins"></div>
 <button id="location" aria-label="Change world"><span class="avatar"><img src="./assets/art-e7d825a23c.png" alt=""></span><span class="loccopy"><strong id="place"></strong><span id="locjp"></span></span><svg class="chevrondown" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <button id="goal" aria-label="Daily goal and review"><span class="row"><svg class="target" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Daily goal <b id="count"></b></span><span class="track"><i id="bar"></i></span></button>
+<div id="expedition-hud"><button id="explore-launch" aria-label="Explore the world">🧭 Explore the world</button><button id="explore-indicator" hidden></button><button id="explore-log" hidden aria-label="Trail journal">Trail journal</button></div>
 <section id="status">
 <button id="points" aria-label="XP and study streak"><span><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><b id="xp"></b></span><i class="divider"></i><span><svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg><b id="streak"></b></span></button>
 <button class="circle" aria-label="Mute audio" title="Mute audio" id="sound"><svg class="volume2" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg></button>
@@ -225,7 +242,7 @@ input[type=checkbox]:checked:before{left:21px}
 <script src="./assets/world-4.js"></script>
 <script src="./assets/world-5.js"></script>
 <script src="./assets/grammar-templates.js"></script>
-<script src="./assets/game.js?v=1.2"></script>
+<script src="./assets/game.js?v=20261224-folklore"></script>
 <!--
 The MIT License
 
@@ -391,3 +408,4 @@ SOFTWARE.
 
 -->
 </body></html>
+

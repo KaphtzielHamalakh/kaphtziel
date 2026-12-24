@@ -752,6 +752,7 @@ function prizes(){
  }
 }
 function landscape(){
+ if(exploreActive){exploreLandscape();return}
  leaves=foliageMat();assignLayout();if(wi===0){ground();
  for(let a of [-1,1]){
   let s=a===1?2:0;
@@ -807,7 +808,7 @@ function buildWorld(){
  if(wi>=2)sun.position.set(-15,13,-3);else sun.position.set(-10,18,5);
  scene.fog=new T.FogExp2(theme.fog,wi===3?.029:.021);
  renderer.shadowMap.needsUpdate=true;
- setSky();landscape();resetPosition();
+ setSky();exploreMarkerEls.forEach(e=>e.remove());exploreMarkerEls=[];landscape();resetPosition();if(exploreActive)restoreExplorePosition();exploreRefreshControls();
 }
 function resetPosition(){Object.assign(player,{x:0,z:.4,y:0,jump:0,angle:Math.PI,steps:0});yaw=0;pitch=.176;zoom=1;nav=null;near=-1;keys={};stick.x=stick.y=0;home=false}
 function setSky(){
@@ -822,11 +823,13 @@ function resize(){
 const between=(a,b)=>Math.atan2(sin(b-a),cos(b-a));
 // A safe crossing on the main path keeps automatic routes clear of buildings.
 function walkable(x,z){
+ if(exploreActive)return exploreWalkable(x,z)?{x,z}:resolveExplorePoint(player,x,z);
  if(network)return safePoint(x,z);
  let zz=clamp(z,-11.78,4.8),edge=zz< -5.28?1.96:6.54;
  return {x:clamp(x,-edge,edge),z:zz}
 }
 function routeTo(x,z,k){
+ if(exploreActive)return exploreRoute(x,z,k);
  if(network)return navigate(x,z,k);
  let goal={...walkable(x,z),k},p=player,way=[];
  if(p.z< -5.15&&abs(goal.x)>1.71)way.push({x:0,z:-3.4});
@@ -846,13 +849,13 @@ function walk(dt,t){
   vx=nav.x-p.x;vz=nav.z-p.z;
   if(hypot(vx,vz)<(nav.k!=null?.95:.19)){
    let go=nav.k;nav=nav.next||null;vx=vz=0;
-   if(go!=null)startLesson(go)
+   if(go!=null){if(exploreActive)openExploreObject(go);else startLesson(go)}
   }
  }
  let len=hypot(vx,vz);walking=len>.036;
  if(walking){
   let speed=nav?min(1,5.85*dt/len):(keys.shift?5.85:4.24)*dt/max(len,1);
-  if(network)Object.assign(p,safePoint(p.x+vx*speed,p.z+vz*speed));else{
+  if(exploreActive)Object.assign(p,resolveExplorePoint(p,p.x+vx*speed,p.z+vz*speed));else if(network)Object.assign(p,safePoint(p.x+vx*speed,p.z+vz*speed));else{
   let nextX=clamp(p.x+vx*speed,-6.54,6.54),nextZ=clamp(p.z+vz*speed,-11.78,4.8);
   if(abs(nextX)>1.96&&nextZ< -5.28){
    if(p.z< -5.28)nextX=1.96*Math.sign(nextX);else nextZ=-5.28;
@@ -879,10 +882,10 @@ function walk(dt,t){
  let r=(aspect()>.99?7.56:8.45)*zoom;
  cam.position.set(p.x+sin(yaw)*r,3.51*zoom,p.z+cos(yaw)*r);cam.rotation.set(-pitch,yaw,0,'YXZ');cam.updateMatrixWorld();
  // Slice away walls and foliage only when they stand between the traveler and the camera.
- let cut=.11;
+ let cut=exploreActive?explorationCameraCut(r,p):.11;
  for(let i=.83;i>.02;i-=.04){
    let x=p.x+sin(yaw)*r*i,z=p.z+cos(yaw)*r*i;
-   if(network ? closestTrail(x,z).d>network.width+1.31 : (abs(x)>3.52&&z< -5.53&&z> -11.55)||(abs(x)>6.6&&z<3.1)||z>8.68||z< -14.3){
+   if(exploreActive ? false : network ? closestTrail(x,z).d>network.width+1.31 : (abs(x)>3.52&&z< -5.53&&z> -11.55)||(abs(x)>6.6&&z<3.1)||z>8.68||z< -14.3){
     cut=r*(1.01-i)+.38;break;
    }
  }
@@ -891,7 +894,7 @@ function walk(dt,t){
  const v=innerHeight,h=innerWidth;
  let sky=$('sky');let sh=Math.max(v*.717,h/(wi?3.94:2.69));
  sky.style.height=sh+'px';sky.style.top=Math.round(Math.min(0,v*(.25-.94*pitch)-sh*(wi===4?.14:.385)))+'px';sky.style.backgroundPositionX='calc(50% + '+Math.round(yaw*sh*1.06-p.x*2+(wi===0?-.19*sh:wi===4?.405*sh:0))+'px)';
- updatePins();
+ if(exploreActive)updateExploreUI();else updatePins();
 }
 function tick(t0){
  requestAnimationFrame(tick);
@@ -908,6 +911,549 @@ function tick(t0){
 }
 let last=0;
 
+// Original retellings inspired by public-domain collections. Reference editions: Yei Theodora Ozaki, Japanese Fairy Tales (1903), https://www.gutenberg.org/ebooks/4018 ; Lafcadio Hearn, Kwaidan (1904), https://www.gutenberg.org/ebooks/1210 . No quotations, modern art, audio or protected adaptations.
+const FOLKLORE_WORLDS=[
+  {
+    "name": "Sakura Countryside",
+    "jp": "桜の野",
+    "description": "Peach orchards, village farms, a sparrow grove and the white hare’s spring.",
+    "accent": "#d95575",
+    "ground": "#b1c778",
+    "characters": [
+      [
+        "momotaro",
+        "Momotarō",
+        "桃太郎",
+        "Peach Orchard",
+        "#e55b45",
+        "boy",
+        "川子友",
+        "An elderly couple found me inside a huge peach that floated down the river. When ogres troubled my village, I left home with millet dumplings. A dog, a monkey and a pheasant joined me after I shared my food. Together we overcame the ogres and brought treasure home.",
+        "Find three stones about the river, a child and friendship.",
+        "ozaki",
+        "Momotaro, or the Story of the Son of a Peach"
+      ],
+      [
+        "hanasaka",
+        "Hanasaka Jiisan",
+        "花咲か爺さん",
+        "Blossom Shrine",
+        "#79a25d",
+        "elder",
+        "木日山",
+        "My wife and I loved our little dog. It led us to buried treasure, but a spiteful neighbor tried to imitate us and failed. After our dog died, its spirit showed me how to make bare trees bloom again. I scattered ashes over the branches, and flowers opened.",
+        "Follow the grove and find the stones for tree, sun/day and mountain.",
+        "ozaki",
+        "The Story of the Old Man Who Made Withered Trees to Flower"
+      ],
+      [
+        "sparrow",
+        "The Sparrow",
+        "舌切り雀",
+        "Sparrow Grove",
+        "#9c724b",
+        "bird",
+        "小休食",
+        "A gentle old man became my friend. His wife was unkind to me, so I flew away into the hills. When he came searching, my family welcomed him. We offered him two baskets, and he chose the smallest. His kindness brought him gifts; greed brought only trouble.",
+        "Find the stones for small, rest and eat among the sparrow’s home.",
+        "ozaki",
+        "The Tongue-Cut Sparrow"
+      ],
+      [
+        "hare",
+        "White Hare of Inaba",
+        "因幡の白兎",
+        "Hare’s Spring",
+        "#e9e6d5",
+        "hare",
+        "水白人",
+        "I wanted to cross the sea, so I tricked the crocodiles into lining up. They punished me when they learned the truth. A kind traveler helped me wash in fresh water and rest on soft cattail pollen. I was grateful and foretold a happy future for him.",
+        "Find water, white and person, then return to the spring.",
+        "ozaki",
+        "The White Hare and the Crocodiles"
+      ]
+    ]
+  },
+  {
+    "name": "Bamboo Riverlands",
+    "jp": "竹の川辺",
+    "description": "A shining bamboo grove, fisher boats, a mirror garden and the river shrine.",
+    "accent": "#329e80",
+    "ground": "#8ec6a0",
+    "characters": [
+      [
+        "kaguya",
+        "Princess Kaguya",
+        "かぐや姫",
+        "Moon Bamboo Grove",
+        "#d3b1ec",
+        "princess",
+        "明家帰",
+        "A bamboo cutter found me inside a shining stalk and raised me in his home. Many suitors arrived, but my true home lay beyond the earth. One moonlit night a celestial procession took me back to the moon, and I left my earthly family with sorrow.",
+        "Find brightness, home and return.",
+        "ozaki",
+        "The Bamboo-Cutter and the Moon-Child"
+      ],
+      [
+        "urashima",
+        "Urashima Tarō",
+        "浦島太郎",
+        "Turtle Shore",
+        "#447cb6",
+        "fisher",
+        "海旅界",
+        "I rescued a turtle and visited a beautiful palace beneath the sea. Its princess gave me a welcome fit for a guest of honor. When I longed for home, she gave me a box and warned me never to open it. On my return, I discovered generations had passed. Lost time caught up with me when I opened the box.",
+        "Find sea, journey and world.",
+        "ozaki",
+        "The Story of Urashima Taro, the Fisher Lad"
+      ],
+      [
+        "mirror",
+        "The Daughter of Matsuyama",
+        "松山の鏡",
+        "Mirror Garden",
+        "#c27692",
+        "girl",
+        "親思心",
+        "Before she died, my mother gave me a mirror. I looked into it whenever I missed her and imagined I could see her face. Someone misunderstood my secret ritual, but my father discovered its meaning. The mirror gave me a place to remember her.",
+        "Find parent, thought and heart.",
+        "ozaki",
+        "The Mirror of Matsuyama"
+      ],
+      [
+        "fisher",
+        "The Skillful Fisher",
+        "海幸彦",
+        "River Shrine",
+        "#b98e4f",
+        "fisher",
+        "魚力物",
+        "My brother and I exchanged our hunting and fishing tools for a day. He lost my precious fishhook. As he searched for it, his journey took him to the sea king’s palace, where he found help. Our rivalry taught us that borrowed things carry responsibilities.",
+        "Find fish, strength and thing.",
+        "ozaki",
+        "The Happy Hunter and the Skillful Fisher"
+      ]
+    ]
+  },
+  {
+    "name": "Maple Mountain Road",
+    "jp": "紅葉の山道",
+    "description": "Autumn forest, a rice storehouse, mountain dojo and hidden animal clearing.",
+    "accent": "#b94c44",
+    "ground": "#d4a264",
+    "characters": [
+      [
+        "hidesato",
+        "Fujiwara no Hidesato",
+        "藤原秀郷",
+        "Rice Storehouse",
+        "#944a32",
+        "warrior",
+        "米戦勝",
+        "On a bridge I met a great serpent that revealed itself as the Dragon King. He asked for help against an enormous centipede threatening his palace. With courage and cleverness I succeeded, and the grateful king gave me wonderful gifts, including a bag of rice that never emptied.",
+        "Find rice, battle and victory.",
+        "ozaki",
+        "My Lord Bag of Rice"
+      ],
+      [
+        "kintaro",
+        "Kintarō",
+        "金太郎",
+        "Mountain Dojo",
+        "#e55b39",
+        "boy",
+        "成活伝",
+        "I grew up among the animals of a mountain forest. My strength was unusual, but my childhood was also full of play. A warrior discovered me and brought me into the human world, where I became a retainer. Children have been hearing about my mountain adventures for generations.",
+        "Find growth, activity and transmission.",
+        "ozaki",
+        "The Adventures of Kintaro, the Golden Boy"
+      ],
+      [
+        "badger",
+        "The Badger",
+        "狸",
+        "Animal Clearing",
+        "#92735d",
+        "tanuki",
+        "化選対",
+        "I am the troublesome badger of an old folktale. A clever hare used tricks and disguises to bring me to account after I harmed a farmer’s family. Storytellers tell my ending in different ways. Even cleverness can become cruel when we forget how others feel.",
+        "Find transformation, choice and opposition.",
+        "ozaki",
+        "The Farmer and the Badger"
+      ],
+      [
+        "yamato",
+        "Prince Yamato Takeru",
+        "日本武尊",
+        "Maple Sacred Gate",
+        "#b49ad9",
+        "warrior",
+        "神約守",
+        "I traveled through the land on a long and dangerous journey. At Ise, a wise woman entrusted me with a sacred sword and a small bag, and these gifts helped me escape a fire in the grasslands. My adventures became legends.",
+        "Find deity, promise and protection.",
+        "ozaki",
+        "The Story of Prince Yamato Take"
+      ]
+    ]
+  },
+  {
+    "name": "Snowfall Highland",
+    "jp": "雪の高原",
+    "description": "Winter woods, mountain lodges, a sacred cherry tree and a snowy lantern road.",
+    "accent": "#6996be",
+    "ground": "#d8edf8",
+    "characters": [
+      [
+        "yuki",
+        "Yuki-onna",
+        "雪女",
+        "Snow Spirit Forest",
+        "#e4f9ff",
+        "spirit",
+        "氷凍温",
+        "On a freezing night I appeared before two woodcutters sheltering from a storm. I spared the younger man when he promised never to reveal what he saw. Years later, he told his wife the secret. I was that same snow woman. When he broke his promise, I vanished into the winter night.",
+        "Find ice, freeze and warmth.",
+        "hearn",
+        "Yuki-Onna"
+      ],
+      [
+        "sakura",
+        "The Cherry Tree Keeper",
+        "十六桜",
+        "Winter Cherry Shrine",
+        "#eb9bad",
+        "elder",
+        "祈承季",
+        "A samurai cared for a cherry tree for many years. When it died, he offered his own life so its spirit could live on. The legend says the tree bloomed each year on the sixteenth day of the first month, even in the cold.",
+        "Find prayer, receiving/inheriting and season.",
+        "hearn",
+        "Jiu-Roku-Zakura"
+      ],
+      [
+        "longlife",
+        "The Immortality Seeker",
+        "不老長寿の旅人",
+        "Highland Lodge",
+        "#a49bc9",
+        "elder",
+        "寿永極",
+        "I feared death so much that I set out to find a land where people lived forever. When I arrived, I discovered something unexpected: endless life could become a burden. I had to reconsider what made a mortal life precious.",
+        "Find longevity, eternity and limit/extreme.",
+        "ozaki",
+        "The Story of the Man Who Did Not Wish to Die"
+      ],
+      [
+        "otei",
+        "O-Tei",
+        "お貞",
+        "Lantern Road",
+        "#b58ca5",
+        "girl",
+        "恋再境",
+        "My beloved and I were promised to one another before I grew ill. I asked him to trust that we might meet again. Years after my death, a young woman spoke words that recalled our old promise. The tale remembers a love that reaches across the boundary between lives.",
+        "Find love, again and boundary.",
+        "hearn",
+        "The Story of O-Tei"
+      ]
+    ]
+  },
+  {
+    "name": "Moonlit Castle Province",
+    "jp": "月夜の城下",
+    "description": "A lantern castle town, misty willow grove, spirit temple and a dream palace.",
+    "accent": "#8e79c5",
+    "ground": "#72929f",
+    "characters": [
+      [
+        "hoichi",
+        "Hōichi",
+        "芳一",
+        "Spirit Temple",
+        "#ad9372",
+        "monk",
+        "霊魂護",
+        "I was a blind storyteller, known for reciting the history of the Heike. One night a mysterious court summoned me to perform. I did not know my listeners were spirits. Temple priests tried to protect me by writing sacred characters on my body. Words have a strange power.",
+        "Find spirit, soul and protection.",
+        "hearn",
+        "The Story of Mimi-Nashi-Hoichi"
+      ],
+      [
+        "mujina",
+        "The Faceless Stranger",
+        "むじな",
+        "Lantern Alley",
+        "#756c83",
+        "spirit",
+        "怪幻影",
+        "A merchant saw me weeping beside a road at night. When I turned, he saw that my face had no features. He ran to a vendor for help, but there he encountered another apparition. Familiar streets can hold mysteries when darkness falls.",
+        "Find mystery, illusion and shadow.",
+        "hearn",
+        "Mujina"
+      ],
+      [
+        "aoyagi",
+        "Aoyagi",
+        "青柳",
+        "Willow Grove",
+        "#71ad92",
+        "princess",
+        "柳霧離",
+        "A young samurai found shelter in the mountain house where I lived. We fell in love and lived happily together, until I felt a dreadful pain and disappeared. He learned that my life had been bound to an old willow tree. In my story, love and the natural world belong together.",
+        "Find willow, mist and separation.",
+        "hearn",
+        "The Story of Aoyagi"
+      ],
+      [
+        "akinosuke",
+        "Akinosuke",
+        "秋之助",
+        "Dream Palace",
+        "#d9b95f",
+        "warrior",
+        "宮幽秘",
+        "While I dozed under a tree, messengers carried me to a magnificent palace. I lived through a lifetime of joys and losses as a governor in a distant land. Yet when I woke, I discovered a tiny world below me. Perhaps there are other realms within our own.",
+        "Find palace, hidden spirit and secrecy.",
+        "hearn",
+        "The Dream of Akinosuke"
+      ]
+    ]
+  }
+];
+const FOLKLORE_SOURCES={ozaki:{name:'Yei Theodora Ozaki · Japanese Fairy Tales (1903)',url:'https://www.gutenberg.org/ebooks/4018'},hearn:{name:'Lafcadio Hearn · Kwaidan (1904)',url:'https://www.gutenberg.org/ebooks/1210'}};
+
+
+const FOLKLORE_LINES={"momotaro": ["川に大きな桃が流れてきました。", "A large peach floated down the river."], "hanasaka": ["木に花が咲きました。", "Flowers bloomed on the tree."], "sparrow": ["小さいかごをもらいました。", "He received the small basket."], "hare": ["白いうさぎは水を探しました。", "The white hare looked for water."], "kaguya": ["かぐや姫は月へ帰りました。", "Princess Kaguya returned to the moon."], "urashima": ["海の底に不思議な世界がありました。", "There was a mysterious world beneath the sea."], "mirror": ["母のことを思い出しました。", "She remembered her mother."], "fisher": ["借りた物を大切にしましょう。", "Let’s take care of things we borrow."], "hidesato": ["米がなくならない袋をもらったそうです。", "It is said that he received a bag that never ran out of rice."], "kintaro": ["山で動物たちと暮らしながら成長しました。", "He grew up living with the animals in the mountains."], "badger": ["だれかを傷つける選択には気をつけよう。", "Be careful about choices that hurt someone."], "yamato": ["神聖な贈り物が旅人を守りました。", "A sacred gift protected the traveler."], "yuki": ["凍る夜に交わした約束が運命を変えた。", "A promise made on a freezing night changed his fate."], "sakura": ["季節が巡るたび、その祈りが花に宿る。", "Every season, that prayer lives in the blossoms."], "longlife": ["永遠の命を求める旅は、生きる意味を問い直すことになった。", "The search for eternal life led him to reconsider the meaning of living."], "otei": ["二人は生と死の境を越えて再び出会った。", "The two met again across the boundary of life and death."], "hoichi": ["文字には魂を護る力があると信じられていた。", "It was believed that written characters had the power to protect a soul."], "mujina": ["闇に潜む怪異は、幻なのか現実なのか。", "Is the strange apparition lurking in darkness an illusion, or reality?"], "aoyagi": ["柳の命が絶えると、愛する者との別離が訪れた。", "When the willow’s life ended, separation from her beloved followed."], "akinosuke": ["夢の宮殿には、人知れぬ世界の秘密が隠されていた。", "A secret of an unknown world was concealed within the dream palace."]};
+
+// Expansive 3-D folklore regions. Original code; all previous docks, lessons, study IDs and sound assets retained.
+let exploreActive=false,exploreObjects=[],exploreObstacles=[],exploreCameraObstacles=[],exploreMarkerEls=[],exploreSaveAt=0,exploreLastPos=null;
+const exploreCenters=[[-15,-15],[15,-15],[-15,11],[15,11]];
+const exploreLimits={min:-24,max:24};
+const exploreEscape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function loreSlots(i=wi){
+ const m=FOLKLORE_WORLDS[i];let objects=[{id:'dock',kind:'exit',name:'Study dock',x:0,z:22}];
+ m.characters.forEach((row,j)=>{
+  const [x,z]=exploreCenters[j],npc={id:row[0],kind:'story',name:row[1],x,z,row,index:j};
+  objects.push(npc);
+  const offsets=j%2===0?[[-5,5],[5,-1],[7,5]]:[[5,5],[-5,-1],[-7,5]];
+  [...row[6]].forEach((kanji,k)=>objects.push({kind:'kanji',id:row[0]+'-'+k,name:kanji,kanji,x:x+offsets[k][0],z:z+offsets[k][1],story:row[0]}));
+ });
+ return objects
+}
+const emptyFolklore=()=>({active:false,heard:{},found:{},completed:{},positions:{}});
+const loreKey=(i,id)=>i+':'+id;
+function validExploreSave(v){
+ if(!v||typeof v!=='object'||Array.isArray(v)||typeof v.active!=='boolean')return false;
+ for(let prop of ['heard','found','completed','positions'])if(!v[prop]||typeof v[prop]!=='object'||Array.isArray(v[prop]))return false;
+ const ids={heard:new Set(),found:new Set(),completed:new Set()};
+ for(let i=0;i<5;i++)for(let o of loreSlots(i)){if(o.kind==='story'){ids.heard.add(loreKey(i,o.id));ids.completed.add(loreKey(i,o.id))}else if(o.kind==='kanji')ids.found.add(loreKey(i,o.id))}
+ for(let k of Object.keys(ids))for(let [id,b] of Object.entries(v[k]))if(!ids[k].has(id)||typeof b!=='boolean')return false;
+ for(let [k,p] of Object.entries(v.positions))if(!/^[0-4]$/.test(k)||!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)||Math.abs(p.x)>24||Math.abs(p.z)>24)return false;
+ return true
+}
+function initExploreState(){if(!validExploreSave(state.folklore))state.folklore=emptyFolklore();exploreActive=state.folklore.active}
+function exploreCounts(i=wi){const o=loreSlots(i);return {found:o.filter(x=>x.kind==='kanji'&&state.folklore.found[loreKey(i,x.id)]).length,heard:o.filter(x=>x.kind==='story'&&state.folklore.heard[loreKey(i,x.id)]).length,done:o.filter(x=>x.kind==='story'&&state.folklore.completed[loreKey(i,x.id)]).length}}
+function rememberExplore(){
+ if(!exploreActive||!player||!Number.isFinite(player.x)||!Number.isFinite(player.z))return;
+ state.folklore.positions[wi]={x:Math.round(player.x*10)/10,z:Math.round(player.z*10)/10};save();
+}
+function switchExploration(active){
+ if(exploreActive)rememberExplore();exploreActive=!!active;state.folklore.active=exploreActive;save();
+ if(panel.open)closePanel();nav=null;near=-1;resetTouch();$('act').hidden=true;
+ if(!unavailable){$('fade').style.opacity='1';try{buildWorld();hud()}catch(e){console.error(e);gfxFallback(e)}finally{$('fade').style.opacity='0'}}else{hud();if(exploreActive)loreJournal()}
+}
+function exploreRefreshControls(){
+ const counts=exploreCounts();const launch=$('explore-launch'),journal=$('explore-log'),info=$('explore-indicator');
+ if(!launch)return;
+ launch.innerHTML=exploreActive?'← Study dock':'🧭 Explore the world';
+ launch.setAttribute('aria-label',exploreActive?'Return to study dock':'Explore '+FOLKLORE_WORLDS[wi].name);
+ journal.hidden=!exploreActive;info.hidden=!exploreActive;
+ info.textContent=counts.heard+'/4 stories · '+counts.found+'/12 kanji · '+counts.done+'/4 quests';
+ if(exploreActive){$('place').textContent=FOLKLORE_WORLDS[wi].name;$('locjp').innerHTML='<span class="level">'+themes[wi].key+'</span><span lang="ja">'+FOLKLORE_WORLDS[wi].jp+'</span>'}
+ for(let pin of pins)pin.hidden=exploreActive;
+ if(!exploreActive){for(let el of exploreMarkerEls)el.hidden=true;exploreMarkerEls.forEach(el=>el.remove());exploreMarkerEls=[]}
+}
+function installExploreControls(){
+ $('explore-launch').onclick=()=>switchExploration(!exploreActive);
+ $('explore-log').onclick=loreJournal;
+ $('explore-indicator').onclick=loreJournal;
+}
+function exploreWalkable(x,z){return x>=-24&&x<=24&&z>=-24&&z<=24&&exploreObstacles.every(o=>hypot(x-o.x,z-o.z)>o.r+.34)}
+function addExploreObstacle(x,z,r,cameraRadius=0,threshold=0){exploreObstacles.push({x,z,r});if(cameraRadius)exploreCameraObstacles.push({x,z,r:cameraRadius,threshold})}
+function explorationCameraCut(r,p){let cut=.11;for(let i=.91;i>.13;i-=.045){let x=p.x+sin(yaw)*r*i,z=p.z+cos(yaw)*r*i,y=1.18+(cam.position.y-1.18)*i;if(exploreCameraObstacles.some(o=>y>=o.threshold&&hypot(x-o.x,z-o.z)<o.r+.32))cut=max(cut,r*(1.01-i)+.65)}return min(cut,r*.81)}
+function resolveExplorePoint(p,x,z){
+ x=clamp(x,-24,24);z=clamp(z,-24,24);
+ if(exploreWalkable(x,z))return {x,z};
+ if(exploreWalkable(x,p.z))return {x,z:p.z};
+ if(exploreWalkable(p.x,z))return {x:p.x,z};
+ return {x:p.x,z:p.z}
+}
+function clearExploreSegment(x,z,u,v){
+ const steps=max(1,Math.ceil(hypot(u-x,v-z)*3));
+ for(let i=0;i<=steps;i++){let t=i/steps;if(!exploreWalkable(x+(u-x)*t,z+(v-z)*t))return false}
+ return true
+}
+function nearestExploreCell(x,z){let best=null,d=Infinity;for(let i=-24;i<=24;i++)for(let j=-24;j<=24;j++){if(!exploreWalkable(i,j))continue;let dist=hypot(i-x,j-z);if(dist<d){d=dist;best=[i,j]}}return best}
+// A* over a one-unit grid, with checked diagonal links. A walkable region is not a waypoint-only corridor.
+function exploreRoute(x,z,k){
+ x=clamp(x,-23.9,23.9);z=clamp(z,-23.9,23.9);
+ if(!exploreWalkable(x,z)){let q=nearestExploreCell(x,z);if(!q)return false;[x,z]=q}
+ if(clearExploreSegment(player.x,player.z,x,z)){nav={x,z,k};return true}
+ const s=nearestExploreCell(player.x,player.z),goal=nearestExploreCell(x,z);if(!s||!goal)return false;
+ const key=(a,b)=>a+','+b,sk=key(...s),gk=key(...goal),heur=(a,b)=>hypot(goal[0]-a,goal[1]-b),open=[{a:s[0],b:s[1],f:heur(...s)}],cost=new Map([[sk,0]]),prev=new Map(),closed=new Set();
+ let found=false;
+ while(open.length){open.sort((p,q)=>q.f-p.f);const p=open.pop(),pk=key(p.a,p.b);if(closed.has(pk))continue;closed.add(pk);if(pk===gk){found=true;break}
+  for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){if(!dx&&!dz)continue;let a=p.a+dx,b=p.b+dz,id=key(a,b);if(closed.has(id)||!clearExploreSegment(p.a,p.b,a,b))continue;let g=cost.get(pk)+hypot(dx,dz);if(g<(cost.get(id)??Infinity)){cost.set(id,g);prev.set(id,pk);open.push({a,b,f:g+heur(a,b)})}}
+ }
+ if(!found){toast('Try approaching from another direction.');return false}
+ let route=[];for(let id=gk;id!==sk;id=prev.get(id)){if(!id)return false;route.unshift(id.split(',').map(Number))}
+ if(!clearExploreSegment(player.x,player.z,...s))return false;
+ route.unshift(s);route.push([x,z]);let compact=[],px=player.x,pz=player.z;
+ while(route.length){let i=route.length-1;while(i>0&&!clearExploreSegment(px,pz,...route[i]))i--;const dest=route[i];compact.push(dest);[px,pz]=dest;route=route.slice(i+1)}
+ nav=compact.reverse().reduce((next,[x,z])=>({x,z,...(next?{next}:{k})}),null);return true
+}
+function exploreTerrain(){
+ const groundMap=canvasTex(2048,2048,(g,w,h)=>{
+  g.fillStyle=FOLKLORE_WORLDS[wi].ground;g.fillRect(0,0,w,h);
+  g.translate(w/2,h/2);g.scale(w/58,h/58);
+  for(let i=0;i<12000;i++){g.fillStyle=pick(['#ffffff24','#182c2012','#fff5c219','#5a3d1712']);g.beginPath();g.ellipse(R(-29,29),R(-29,29),R(.06,.65),R(.04,.48),R(0,TAU),0,TAU);g.fill()}
+  const lines=[[[0,25],[0,7],[-15,11]],[ [0,7],[15,11] ],[[0,7],[-8,-3],[-15,-15]],[[0,7],[8,-3],[15,-15]],[[-15,-15],[0,-18],[15,-15]],[[-15,11],[-17,-4],[-15,-15]],[[15,11],[17,-4],[15,-15]]];
+  for(let [width,color] of [[3.6,'#775d4e38'],[3.18,theme.path]]){g.lineWidth=width;g.strokeStyle=color;g.lineCap='round';g.lineJoin='round';for(let line of lines){g.beginPath();g.moveTo(...line[0]);line.slice(1).forEach(p=>g.lineTo(...p));g.stroke()}}
+  for(let [x,z] of exploreCenters){g.fillStyle=wi===3?'#c5d7e7':theme.path;g.beginPath();g.arc(x,z,3.2,0,TAU);g.fill();g.lineWidth=.09;g.strokeStyle='#fff5db8f';g.stroke()}
+ });
+ groundMap.anisotropy=4;plane(0,-.022,0,58,58,material({map:groundMap},true),-Math.PI/2);plane(0,-.065,0,120,120,material({color:theme.grass},true),-Math.PI/2);
+}
+function explorePond(x,z,r){
+ const mat=material({color:wi===3?'#a8dbea':wi===4?'#455f9e':'#4faea7'},true);
+ const geo=new T.CircleGeometry(r,48);newGeo.push(geo);let mesh=new T.Mesh(geo,mat);mesh.rotation.x=-Math.PI/2;mesh.position.set(x,.001,z);world.add(mesh);
+ for(let j=0;j<65;j++){let a=R(0,TAU),rr=R(0,r*.87);put('orb',wi===3?'#f5fcff':'#c3faf4',x+cos(a)*rr,.025,z+sin(a)*rr,R(.13,.6),.012,R(.025,.12),0,R(0,TAU),0,lit,false)}
+ for(let j=0;j<24;j++){let a=j*TAU/24;put('rock','#84968b',x+cos(a)*(r+.1),.19,z+sin(a)*(r+.1),.62,.38,.57,R(0,.3),a)}
+ addExploreObstacle(x,z,r+.15)
+}
+function exploreNPC(o){
+ const [id,name,jp,land,c,kind]=o.row,{x,z}=o,skin='#f2c8a6',hair='#473544',outline='#443243';
+ const body=(type,color,u,y,v,w,h=w,d=w,rx=0,ry=0,rz=0)=>put(type,color,x+u,y,z+v,w,h,d,rx,ry,rz);
+ if(['bird','hare','tanuki'].includes(kind)){
+  let fur=kind==='hare'?'#f7f6e9':c;
+  body('ball',fur,0,.62,0,.94,1.04,.8);body('ball',fur,0,1.29,.05,.82,.75,.76);body('ball','#f7e9c6',0,1.18,.31,.58,.34,.25);
+  for(let a of [-1,1]){body('orb','#282940',a*.18,1.37,.371,.09,.12,.07);body('ball',kind==='bird'?c:'#c99b86',a*.31,.7,.08,.32,.55,.33,0,0,-a*.23);if(kind!=='bird')body('ball',fur,a*.27,1.72,0,kind==='hare'?.24:.31,kind==='hare'?.75:.32,.23,0,0,a*.16)}
+  if(kind==='bird'){body('cone','#e59f42',0,1.29,.47,.22,.28,.22,Math.PI/2);body('ball','#665043',0,.65,-.54,.35,.2,.85,-.25);body('ball','#d7b68c',0,.84,.31,.61,.58,.2);for(let a of [-1,1])body('box','#d8a252',a*.17,.12,.15,.15,.15,.37)}else{body('orb','#af827f',0,1.21,.45,.15,.09,.12);body('ball',fur,0,.51,-.5,.49,.62,.68)} 
+ }else{
+  let tall=kind==='boy'||kind==='girl'?.83:1;
+  const p=(type,color,u,y,v,w,h=w,d=w,rx=0,ry=0,rz=0)=>body(type,color,u,y*tall,v,w,h*tall,d,rx,ry,rz);
+  p('taper',c,0,.62,0,.85,1.18,.65);p('box','#f8e3b3',0,.92,.22,.72,.13,.25);
+  for(let a of [-1,1]){p('ball',c,a*.43,.82,0,.37,.53,.35,0,0,a*.24);p('ball',skin,a*.44,.6,.06,.23,.23,.22);p('box',outline,a*.22,.08,.14,.3,.16,.47)}
+  p('ball',skin,0,1.62,0,.81,.76,.73);p('ball',kind==='elder'?'#e9e4db':kind==='spirit'?'#dbe6ef':hair,0,1.87,-.075,.8,.39,.74);
+  if(kind==='princess'||kind==='spirit'){p('ball',kind==='spirit'?'#e5effa':hair,0,1.43,-.28,.79,.92,.45);p('orb','#e8bd5f',.32,1.9,.1,.13)}
+  if(kind==='elder')p('ball','#f3f0df',0,1.42,.26,.53,.17,.27);
+  for(let a of [-1,1])p('orb','#272739',a*.15,1.65,.313,.065,.095,.05);
+  p('orb','#a75f64',0,1.49,.352,.11,.035,.046);
+  if(kind==='fisher'){p('cone','#cfbb8b',0,2.0,0,1.11,.36,1.11);bar('#a47a46',[x+.5,.29,z],[x+.66,2.08,z],.07)}
+  if(kind==='monk'){p('ball','#856540',.28,.9,.32,.36,.51,.2);p('box','#ba9e69',.22,1.27,.37,.08,.7,.08)}
+  if(kind==='warrior'){p('box','#4d4a52',0,.68,.3,.66,.66,.2);for(let a of [-1,1])p('box','#ad895c',a*.29,1.06,.12,.32,.19,.28)}
+ }
+ body('tube','#baa575',0,.02,0,1.36,.075,1.36);lamp(x-1.45,z-.85,.64)
+}
+function exploreKanji(o){
+ const {x,z}=o,done=state.folklore.found[loreKey(wi,o.id)];
+ put('tube','#8b7567',x,.11,z,.92,.22,.92);put('rock',done?'#b0a995':'#f8c66f',x,.55,z,.8,1,.6,0,.1);
+ let tx=canvasTex(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle=done?'#fff8dc':'#fff2a6';g.beginPath();g.arc(64,64,58,0,TAU);g.fill();g.strokeStyle='#a96c27';g.lineWidth=5;g.stroke();g.textAlign='center';g.textBaseline='middle';g.font='bold 68px "Hiragino Mincho ProN",serif';g.fillStyle='#432c22';g.fillText(o.kanji,64,68)});
+ let sm=new T.SpriteMaterial({map:tx,transparent:true,depthWrite:false});newMats.push(sm);let sp=new T.Sprite(sm);sp.position.set(x,1.19,z);sp.scale.set(.75,.75,1);world.add(sp);
+}
+function exploreLandmark(i,x,z){
+ // Each character is adjacent to a distinct decorated landmark, with a clear approach.
+ let accent=FOLKLORE_WORLDS[wi].accent;const bx=x,z0=z-5.4;
+ building(bx,z0,wi===4?5:4.7,wi===4?2:1,accent,i%2);addExploreObstacle(bx,z0,3.5,4.0);
+ if(i===1||wi===4){gate(x,z+3.7,.53);addExploreObstacle(x-1.28,z+3.7,.31);addExploreObstacle(x+1.28,z+3.7,.31)}
+ for(let a of [-1,1]){lamp(x+a*2.7,z-2.4,.85);addExploreObstacle(x+a*2.7,z-2.4,.32)}
+ board(x,2.02,z-3.1,FOLKLORE_WORLDS[wi].characters[i][2].slice(0,2),accent,'#fff3d7',.85);
+ if(wi===0&&i===0){for(let a of [-1,1])for(let n=0;n<5;n++){let xx=x+a*(3.2+n*.68);put('ball','#f1a18a',xx,.4,z-2.7,.34);}}
+ if(wi===1){for(let a of [-1,1])for(let n=0;n<4;n++)bamboo(x+a*(4.2+n*.47),z-3.2+n*.7,4+n*.55)}
+ if(wi===2){for(let a of [-1,1])umbrella(x+a*3,z-1.8,.62)}
+ if(wi===3){for(let a of [-1,1])snowPal(x+a*3.1,z+.7,'#d8eaff')}
+ if(wi===4){for(let a of [-1,1])for(let n=0;n<3;n++)lantern(x+a*(1.6+n*.5),2.6,z-3.0,.65)}
+}
+function exploreLandscape(){
+ network=null;animations=[];exploreObstacles=[];exploreCameraObstacles=[];exploreObjects=loreSlots();leaves=foliageMat();exploreTerrain();
+ // Center landmark anchors the map and offers routes around its sides.
+ if(wi===4){keep(0,-4.5,1.23,3);addExploreObstacle(0,-4.5,5.3,5.9);for(let a of [-1,1]){gate(a*7,-5,.57);addExploreObstacle(a*7-1.38,-5,.3);addExploreObstacle(a*7+1.38,-5,.3)}}
+ else{explorePond(0,-4.5,wi===1?4.9:wi===3?4.15:3.6);if(wi===1){for(let a of [-1,1]){for(let n=0;n<13;n++){put('box','#c99864',a*6,0.02,-8+n*.58,2.1,.105,.56);}}}}
+ for(let [i,[x,z]] of exploreCenters.entries())exploreLandmark(i,x,z);
+ gate(0,23,.75);addExploreObstacle(-1.815,23,.35,.55);addExploreObstacle(1.815,23,.35,.55);
+ for(let [i,o] of exploreObjects.entries()){if(o.kind==='story')exploreNPC(o);else if(o.kind==='kanji')exploreKanji(o)}
+ // The trees and rocks sit outside the traversal paths and interaction clearings.
+ function clear(x,z,r){return exploreObjects.every(o=>hypot(x-o.x,z-o.z)>r+2.4)&&exploreCenters.every(([a,b])=>hypot(x-a,z-b+4)<6?false:true)&&exploreObstacles.every(o=>hypot(x-o.x,z-o.z)>r+o.r+.8)&&hypot(x,z-19)>3&&Math.abs(x)>2.2}
+ for(let j=0,placed=0;j<600&&placed<43;j++){
+   let x=R(-23,23),z=R(-23,23),r=R(.43,.75);if(!clear(x,z,r+1.05))continue;
+   if(wi===1){for(let k=0;k<3;k++)bamboo(x+R(-.5,.5),z+R(-.55,.55),R(4.5,8.2))}
+   else if(wi===3)pine(x,z,R(3.8,7.8));else tree(x,z,R(3.8,6.3));
+   addExploreObstacle(x,z,r,wi===1?1.45:2.7,wi===1?0:2.0);placed++
+ }
+ for(let j=0;j<43;j++){let x=R(-23,23),z=R(-23,23);if(!clear(x,z,.55))continue;put('rock',pick(['#7d8c83','#a3a18e','#9693a9']),x,.19,z,.75,.61,.63,R(0,.6),R(0,TAU));addExploreObstacle(x,z,.43)}
+ // Perimeter hills indicate the edges rather than an invisible dock fence.
+ for(let a of [-1,1])for(let j=0;j<14;j++){
+  let u=-27+j*4.15;for(let [x,z] of [[u,a*28],[a*28,u]]){put('rock',wi===3?'#c8d9ec':wi===4?'#526487':'#9b9d78',x,.78,z,R(3.3,5.8),R(2,4.8),R(3.7,6));if(j%2===0)pine(x,z,R(3.6,6.6))}
+ }
+ for(let j=0;j<1100;j++){let x=R(-24,24),z=R(-24,24);if(!clear(x,z,.08))continue;put('blade',theme.shrub,x,.09,z,.13,R(.07,.24),.1,R(-.2,.2),R(0,TAU),0,surface,false)}
+ batch();fox();tokens=[];
+ let m=material({color:wi===3?'#fff':theme.leaf[2],side:T.DoubleSide});
+ petals=new T.InstancedMesh(shape.rock,m,218);world.add(petals);petals.frustumCulled=false;
+ particles=Array.from({length:218},()=>[R(-24,24),R(0,9),R(-24,24),R(.04,.137),R(.47,1.18)]);
+}
+function restoreExplorePosition(){
+ const p=state.folklore.positions[wi]||{x:0,z:14.5};
+ const pos=exploreWalkable(p.x,p.z)?p:({x:0,z:14.5});
+ player.x=pos.x;player.z=pos.z;exploreLastPos={...pos};exploreSaveAt=time;
+}
+function exploreObjectLabel(o){return o.kind==='story'?(state.folklore.heard[loreKey(wi,o.id)]?o.name:'💬 '+o.name):o.kind==='kanji'?(state.folklore.found[loreKey(wi,o.id)]?'✓ '+o.kanji:'漢 '+o.kanji):'Study dock'}
+function openExploreObject(id){if(typeof id!=='string')return;const o=exploreObjects.find(x=>x.id===id)||loreSlots().find(x=>x.id===id);if(!o)return;nav=null;
+ if(o.kind==='exit'){switchExploration(false);return}
+ if(o.kind==='story')return loreStory(o);
+ if(o.kind==='kanji')return loreStone(o);
+}
+function updateExploreUI(){
+ if(!exploreActive)return;
+ if(exploreMarkerEls.length!==exploreObjects.length){exploreMarkerEls.forEach(e=>e.remove());exploreMarkerEls=exploreObjects.map(o=>{let b=document.createElement('button');b.className='pin explore-pin';b.hidden=true;b.onclick=()=>{if(hypot(player.x-o.x,player.z-o.z)<=2.2)openExploreObject(o.id);else exploreRoute(o.x,o.z,o.id)};$('pins').append(b);return b})}
+ const ww=innerWidth,hh=innerHeight,nearby=exploreObjects.map((o,i)=>({o,i,d:hypot(player.x-o.x,player.z-o.z)})).sort((a,b)=>a.d-b.d);
+ const chosen=nearby[0];near=chosen?.d<2.25?chosen.o.id:-1;
+ $('act').hidden=near===-1;
+ if(near!==-1)$('act').textContent=chosen.o.kind==='story'?'Talk to '+chosen.o.name:chosen.o.kind==='kanji'?'Discover '+chosen.o.kanji:'Return to study dock';
+ for(let b of exploreMarkerEls)b.hidden=true;
+ let shown=0,previous=[];const priority=nearby.filter(item=>item.d<=11).sort((a,b)=>{const score=v=>v.d+(v.o.kind==='kanji'&&state.folklore.found[loreKey(wi,v.o.id)]?4:0);return score(a)-score(b)});
+ for(let {o,i,d} of priority){if(shown>=3)break;const q=V(o.x,o.kind==='story'?2.45:o.kind==='exit'?2.1:1.85,o.z).project(cam);
+  let x=ww*(q.x+1)/2,y=hh*(1-q.y)/2;
+  if(q.z<-1||q.z>1||x<68||x>ww-68||y<hh*.25||y>hh*.73||previous.some(p=>hypot(x-p[0],y-p[1])<85))continue;
+  const b=exploreMarkerEls[i];b.hidden=false;b.textContent=exploreObjectLabel(o);b.style.left=x+'px';b.style.top=y+'px';previous.push([x,y]);shown++
+ }
+ if(time-exploreSaveAt>3){exploreSaveAt=time;if(!exploreLastPos||hypot(player.x-exploreLastPos.x,player.z-exploreLastPos.z)>.9){rememberExplore();exploreLastPos={x:player.x,z:player.z}}}
+}
+function escapeLore(s){return exploreEscape(s)}
+function loreStory(o){
+ if(!o||o.kind!=='story')return;const row=o.row,id=loreKey(wi,o.id),first=!state.folklore.heard[id];state.folklore.heard[id]=true;
+ const targets=loreSlots().filter(x=>x.kind==='kanji'&&x.story===o.id),found=targets.filter(x=>state.folklore.found[loreKey(wi,x.id)]).length;
+ const completed=!!state.folklore.completed[id];if(first)save();
+ openPanel('lore','<div class="eyebrow">Folklore · '+themes[wi].key+' · '+escapeLore(row[3])+'</div><h1>'+escapeLore(row[1])+'</h1><p class="lore-japanese" lang="ja">'+escapeLore(row[2])+'</p><div class="lore-story"><p>'+escapeLore(row[7])+'</p></div><div class="lore-reading"><p lang="ja">'+escapeLore(FOLKLORE_LINES[row[0]][0])+'</p><small>'+escapeLore(FOLKLORE_LINES[row[0]][1])+'</small></div><h3>Kanji quest · '+found+'/3</h3><p>'+escapeLore(row[8])+'</p><div class="lore-stones">'+targets.map(t=>'<span class="'+(state.folklore.found[loreKey(wi,t.id)]?'found':'')+'">'+escapeLore(t.kanji)+'</span>').join('')+'</div><p class="attribution">Original retelling of '+escapeLore(row[10])+' · '+escapeLore(FOLKLORE_SOURCES[row[9]].name)+'</p><div class="actions">'+button('loreBack','Continue exploring','secondary','Footprints')+(completed?'<span class="lore-complete">✓ Quest complete</span>':found===3?button('loreReward','Complete quest +30 XP','primary','Trophy'):button('loreMap','Trail journal','primary','Map'))+'</div>');
+ $('loreBack').onclick=closePanel;
+ if($('loreMap'))$('loreMap').onclick=loreJournal;
+ if($('loreReward'))$('loreReward').onclick=()=>{if(!state.folklore.completed[id]&&targets.every(t=>state.folklore.found[loreKey(wi,t.id)])){state.folklore.completed[id]=true;state.xp+=30;save();hud();fx('good');toast('+30 XP · Folklore quest complete')}loreStory(o)}
+ hud();
+}
+function loreStone(o){
+ const key0=loreKey(wi,o.id),c=deck[wi][0].find(c=>c.word===o.kanji);
+ if(!c){toast('This kanji will be added in a future update.');return}
+ if(!state.folklore.found[key0]){state.folklore.found[key0]=true;state.xp+=8;save();hud();fx('coin');toast('New kanji discovered · +8 XP')}
+ detail(c,()=>{closePanel();hud()});
+}
+function loreJournal(){
+ const m=FOLKLORE_WORLDS[wi],objects=loreSlots(),counts=exploreCounts(),labels=objects.filter(o=>o.kind==='story');
+ const map='<svg viewBox="0 0 264 260" role="img" aria-label="Map of exploration region"><rect width="264" height="260" rx="17" fill="'+m.ground+'"/><path d="M132 242V165L50 184V50H214V184L132 165 M50 50L132 165L214 50" stroke="'+themes[wi].path+'" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="132" cy="109" r="24" fill="'+(wi===4?'#504975':'#7dbeca')+'" stroke="#eef1e9" stroke-width="2"/>'+objects.filter(o=>o.kind==='story').map(o=>{let u=132+o.x*4.5,v=126+o.z*4.5,hit=state.folklore.heard[loreKey(wi,o.id)];return '<circle cx="'+u+'" cy="'+v+'" r="12" fill="'+(hit?m.accent:'#fff8e6')+'" stroke="#614e49" stroke-width="1.5"/><text x="'+u+'" y="'+(v+4)+'" font-size="11" text-anchor="middle" font-weight="bold" fill="'+(hit?'white':'#514234')+'">'+(o.index+1)+'</text>'}).join('')+
+ (exploreActive?'<circle cx="'+(132+clamp(player.x,-24,24)*4.5)+'" cy="'+(126+clamp(player.z,-24,24)*4.5)+'" r="6" fill="#fb543b" stroke="white" stroke-width="2"/>':'')+'<text x="132" y="244" text-anchor="middle" fill="#233a38" font-size="11" font-weight="bold">DOCK</text></svg>';
+ openPanel('lore-journal','<div class="eyebrow">'+themes[wi].key+' · Expeditions</div><h1>'+escapeLore(m.name)+'</h1><p>'+escapeLore(m.description)+'</p><div class="lore-map">'+map+'</div>'+stats([[counts.heard+'/4','Stories'],[counts.found+'/12','Kanji'],[counts.done+'/4','Quests']])+'<div class="stack">'+labels.map((o,i)=>{let id=loreKey(wi,o.id),heard=state.folklore.heard[id],done=state.folklore.completed[id],found=objects.filter(t=>t.kind==='kanji'&&t.story===o.id&&state.folklore.found[loreKey(wi,t.id)]).length;return '<button class="lore-entry secondary" data-lore="'+o.id+'" '+(!heard&&!unavailable?'disabled':'')+'><span>'+Number(i+1)+'. '+escapeLore(heard||unavailable?o.name:o.row[3])+'</span><small>'+(done?'✓ Complete':heard?found+'/3 stones':unavailable?'Read story':'Undiscovered')+'</small></button>'}).join('')+'</div><div class="actions">'+button('loreClose','Back to world','primary','Footprints')+'</div><p class="attribution">Folklore sources: '+escapeLore(FOLKLORE_SOURCES.ozaki.name)+' · '+escapeLore(FOLKLORE_SOURCES.hearn.name)+'. Retellings are original; traditional stories vary by region.</p>');
+ content.querySelectorAll('[data-lore]').forEach(b=>b.onclick=()=>loreStory(labels.find(o=>o.id===b.dataset.lore)));
+ $('loreClose').onclick=closePanel;
+}
+
+
+function resetTouch(){nav=null;keys={};stick.x=stick.y=0;drag=null;$('joystick').firstElementChild.style.transform=''}
 const cats=['Kanji','Vocabulary','Grammar'], colors=['#eb5163','#13b499','#8d74ef'];
 const datestr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const later=n=>{let d=new Date();d.setDate(d.getDate()+n);return datestr(d)};
@@ -923,6 +1469,7 @@ for(let [id,val] of Object.entries(state.cards)){
  }
 }
 const snapshot=()=>JSON.stringify(state,(k,v)=>v&&typeof v==='object'&&v.stage!==undefined?[v.stage,v.hits,v.tries,v.due,v.miss?1:0]:v);
+initExploreState();
 let wi=state.wi,modal='',reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches,unavailable=false,toastId,lesson=null;
 function save(){try{if(nativeSave)nativeSave.postMessage(snapshot());else localStorage.setItem(key,snapshot())}catch{persistent=false;toast('Unable to save progress. Check available storage.')}}
 function checkDate(){if(state.today!==datestr()){state.today=datestr();state.stars={};state.goalWon=false;tokens.forEach(o=>{o.g.visible=o.shadow.visible=true});save();hud()}}
@@ -931,7 +1478,7 @@ function count(){return state.days[datestr()]||0}
 function hud(){
  let t=themes[wi];$('place').textContent=t.name;$('locjp').innerHTML='<span class="level">'+t.key+'</span><span lang="ja">'+t.jp+'</span>';
  $('count').textContent=count()+' / '+state.goal;$('bar').style.width=min(100,100*count()/state.goal)+'%';
- $('xp').textContent=state.xp.toLocaleString()+' XP';let n=streak();$('streak').textContent=n+' '+(n===1?'day':'days');$('sound').innerHTML=ico(state.muted?'VolumeX':'Volume2');$('sound').setAttribute('aria-label',$('sound').title=state.muted?'Enable audio':'Mute audio');
+ $('xp').textContent=state.xp.toLocaleString()+' XP';let n=streak();$('streak').textContent=n+' '+(n===1?'day':'days');$('sound').innerHTML=ico(state.muted?'VolumeX':'Volume2');$('sound').setAttribute('aria-label',$('sound').title=state.muted?'Enable audio':'Mute audio');exploreRefreshControls();
 }
 function badge(k){return '<span class="badge c'+k+'">'+['漢',ico('BookOpen'),ico('ScrollText')][k]+'</span>'}
 function floatXP(n){let g=$('gain');g.innerText='+'+n+' XP';g.animate([{opacity:0,translate:'0 10px'},{opacity:1,offset:.2},{opacity:1,translate:'0 -27px',offset:.68},{opacity:0,translate:'0 -55px'}],1100)}
@@ -977,19 +1524,19 @@ function worlds(){
  let rows=themes.map((t,i)=>'<button class="world" aria-current="'+(wi===i)+'" data-world="'+i+'"><div class="panorama sky'+i+'" style="background-size:'+(i?'100% 400%':'cover')+';background-position:50% '+[55,0,33.333,66.667,100][i]+'%"></div><span class="level">'+t.key+'</span><span><strong>'+t.name+'</strong><small>'+t.level+' · '+nf(countWhere(deck[i].flat(),seen))+' / '+nf(deck[i].flat().length)+'</small></span>'+ico(i===wi?'Check':'ChevronRight')+'</button>').join('');
  openPanel('worlds','<div class="eyebrow">Kitsune Trail</div><h1>Choose a world</h1><p>'+nf(allCards.length)+' practice items across five worlds.</p><div class="stack">'+rows+'</div>');
  content.querySelectorAll('.world').forEach(el=>el.onclick=()=>{
-  wi=state.wi=Number(el.dataset.world);save();closePanel();fx('travel');$('fade').style.opacity='1';setTimeout(()=>{if(!unavailable)buildWorld();else setSky();$('act').hidden=true;$('fade').style.opacity='0'},230)
+  if(exploreActive)rememberExplore();wi=state.wi=Number(el.dataset.world);save();closePanel();fx('travel');$('fade').style.opacity='1';setTimeout(()=>{if(!unavailable)buildWorld();else setSky();$('act').hidden=true;$('fade').style.opacity='0'},230)
  })
 }
 $('map').onclick=$('location').onclick=worlds;
 function jump(){if(!player.jump&&player.y===0){player.jump=5.8;fx('jump')}}
-$('act').onclick=()=>near>=0&&startLesson(near);$('jump').onclick=jump;
+$('act').onclick=()=>{if(exploreActive){if(near!==-1)openExploreObject(near)}else if(near>=0)startLesson(near)};$('jump').onclick=jump;
 $('recenter').onclick=()=>home=true;
 window.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return;
  let k=e.key.toLowerCase();if(modal){if(!e.repeat&&lesson)quizKey(k,e);return}
  if(e.code==='Space' && !document.activeElement.matches('button:focus-visible')){e.preventDefault();if(!e.repeat)jump();return}
  keys[k]=true;if(e.repeat)return;
- if(k==='f'&&near>=0)startLesson(near);
+ if(k==='f'){if(exploreActive){if(near!==-1)openExploreObject(near)}else if(near>=0)startLesson(near)}
  if(k==='m')worlds();if(k==='j')journal();if(k==='r')daily();if(k==='c')home=true;
  if(k==='escape'){nav=null;home=true}
 });
@@ -1277,9 +1824,11 @@ function settings(){
  $('voiceTest').onclick=()=>{state.muted=false;audioUpdate();say('こんにちは。いっしょに日本語を勉強しましょう。',true)}
 }
 $('settings').onclick=settings;
-function boot(){checkDate();hud();initGfx();if(!unavailable)requestAnimationFrame(tick);if(!persistent)toast('Storage unavailable. Progress will last for this session.')}
+function boot(){installExploreControls();checkDate();hud();initGfx();if(!unavailable)requestAnimationFrame(tick);if(!persistent)toast('Storage unavailable. Progress will last for this session.')}
+window.addEventListener('pagehide',rememberExplore);
 boot();
 
 
 
 })().catch(error=>console.error('Kitsune could not start',error));
+
