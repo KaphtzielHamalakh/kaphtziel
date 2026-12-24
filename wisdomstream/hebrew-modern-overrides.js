@@ -495,6 +495,246 @@
     "source": "Psalms 89:29–32",
     "text": "I will maintain my chesed (steadfast love) for him forever, and my brit (covenant) with him will remain faithful.\nI will establish his descendants forever, his throne as enduring as the heavens.\nIf his descendants abandon my Torah (teaching) and do not walk according to my judgments,\nif they profane my statutes and do not keep my mitzvot (commandments),",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-058ae36b1ab3c9449d": {
+    "source": "Psalms 4:5–8",
+    "text": "Tremble, and do no wrong. Speak within your hearts on your beds, and be still. Selah.\nOffer righteous sacrifices, and trust in the Eternal One.\nMany say, 'Who will show us good?' Lift the light of Your face toward us, Eternal One.\nYou have put more joy in my heart than they have when their grain and wine abound.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-09ea60a7db2398428a": {
+    "source": "Psalms 12:9",
+    "text": "The wicked prowl on every side when baseness is honored among human beings.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-15581191c9494238f6": {
+    "source": "Psalms 10:1–4",
+    "text": "Why, Eternal One, do You stand far away, hiding in times of trouble?\nThe wicked arrogantly pursue the poor; may they be caught in the schemes they devised.\nFor the wicked boast of their own cravings; the greedy bless themselves and revile the Eternal One.\nIn arrogance the wicked refuse to seek God. 'There is no God' runs through all their schemes.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-17f83af1993ecb673c": {
+    "source": "Psalms 8:1–4",
+    "text": "For the leader, on the gittit (a musical term). A psalm of David.\nEternal One, our Sovereign, how majestic is Your name throughout the earth! You have set Your splendor above the heavens.\nFrom the mouths of children and nursing infants You have established strength, because of Your adversaries, to silence the enemy and the avenger.\nWhen I look at Your heavens, the work of Your fingers, the moon and stars You set in place,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1b359c986102f61c2a": {
+    "source": "Psalms 5:5–8",
+    "text": "For You are a God who takes no pleasure in wrongdoing; evil cannot dwell with You.\nThe boastful cannot stand before Your eyes; You hate all who cause harm.\nYou destroy those who speak lies; the Eternal One detests bloodshed and deceit.\nAs for me, through Your abundant chesed (steadfast love) I enter Your house; in awe of You I bow toward Your holy sanctuary.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2218ea489300606c0d": {
+    "source": "Psalms 5:9–12",
+    "text": "Eternal One, guide me in Your tzedakah (righteousness) because of those who watch for my downfall; make Your path straight before me.\nThere is no truth in their mouths; destruction fills their hearts. Their throats are open graves, and their tongues flatter.\nHold them accountable, God; let their own schemes bring them down. Cast them out for their many transgressions, for they have defied You.\nLet all who take refuge in You rejoice, singing forever; shelter them, so that those who love Your name may exult in You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2723cf5c5e3a8d6ba7": {
+    "source": "Psalms 10:17–18",
+    "text": "You have heard the longing of the oppressed, Eternal One; You steady their hearts and listen closely,\nTo do justice for the orphan and the crushed, so that earthly mortals may no longer terrorize them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2771acf233aafc1329": {
+    "source": "Psalms 2:1–4",
+    "text": "Why are nations in turmoil, and why do peoples devise empty plans?\nThe kings of the earth take their stand, and rulers conspire together against the Eternal One and God's anointed.\nLet us break their bonds apart and throw off their ropes!\nThe One enthroned in heaven laughs; the Sovereign mocks them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2e2b2c24c8c7218d79": {
+    "source": "Psalms 11:5–7",
+    "text": "The Eternal One examines the righteous, but detests the wicked and those who love violence.\nGod rains snares upon the wicked; fire, sulfur and a scorching wind are their allotted cup.\nFor the Eternal One is righteous and loves righteous deeds; the upright will behold the divine face.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2f83cb954da74a9343": {
+    "source": "Psalms 6:1–4",
+    "text": "For the leader, with stringed instruments, on the sheminit (a musical term). A psalm of David.\nEternal One, do not rebuke me in anger or discipline me in fury.\nBe gracious to me, Eternal One, for I am wasting away. Heal me, Eternal One, for my bones tremble.\nMy nefesh (innermost self) is deeply shaken. And You, Eternal One, how long?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2f9a0041a19c932413": {
+    "source": "Psalms 8:9–10",
+    "text": "The birds of the skies and fish of the sea, whatever travels the ocean's paths.\nEternal One, our Sovereign, how majestic is Your name throughout the earth!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-42fb6f210e8f633a28": {
+    "source": "Psalms 14:5–7",
+    "text": "There they tremble in fear, for God is with the generation of the righteous.\nYou would shame the hopes of the poor, yet the Eternal One is their refuge.\nMay Israel's deliverance come from Zion! When the Eternal One restores the fortunes of God's people, Jacob will exult and Israel will rejoice.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-441e3857c4fc0c563f": {
+    "source": "Psalms 13:5–6",
+    "text": "Lest my enemy say, 'I have overcome him,' and my adversaries rejoice when I fall.\nI have trusted in Your chesed (steadfast love); my heart will rejoice in Your deliverance. I will sing to the Eternal One, who has dealt generously with me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-46af2eb60a0db0f223": {
+    "source": "Psalms 7:9–12",
+    "text": "The Eternal One judges the peoples. Judge me, Eternal One, according to my righteousness and the integrity within me.\nLet the evil of the wicked come to an end, and establish the righteous. Righteous God, You examine hearts and innermost feelings.\nMy shield rests with God, who rescues those whose hearts are upright.\nGod is a righteous judge, a God who feels indignation every day.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4e15349220b9773505": {
+    "source": "Psalms 15:5",
+    "text": "Who lend money without interest and accept no bribe against the innocent. Those who do these things will never be shaken.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4f801a88d6f5c0cbd7": {
+    "source": "Psalms 4:1–4",
+    "text": "For the leader, with stringed instruments. A psalm of David.\nAnswer when I call, God of my vindication! In my distress You made room for me. Show me grace and hear my prayer.\nPeople, how long will you turn my honor into disgrace, love emptiness and pursue lies? Selah.\nKnow that the Eternal One has set apart the faithful; the Eternal One hears when I call.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5343dc235b52f64ba0": {
+    "source": "Psalms 9:1–4",
+    "text": "For the leader, according to Almut Laben (an uncertain musical designation). A psalm of David.\nI will thank the Eternal One with my whole heart; I will tell of all Your wonders.\nI will rejoice and exult in You; I will sing to Your name, Most High.\nWhen my enemies retreat, they stumble and perish before You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5550f6b19e0568c3f0": {
+    "source": "Psalms 5:1–4",
+    "text": "For the leader, with wind instruments (the musical term is uncertain). A psalm of David.\nListen to my words, Eternal One; understand my murmuring.\nAttend to the sound of my cry, my Sovereign and my God, for to You I pray.\nEternal One, in the morning You hear my voice; in the morning I lay my prayer before You and watch.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-58bfb0e2a52419da3b": {
+    "source": "Psalms 7:1–4",
+    "text": "A shigayon (a kind of song) of David, sung to the Eternal One concerning Cush the Benjaminite.\nEternal One, my God, in You I take refuge. Save me from all who pursue me; deliver me.\nOtherwise they may tear me apart like a lion, ripping my life away with no one to rescue me.\nEternal One, my God, if I have done this, if there is injustice on my hands,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-65cc9c74688dd99866": {
+    "source": "Psalms 10:5–8",
+    "text": "Their ways prosper continually; Your judgments are far beyond their sight. They scoff at all their adversaries.\nThey say in their hearts, 'I will never be shaken; generation after generation will pass without my experiencing harm.'\nTheir mouths are full of curses, deceit and oppression; trouble and wrongdoing lie beneath their tongues.\nThey wait in ambush near settlements; in hiding they kill the innocent, watching for the helpless.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-69ea35a83c0b3e96fb": {
+    "source": "Psalms 9:21",
+    "text": "Fill them with awe, Eternal One, so the nations know they are mortal. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6c27ffaef893ceaf68": {
+    "source": "Psalms 15:1–4",
+    "text": "A psalm of David. Eternal One, who may dwell in Your tent? Who may live on Your holy mountain?\nThose who walk with integrity, practice tzedek (justice), and speak truth from their hearts,\nWho do not slander with their tongues, harm their neighbors or heap disgrace on those close to them,\nWho reject what is contemptible and honor those who stand in awe of the Eternal One; who keep their oaths even when it costs them,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6ec81b1b2b51798173": {
+    "source": "Psalms 7:5–8",
+    "text": "If I have repaid someone at peace with me with evil, or plundered my adversary without cause,\nThen let an enemy pursue and overtake me, trample my life to the ground and leave my honor in the dust. Selah.\nRise, Eternal One, in Your anger; rise above the fury of my adversaries. Wake on my behalf; You have ordained justice.\nLet the assembly of nations surround You; return to Your heights above it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-73580a96b439be6b43": {
+    "source": "Psalms 1:1–4",
+    "text": "Happy are those who have never followed the counsel of the wicked, stood on the path of those who do wrong, or joined the company of scoffers.\nTheir delight is in the Torah (teaching) of the Eternal One; they meditate on that teaching day and night.\nThey are like trees planted beside streams of water, yielding fruit in season, their leaves never withering. Whatever they do flourishes.\nThe wicked are different: they are chaff blown away by the ruach (wind).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-79422bfb1199c7dc4e": {
+    "source": "Psalms 12:5–8",
+    "text": "Those who say, 'With our tongues we will prevail. Our lips are our own; who has authority over us?'\n'Because the poor are plundered and the needy groan, I will rise now,' says the Eternal One. 'I will place them in the safety they long for.'\nThe words of the Eternal One are pure words, like silver refined in an earthen furnace, purified seven times.\nYou, Eternal One, will guard them; You will protect us from this generation forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8667ddc74fafc2b1a9": {
+    "source": "Psalms 12:1–4",
+    "text": "For the leader, on the sheminit (a musical term). A psalm of David.\nHelp, Eternal One, for the faithful have vanished; people of integrity have disappeared from humanity.\nPeople speak falsehood to each other; they speak with flattering lips and divided hearts.\nMay the Eternal One cut off all flattering lips and every boastful tongue,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8a80df757c6046c423": {
+    "source": "Psalms 8:5–8",
+    "text": "What are human beings that You remember them, mortal children that You attend to them?\nYou made them little less than divine, crowning them with honor and splendor.\nYou gave them dominion over the work of Your hands; You placed everything beneath their feet:\nAll sheep and cattle, even the wild creatures of the fields,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-92004ef5074ed9e986": {
+    "source": "Psalms 9:13–16",
+    "text": "For the One who calls bloodshed to account remembers the victims and does not forget the cry of the oppressed.\nBe gracious to me, Eternal One; see my suffering at the hands of those who hate me, You who lift me from the gates of death.\nThen I can tell all Your praises in the gates of Daughter Zion, rejoicing in Your deliverance.\nNations sank into the pit they had made; their feet were caught in the net they had hidden.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-92c4f115ce1e6c5936": {
+    "source": "Psalms 6:9–11",
+    "text": "Go away from me, all who cause harm, for the Eternal One has heard the sound of my weeping.\nThe Eternal One has heard my plea; the Eternal One receives my prayer.\nAll my enemies will be ashamed and deeply shaken; they will turn back, suddenly disgraced.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-95f90b0e39bb1f69e4": {
+    "source": "Psalms 9:17–20",
+    "text": "The Eternal One is known through the justice God enacts; the wicked are trapped by their own deeds. Higayon. Selah.\nThe wicked return to Sheol (the realm of the dead), all nations that forget God.\nFor the needy will not be forgotten forever; the hope of the poor will not perish for all time.\nRise, Eternal One; do not let mortals prevail. Let the nations be judged before You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a156193d7e9b3fa20c": {
+    "source": "Psalms 3:1–4",
+    "text": "A psalm of David, when he fled from his son Absalom.\nEternal One, how numerous my enemies have become! So many rise against me.\nMany say about me, 'There is no rescue for him in God.' Selah.\nBut You, Eternal One, are a shield around me, my glory and the One who lifts my head.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ae39912ec936f935f0": {
+    "source": "Psalms 7:13–16",
+    "text": "If the wicked do not turn back, God sharpens the sword, draws the bow and makes it ready.\nGod has prepared deadly weapons for them and makes the arrows blaze.\nSee how people conceive wrongdoing, become pregnant with trouble, and give birth to falsehood.\nThey dig a pit and hollow it out, only to fall into the trap they made.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-af282a2329b14639fc": {
+    "source": "Psalms 3:9",
+    "text": "Deliverance belongs to the Eternal One; may Your blessing rest on Your people. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b195ba8fc99f6138b1": {
+    "source": "Psalms 4:9",
+    "text": "In shalom (peace) I will lie down and sleep, for You alone, Eternal One, let me dwell securely.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b36caefed28f36d33d": {
+    "source": "Psalms 6:5–8",
+    "text": "Turn back, Eternal One; rescue my life. Save me for the sake of Your chesed (steadfast love).\nFor in death there is no remembrance of You; in Sheol (the realm of the dead), who can give You thanks?\nI am exhausted from groaning; every night I soak my bed, flooding my couch with tears.\nMy eyes grow dim with grief, worn out because of all who oppress me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b746bb3bb52cc612e4": {
+    "source": "Psalms 13:1–4",
+    "text": "For the leader. A psalm of David.\nHow long, Eternal One? Will You forget me forever? How long will You hide Your face from me?\nHow long must I wrestle with plans within myself, carrying sorrow in my heart all day? How long will my enemy triumph over me?\nLook at me, answer me, Eternal One, my God. Give light to my eyes, lest I sleep the sleep of death.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bc27ac8a2280f36274": {
+    "source": "Psalms 2:9–12",
+    "text": "You will shatter them with an iron rod, breaking them like a potter's vessel.\nSo now, kings, show wisdom; let yourselves be instructed, judges of the earth.\nServe the Eternal One with yirah (awe), and rejoice with trembling.\nOffer homage, lest God become angry and you perish along the way, for divine anger can flare in a moment. Happy are all who take refuge in God. [The opening Hebrew phrase is uncertain.]",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c4159c50864def8c83": {
+    "source": "Psalms 10:9–12",
+    "text": "They lie hidden like lions in a thicket, waiting to seize the poor, dragging them away in their net.\nThey crouch low, and the helpless fall beneath their strength. [The Hebrew is difficult here.]\nThey say in their hearts, 'God has forgotten, hidden the divine face, and will never see.'\nRise, Eternal One! God, raise Your hand; do not forget the oppressed.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c9eba12b73cd8e56a0": {
+    "source": "Psalms 5:13",
+    "text": "For You bless the righteous, Eternal One, surrounding them with favor like a shield.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cf1f646cc5b5a463ee": {
+    "source": "Psalms 9:9–12",
+    "text": "God judges the world with tzedek (justice), judging peoples with fairness.\nThe Eternal One is a stronghold for the oppressed, a refuge in times of distress.\nThose who know Your name trust in You, for You have never abandoned those who seek You, Eternal One.\nSing to the Eternal One who dwells in Zion; proclaim God's deeds among the peoples.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d302446c0bd19d02c4": {
+    "source": "Psalms 2:5–8",
+    "text": "Then God speaks to them in anger, terrifying them in fury:\nI have installed My king on Zion, My holy mountain.\nLet me tell of the decree: the Eternal One said to me, 'You are My son; today I have given birth to you.'\nAsk Me, and I will give you nations as your inheritance, the farthest reaches of the earth as your possession.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d41f28407526dfba0e": {
+    "source": "Psalms 14:1–4",
+    "text": "For the leader. Of David. Fools say in their hearts, 'There is no God.' They have become corrupt and do hateful deeds; no one does good.\nThe Eternal One looks down from heaven upon human beings, to see whether anyone has understanding and seeks God.\nEveryone has turned away; together they have grown corrupt. No one does good, not even one.\nDo all who cause harm have no understanding? They devour My people as they eat bread and never call upon the Eternal One.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d7830aff3ccd7453fc": {
+    "source": "Psalms 9:5–8",
+    "text": "For You have upheld my cause and my judgment; You sat enthroned as a righteous judge.\nYou rebuked nations and destroyed the wicked; You erased their names forever.\nThe enemy has come to an end in perpetual ruins. You uprooted cities; their very memory has vanished.\nThe Eternal One remains enthroned forever; God has established the throne for justice.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e310a110e3eb582bd3": {
+    "source": "Psalms 7:17–18",
+    "text": "The trouble they caused returns upon their own heads; their violence falls upon their own crowns.\nI will thank the Eternal One for divine righteousness and sing to the name of the Eternal One, Most High.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e9d361ffde23f995db": {
+    "source": "Psalms 10:13–16",
+    "text": "Why do the wicked revile God, saying in their hearts, 'You will not call me to account'?\nYou have seen. You look upon trouble and grief and take it into Your hands. The helpless entrust themselves to You; You have been the helper of the orphan.\nBreak the power of the wicked and the evildoer; call their wickedness to account until none remains.\nThe Eternal One is Sovereign forever and ever; nations have vanished from God's land.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e9e7fb23b4655fe3fa": {
+    "source": "Psalms 11:1–4",
+    "text": "For the leader. Of David. In the Eternal One I have taken refuge. How can you tell me, 'Flee to your mountain like a bird'?\nFor look, the wicked draw their bows, set arrows on the strings, to shoot from the darkness at the upright of heart.\nWhen the foundations are destroyed, what can the righteous do?\nThe Eternal One is in the holy sanctuary; God's throne is in heaven. The divine eyes see and examine humankind.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-eea2918b4e3115df8e": {
+    "source": "Psalms 3:5–8",
+    "text": "I cry aloud to the Eternal One, who answers me from the holy mountain. Selah.\nI lay down and slept; I woke because the Eternal One sustains me.\nI will not fear tens of thousands of people who have surrounded me.\nRise, Eternal One! Rescue me, my God! You have struck all my enemies on the cheek and broken the teeth of the wicked.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ff915fa2a4b6d2e0ca": {
+    "source": "Psalms 1:5–6",
+    "text": "So the wicked cannot stand in judgment, nor those who do wrong in the assembly of the righteous.\nFor the Eternal One knows the path of the righteous; the path of the wicked leads to ruin.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
