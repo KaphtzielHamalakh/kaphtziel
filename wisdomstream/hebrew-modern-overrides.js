@@ -735,6 +735,226 @@
     "source": "Psalms 1:5–6",
     "text": "So the wicked cannot stand in judgment, nor those who do wrong in the assembly of the righteous.\nFor the Eternal One knows the path of the righteous; the path of the wicked leads to ruin.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0459b61b7ec389d75f": {
+    "source": "Psalms 21:5–8",
+    "text": "He asked You for life; You gave it to him, length of days forever and ever.\nHis glory is great through Your deliverance; You bestow splendor and majesty upon him.\nYou make him a blessing forever, gladdening him with the joy of Your presence.\nFor the king trusts in the Eternal; through the chesed (steadfast love) of the Most High, he will not be shaken.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-05c3ae83e0814ac49f": {
+    "source": "Psalms 18:17–20",
+    "text": "God reached down from on high and took hold of me, drew me out of deep waters.\nGod rescued me from my powerful enemy and from those who hated me, for they were stronger than I.\nThey confronted me on the day of my disaster, but the Eternal became my support.\nGod brought me out into open space and set me free, because God delighted in me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0e92cb43f4da84710f": {
+    "source": "Psalms 22:13–16",
+    "text": "Many bulls surround me; powerful bulls of Bashan encircle me.\nThey open their mouths against me like a lion tearing prey and roaring.\nI am poured out like water, all my bones pull apart; my heart has become like wax melting within me.\nMy strength is dried up like a potsherd; my tongue sticks to my jaws. You lay me in the dust of death.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-11135cbc0da3c92c9e": {
+    "source": "Psalms 17:5–8",
+    "text": "My steps hold firmly to Your tracks; my feet have not slipped.\nI call to You, God, because You answer me. Turn Your ear toward me and listen to my words.\nShow the wonder of Your chesed (steadfast love), You who save those seeking refuge at Your right hand from their attackers.\nGuard me like the pupil of an eye; shelter me in the shadow of Your wings.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-13c245e1d2023ad8b4": {
+    "source": "Psalms 18:1–4",
+    "text": "For the music director. Of David, servant of the Eternal, who spoke the words of this song to the Eternal on the day God rescued him from all his enemies and from Saul.\nHe said: I love You, Eternal, my strength.\nThe Eternal is my cliff, my fortress, my rescuer; my God is the rock where I take shelter, my shield, the horn of my deliverance, my stronghold.\nI call to the Eternal, worthy of praise, and find rescue from my enemies.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1ba5ae7b5a8f20eeac": {
+    "source": "Psalms 17:9–12",
+    "text": "From the wicked who devastate me, from enemies who surround me, intent on my life.\nThey have shut their hearts tight; their mouths speak arrogantly.\nThey have surrounded our steps; their eyes watch for a chance to bring us to the ground.\nThey are like a lion eager to tear its prey, a young lion waiting in hiding.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-222da52a104529dd98": {
+    "source": "Psalms 18:25–28",
+    "text": "The Eternal repaid me according to my righteousness, according to the cleanness of my hands in God's sight.\nWith the faithful You show faithfulness; with those of integrity You act with integrity.\nWith the pure You show purity; with the crooked You deal shrewdly.\nFor You save an afflicted people and bring down proud eyes.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-22f7ce69d717f528cb": {
+    "source": "Psalms 18:21–24",
+    "text": "The Eternal rewarded me according to my righteousness, returned to me according to the cleanness of my hands.\nFor I kept the ways of the Eternal, and did not turn wickedly away from my God.\nAll God's judgments were before me; I did not turn aside from God's statutes.\nI was wholehearted with God, and guarded myself against my wrongdoing.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-252ae3f735c473c574": {
+    "source": "Psalms 21:1–4",
+    "text": "For the music director. A psalm of David.\nEternal, the king rejoices in Your strength; how greatly he celebrates Your deliverance!\nYou have granted him his heart's desire and have not withheld the request on his lips. Selah.\nYou meet him with blessings of goodness; You set a crown of fine gold on his head.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3726c5087c5054edae": {
+    "source": "Psalms 19:13–15",
+    "text": "Who can recognize their own errors? Clear me of hidden faults.\nKeep Your servant back from willful wrongdoing; let it not rule over me. Then I will be whole and free of great transgression.\nMay the words of my mouth and the meditation of my heart be acceptable before You, Eternal, my rock and my redeemer.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3b51971c778ae56ba4": {
+    "source": "Psalms 18:33–36",
+    "text": "God girds me with strength and makes my path whole.\nGod makes my feet like those of deer and sets me on my heights.\nGod trains my hands for battle, so my arms can bend a bronze bow.\nYou give me the shield of Your deliverance; Your right hand supports me, and Your gentleness makes me great.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4152b5bb975733eb3c": {
+    "source": "Psalms 22:9–12",
+    "text": "'Let him place his trust in the Eternal. Let God rescue him, since God delights in him.'\nYet You brought me out of the womb, made me feel secure at my mother's breast.\nFrom birth I was cast upon You; from my mother's womb You have been my God.\nDo not be far from me, for distress is near and there is no one to help.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-43148ce26b0308c068": {
+    "source": "Psalms 21:9–12",
+    "text": "Your hand will find all Your enemies; Your right hand will find those who hate You.\nYou will make them like a blazing oven when You appear; the Eternal will swallow them in anger, and fire will consume them.\nYou will destroy their fruit from the earth, their descendants from among humanity.\nThey intended evil against you and devised a plot they cannot carry out.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4324a5fc40b13a64de": {
+    "source": "Psalms 20:5–8",
+    "text": "May God grant you what your heart desires and fulfill all your plans.\nWe will sing for joy at your deliverance and raise our banners in the name of our God. May the Eternal fulfill all your requests.\nNow I know that the Eternal has saved the anointed one, answering him from the holy heavens with the saving might of God's right hand.\nSome invoke chariots, others horses; we invoke the name of the Eternal our God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-44ca4a5c85edbe1290": {
+    "source": "Psalms 24:9–10",
+    "text": "Lift up your heads, gates! Lift up, ancient doorways, so the Sovereign of glory may enter.\nWho is this Sovereign of glory? The Eternal of hosts is the Sovereign of glory. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-44cd93a5b48c6262e9": {
+    "source": "Psalms 17:13–15",
+    "text": "Rise, Eternal, confront them and bring them down. Rescue my life from the wicked with Your sword.\nRescue me by Your hand, Eternal, from those whose portion is this earthly life. You fill their bellies from Your hidden stores; their children have their fill and leave what remains to their young.\nAs for me, in justice I will behold Your face; when I awaken, Your likeness will satisfy me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-46bf22e3e42d8741a4": {
+    "source": "Psalms 17:1–4",
+    "text": "A prayer of David. Hear my plea for justice, Eternal; attend to my cry. Listen to my prayer, spoken without deceit.\nLet my vindication come from You; may Your eyes see what is right.\nYou have examined my heart, visited me at night, refined me and found nothing; I resolved that my mouth would not transgress.\nIn human affairs, by the words of Your lips, I have kept away from the paths of the violent.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4820f87df1dcf063c8": {
+    "source": "Psalms 18:37–40",
+    "text": "You make room for my strides beneath me; my ankles do not give way.\nI pursue my enemies and overtake them; I do not turn back until they are defeated.\nI strike them down so they cannot rise; they fall beneath my feet.\nYou gird me with strength for battle; You subdue those who rise up against me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5042adc4a813f3c41f": {
+    "source": "Psalms 22:29–32",
+    "text": "For sovereignty belongs to the Eternal, who rules over the nations.\nAll the prosperous of the earth will eat and bow down; before God will kneel all who descend to dust, those who cannot keep themselves alive.\nFuture generations will serve God; the Sovereign will be spoken of to the coming generation.\nThey will come and tell of God's righteousness to a people yet to be born, for God has acted.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-521f54b1f957521a2f": {
+    "source": "Psalms 18:45–48",
+    "text": "As soon as they hear of me, they obey me; foreigners come cringing before me.\nForeigners lose heart and tremble as they emerge from their strongholds.\nThe Eternal lives! Blessed is my rock; exalted is the God of my deliverance.\nGod avenges me and subdues peoples beneath me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5c9b42e16ba4942580": {
+    "source": "Psalms 22:17–20",
+    "text": "Dogs surround me; a gang of evildoers encircles me; like a lion at my hands and feet. [The last Hebrew phrase is difficult.]\nI can count all my bones; they stare and gloat over me.\nThey divide my garments among themselves and cast lots for my clothing.\nBut You, Eternal, do not stay far away; my strength, hurry to help me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5f99345f1b817937d9": {
+    "source": "Psalms 16:1–4",
+    "text": "A miktam (poem) of David. Guard me, God, because I have taken refuge in You.\nI say to the Eternal: You are my Sovereign; I have no good apart from You.\nAs for the holy people in the land, the noble ones, all my delight is in them.\nThe sorrows of those who rush after another god multiply. I will pour none of their offerings of blood or carry their names on my lips.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-60f1af3ef5d8179620": {
+    "source": "Psalms 19:1–4",
+    "text": "For the music director. A psalm of David.\nThe heavens tell of God's glory; the expanse declares the work of God's hands.\nDay pours speech into day, and night conveys knowledge to night.\nThere is no speech, no spoken word; their voice is not heard.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-75a6d47dd852c1c340": {
+    "source": "Psalms 18:13–16",
+    "text": "Before the brightness of God's presence the clouds swept past, bringing hail and burning coals.\nThe Eternal thundered in the heavens; the Most High gave voice, with hail and burning coals.\nGod sent out arrows and scattered them; lightning flashed in abundance and threw them into confusion.\nThe beds of the waters appeared; the foundations of the world lay exposed at Your rebuke, Eternal, at the blast of the breath of Your nostrils.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-791226c03d29e3413f": {
+    "source": "Psalms 22:5–8",
+    "text": "Our ancestors trusted in You; they trusted, and You rescued them.\nThey cried to You and escaped; they trusted in You and were not put to shame.\nBut I am a worm, hardly human, scorned by people and despised by the crowd.\nEveryone who sees me mocks me, curls their lips and shakes their head.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8195868969786c128b": {
+    "source": "Psalms 19:9–12",
+    "text": "The instructions of the Eternal are upright, bringing joy to the heart; the mitzvah (commandment) of the Eternal is clear, giving light to the eyes.\nAwe of the Eternal is pure and endures forever; the judgments of the Eternal are true, righteous altogether.\nThey are more desirable than gold, than an abundance of fine gold, and sweeter than honey dripping from the comb.\nThrough them, too, Your servant is warned; keeping them brings great reward.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8ae2fef3d0c1474a89": {
+    "source": "Psalms 16:9–11",
+    "text": "So my heart is glad and my whole being rejoices; even my flesh rests securely.\nFor You will not abandon my nefesh (life) to Sheol, or let Your faithful one see the pit.\nYou show me the path of life: fullness of joy in Your presence, delight at Your right hand forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8de38840539341ce9a": {
+    "source": "Psalms 20:9–10",
+    "text": "They have bowed and fallen; we have risen and stand firm.\nEternal, save! May the Sovereign answer us on the day we call.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8e42e7b8225cce2720": {
+    "source": "Psalms 24:1–4",
+    "text": "A psalm of David. The earth and everything in it belong to the Eternal, the world and all who dwell in it.\nFor God founded it upon the seas and established it upon the rivers.\nWho may ascend the mountain of the Eternal? Who may stand in God's holy place?\nOne with clean hands and a pure heart, who has not invoked My life falsely or sworn deceitfully. [The Hebrew shifts to the first person here.]",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-93a9d8969ff5ca03f0": {
+    "source": "Psalms 23:1–4",
+    "text": "A psalm of David. The Eternal is my shepherd; I lack nothing.\nGod lets me rest in grassy meadows and leads me beside resting waters.\nGod restores my nefesh (soul) and guides me along paths of righteousness for the sake of God's name.\nEven when I walk through a valley of deepest darkness, I fear no evil, because You are with me; Your rod and Your staff comfort me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-93cac8bc92f81eb2ef": {
+    "source": "Psalms 18:41–44",
+    "text": "You make my enemies turn their backs to me; I destroy those who hate me.\nThey cry for help, but no one saves them; they cry to the Eternal, but God does not answer.\nI grind them like dust in the wind; I empty them out like mud from the streets.\nYou rescue me from the quarrels of a people; You make me head of nations. A people I did not know serves me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-983456cd406071446a": {
+    "source": "Psalms 18:49–51",
+    "text": "You rescue me from my enemies; You lift me above those who rise against me; You deliver me from a violent man.\nTherefore I thank You among the nations, Eternal, and sing to Your name.\nGod brings great deliverance to the king and shows chesed (steadfast love) to the anointed one, to David and his descendants forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a8dc95f382a4da8da4": {
+    "source": "Psalms 20:1–4",
+    "text": "For the music director. A psalm of David.\nMay the Eternal answer you on the day of distress; may the name of the God of Jacob lift you to safety.\nMay God send you help from the sanctuary and sustain you from Zion.\nMay God remember all your offerings and regard your burnt offering with favor. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-af727696b851d47a24": {
+    "source": "Psalms 21:13–14",
+    "text": "You will make them turn their backs as you aim your bowstrings toward their faces.\nRise high, Eternal, in Your strength; we will sing and make music in praise of Your might.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bd062791282591de87": {
+    "source": "Psalms 18:5–8",
+    "text": "The cords of death wrapped around me; torrents of destruction terrified me.\nThe cords of Sheol surrounded me, the snares of death lay in my path.\nIn my distress I called to the Eternal; I cried for help to my God. From the holy sanctuary my voice was heard; my cry reached God's ears.\nThe earth heaved and shook, the foundations of the mountains trembled and surged, for God was angry.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bf0ed6df97262ee5ad": {
+    "source": "Psalms 18:9–12",
+    "text": "Smoke rose from God's nostrils; consuming fire came from God's mouth, glowing coals blazed forth.\nGod bent the heavens down and descended, thick darkness beneath God's feet.\nGod mounted a keruv (cherub) and flew, soaring on the wings of the wind.\nGod made darkness a hiding place, a shelter all around: dark waters and dense clouds.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c3fa9e69a50e95a419": {
+    "source": "Psalms 22:1–4",
+    "text": "For the music director, according to 'The Deer of the Dawn.' A psalm of David.\nMy God, my God, why have You forsaken me? Far from my rescue are the words of my roaring.\nMy God, I call by day and You do not answer; at night, and I find no rest.\nYet You are holy, enthroned amid the praises of Israel.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c4c72f67f7e98597a6": {
+    "source": "Psalms 22:25–28",
+    "text": "For God did not despise or reject the suffering of the afflicted, or hide from them; when they cried out, God listened.\nFrom You comes my praise in the great assembly; I will fulfill my vows before those who stand in awe of You.\nThe humble will eat and be satisfied; those who seek the Eternal will offer praise. May your hearts live forever!\nAll the ends of the earth will remember and turn back to the Eternal; all the families of the nations will bow down before You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cee97ceeb814fed6ce": {
+    "source": "Psalms 24:5–8",
+    "text": "Such a person will receive blessing from the Eternal and vindication from the God of their deliverance.\nThis is the generation that seeks God, that seeks Your face: Jacob. Selah.\nLift up your heads, gates! Rise, ancient doorways, so the Sovereign of glory may enter.\nWho is this Sovereign of glory? The Eternal, mighty and strong, the Eternal, mighty in battle.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cf0058d152750f0951": {
+    "source": "Psalms 23:5–6",
+    "text": "You set a table before me in the presence of those who trouble me; You anoint my head with oil, my cup overflows.\nSurely goodness and chesed (steadfast love) will pursue me all the days of my life, and I will return to the house of the Eternal for length of days.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cf3d6373ce1b3215d2": {
+    "source": "Psalms 22:21–24",
+    "text": "Rescue my nefesh (life) from the sword, my one precious life from the grip of the dog.\nSave me from the lion's mouth; from the horns of wild oxen You have answered me.\nI will tell Your name to my siblings; in the midst of the assembly I will praise You.\nYou who stand in awe of the Eternal, offer praise! All descendants of Jacob, honor God; all descendants of Israel, stand in awe.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d071c255706655f780": {
+    "source": "Psalms 16:5–8",
+    "text": "The Eternal is my chosen portion and my cup; You hold my lot secure.\nThe boundary lines have fallen for me in pleasant places; a beautiful inheritance is mine.\nI bless the Eternal who counsels me; even at night my deepest being instructs me.\nI keep the Eternal before me always. With God at my right hand, I will not stumble.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-eb5de3fe5802f208fe": {
+    "source": "Psalms 18:29–32",
+    "text": "You light my lamp; the Eternal, my God, brightens my darkness.\nWith You I can charge a troop; with my God I can leap over a wall.\nGod's way is whole; the word of the Eternal is refined and a shield for everyone who takes refuge in God.\nFor who is God apart from the Eternal? Who is a rock other than our God?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fb28d0c30cc428c287": {
+    "source": "Psalms 19:5–8",
+    "text": "Yet their measure goes out through all the earth, their words to the world's farthest edge. God has set a tent for the sun among them.\nIt comes out like a bridegroom from his wedding canopy, rejoicing like an athlete about to run a course.\nIt rises from one end of the heavens and circles to the other; nothing is hidden from its heat.\nThe Torah (teaching) of the Eternal is whole, restoring the nefesh (soul); the testimony of the Eternal is trustworthy, making the inexperienced wise.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
