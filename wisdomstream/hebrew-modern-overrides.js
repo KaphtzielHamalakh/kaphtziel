@@ -1180,6 +1180,266 @@
     "source": "Psalms 25:5–8",
     "text": "Guide me in your truth and teach me, for you are the God who saves me. I wait for you all day.\nRemember your compassion and your chesed (steadfast love), Eternal One; they have been with us from ancient times.\nDo not hold the wrongs of my youth or my transgressions against me. Remember me with your steadfast love, for the sake of your goodness, Eternal One.\nThe Eternal is good and upright, and therefore teaches those who have gone astray the way to walk.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-05399c887a695b454e": {
+    "source": "Psalms 40:9–12",
+    "text": "I delight in doing Your will, my God; Your Torah (teaching) is deep within me.\nI have proclaimed tzedek (righteousness) in the great assembly. Look, I have not restrained my lips; You know, Eternal One.\nI have not concealed Your righteousness in my heart. I have spoken of Your emunah (faithfulness) and Your deliverance; I have not hidden Your chesed (steadfast love) and Your truth from the great assembly.\nYou, Eternal One, will not withhold Your rachamim (compassion) from me; Your steadfast love and truth will always protect me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-09835ec756a0092453": {
+    "source": "Psalms 42:5–8",
+    "text": "I remember these things and pour out my nefesh (living self): how I walked in the crowd and led the procession to the house of God, with voices of joy and thanksgiving, a festive multitude.\nWhy are you bowed down, my nefesh (living self)? Why are you in turmoil within me? Hope in God, for I will yet give thanks for the saving help of God's presence.\nMy God, my nefesh (living self) is bowed down within me. So I remember You from the land of the Jordan and the Hermon ranges, from Mount Mitzar.\nTehom (the deep) calls to tehom at the sound of Your waterfalls. All Your breakers and waves have swept over me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0a1cb0ec43519be64e": {
+    "source": "Psalms 37:37–40",
+    "text": "Observe the person of integrity and look at the upright; a future awaits those who seek shalom (peace).\nBut those who rebel will be destroyed together; the future of the wicked will be cut off.\nThe deliverance of the righteous comes from the Eternal, their stronghold in a time of distress.\nThe Eternal helps and rescues them, delivers them from the wicked and saves them, because they have taken refuge in God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0c95bdfbe96803fb5f": {
+    "source": "Psalms 44:17–20",
+    "text": "because of the voice of those who mock and revile, in the presence of enemies and those who seek revenge.\nAll this has come upon us, yet we have not forgotten You or been false to Your brit (covenant).\nOur heart has not turned back; our steps have not strayed from Your path,\nyet You have crushed us in the place of jackals and covered us with deep darkness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1c6dd717983c9ed9b6": {
+    "source": "Psalms 38:5–8",
+    "text": "For my wrongs have risen above my head; like a heavy load, they are more than I can bear.\nMy wounds stink and fester because of my foolishness.\nI am bent over, bowed down deeply; all day I go about mourning.\nFor my loins are filled with burning, and there is no soundness in my flesh.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-23f171b45b00d78d40": {
+    "source": "Psalms 39:9–12",
+    "text": "Rescue me from all my wrongs; do not make me the object of a fool's scorn.\nI have become silent and will not open my mouth, for You have done this.\nRemove Your affliction from me; I am consumed by the blows of Your hand.\nWhen You discipline people with rebuke for wrongdoing, You dissolve what they treasure like a moth devouring cloth. Every person is hevel (vapor, fleeting breath). Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-27f9e3475e9006bc48": {
+    "source": "Psalms 35:13–16",
+    "text": "Yet when they fell ill, I wore sackcloth. I humbled my nefesh (living self) with fasting, and my prayer returned to my own heart.\nI went about mourning as I would for a friend or a brother; I bowed down in grief, as one mourning a mother.\nBut when I stumbled, they rejoiced and gathered against me; attackers I did not know gathered against me, tearing at me without ceasing.\nAmid cruel, mocking jeers, they gnashed their teeth at me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-29ea3860c29bfba831": {
+    "source": "Psalms 36:5–8",
+    "text": "They plot harm on their beds, set themselves on a path that is no good, and do not reject evil.\nEternal One, Your chesed (steadfast love) reaches the heavens, Your emunah (faithfulness) the clouds.\nYour righteousness is like the mighty mountains; Your justice is like the great deep. You save human beings and animals, Eternal One.\nHow precious is Your chesed (steadfast love), God! Human beings take refuge in the shelter of Your wings.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-29f9fad68eefcabea2": {
+    "source": "Psalms 41:13–14",
+    "text": "You have upheld me in my integrity and set me before You forever.\nBlessed is the Eternal, the God of Israel, from eternity to eternity. Amen and amen.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2e5494a33ebe53b268": {
+    "source": "Psalms 37:33–36",
+    "text": "The Eternal will not abandon the righteous into their hands or let them be condemned when they are judged.\nHope in the Eternal and keep God's way, and God will lift you up to inherit the land. You will see the wicked cut off.\nI saw a wicked, ruthless person spreading out like a flourishing native tree.\nThen they passed away and were gone; I looked for them and could not find them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-39ea3eccf9070dd2fe": {
+    "source": "Psalms 39:5–8",
+    "text": "Let me know, Eternal One, my end and the measure of my days. Let me know how fleeting I am.\nLook, You have made my days a few handbreadths; my lifetime is nothing before You. Everyone, even when standing firm, is only hevel (vapor, fleeting breath). Selah.\nPeople walk about as a shadow; their turmoil is hevel (vapor, fleeting breath). They accumulate possessions without knowing who will gather them.\nAnd now, what do I wait for, Adonai (Divine Sovereign)? My hope is in You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-407c4dd007253f1fff": {
+    "source": "Psalms 35:25–28",
+    "text": "Do not let them say to themselves, “Aha, just what we wanted!” Do not let them say, “We have swallowed this person up.”\nMay all who rejoice in my harm be disgraced together; may those who exalt themselves over me be clothed in shame and humiliation.\nMay those who desire justice for me shout for joy and rejoice. May they always say, “Great is the Eternal, who desires shalom (well-being) for God's servant.”\nMy tongue will speak of Your righteousness, Your praise all day long.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4301801619fa5b0e15": {
+    "source": "Psalms 37:9–12",
+    "text": "For those who do harm will be cut off, and those who hope in the Eternal will inherit the land.\nIn a little while the wicked will be gone. You will look carefully at their place and they will not be there.\nThe humble will inherit the land and delight in abundant shalom (peace).\nThe wicked plot against the righteous and gnash their teeth at them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-47027e8a3167c6046f": {
+    "source": "Psalms 39:13–14",
+    "text": "Hear my tefillah (prayer), Eternal One, and listen to my cry. Do not be silent before my tears, for I am a stranger with You, a sojourner like all my ancestors.\nLook away from me, so I can regain my strength before I depart and am no longer here.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-471ff93126de98d602": {
+    "source": "Psalms 38:1–4",
+    "text": "A psalm of David, for remembrance.\nEternal One, do not rebuke me in Your anger or discipline me in Your fury.\nFor Your arrows have struck deep into me, and Your hand has come down upon me.\nThere is no soundness in my flesh because of Your anger; there is no shalom (wholeness) in my bones because of my wrongdoing.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-487c807e398acd1446": {
+    "source": "Psalms 38:9–12",
+    "text": "I am numb and deeply crushed; I cry out from the anguish of my heart.\nAdonai (Divine Sovereign), all my longing lies before You, and my sighing is not hidden from You.\nMy heart pounds, my strength has left me, and even the light of my eyes has gone.\nThose who love me and my friends stand away from my affliction, and those close to me keep their distance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4d39115690600a9115": {
+    "source": "Psalms 43:1–4",
+    "text": "Vindicate me, God, and defend my cause against a nation without faithfulness. Rescue me from the deceitful and unjust.\nFor You are the God of my refuge. Why have You rejected me? Why do I walk about mourning under the pressure of the enemy?\nSend out Your light and Your truth. Let them guide me; let them bring me to Your holy mountain and Your dwelling places.\nThen I will come to the altar of God, to God, my deepest joy. I will give thanks to You with a lyre, God, my God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4d6696f4b1489e94b8": {
+    "source": "Psalms 36:13",
+    "text": "There the workers of harm have fallen, pushed down and unable to rise.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4e13fb5a510a029f45": {
+    "source": "Psalms 42:9–12",
+    "text": "By day the Eternal commands chesed (steadfast love); by night God's song is with me, a tefillah (prayer) to the God of my life.\nI say to God, my rock, “Why have You forgotten me? Why do I walk in mourning under the pressure of the enemy?”\nWith a crushing pain in my bones, my adversaries taunt me, asking me all day, “Where is your God?”\nWhy are you bowed down, my nefesh (living self)? Why are you in turmoil within me? Hope in God, for I will yet give thanks to my God, who lifts up my face.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5166f468537f3301e6": {
+    "source": "Psalms 37:13–16",
+    "text": "Adonai (Divine Sovereign) laughs at them, knowing that their day is coming.\nThe wicked draw their swords and bend their bows to strike down the poor and needy, to slaughter those who walk uprightly.\nTheir swords will enter their own hearts, and their bows will be broken.\nBetter is the little that the righteous have than the abundance of many wicked people.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-524a8a65dc760f292a": {
+    "source": "Psalms 35:9–12",
+    "text": "Then my nefesh (living self) will rejoice in the Eternal and delight in God's deliverance.\nEvery bone in my body will say: “Eternal One, who is like You? You rescue the poor from those stronger than they are, the poor and needy from those who rob them.”\nViolent witnesses rise against me and question me about things I know nothing about.\nThey repay me with evil for good, leaving me bereft.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-58342588bcd5293b3b": {
+    "source": "Psalms 38:17–20",
+    "text": "For I said, “Do not let them rejoice over me or boast against me when my foot slips.”\nFor I am on the verge of falling, and my pain is always before me.\nI acknowledge my wrongdoing; I am troubled by my sin.\nMy enemies are vigorous and strong, and those who hate me without cause are many.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5e52e18d5c631e4904": {
+    "source": "Psalms 36:9–12",
+    "text": "They drink their fill from the abundance of Your house, and You give them water from the stream of Your delights.\nFor with You is the source of life; in Your light we see light.\nExtend Your chesed (steadfast love) to those who know You, Your righteousness to the upright in heart.\nDo not let the foot of arrogance come against me or the hand of the wicked drive me away.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6f2206ea194e9b3cbf": {
+    "source": "Psalms 38:21–23",
+    "text": "Those who repay good with evil oppose me because I pursue what is good.\nDo not abandon me, Eternal One, my God; do not be far from me.\nHurry to my help, Adonai, my deliverance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-70d423356eedc5f980": {
+    "source": "Psalms 43:5",
+    "text": "Why are you bowed down, my nefesh (living self)? Why are you in turmoil within me? Hope in God, for I will yet give thanks to my God, who lifts up my face.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-72f44c9620496ca49b": {
+    "source": "Psalms 35:5–8",
+    "text": "May they be like chaff in the wind, driven away by the messenger of the Eternal.\nMay their way be dark and slippery, with the messenger of the Eternal pursuing them.\nFor without cause they hid their net in a pit for me; without cause they dug a trap for my life.\nMay disaster come upon them unawares; may the net they hid catch them, and may they fall into that very disaster.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7814a075911b65ab28": {
+    "source": "Psalms 44:9–12",
+    "text": "In God we have boasted all day, and we will thank Your name forever. Selah.\nYet You have rejected us and humiliated us, and You no longer go out with our armies.\nYou turn us back before the enemy, and those who hate us plunder us.\nYou hand us over like sheep for slaughter and scatter us among the nations.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8340869b078a991456": {
+    "source": "Psalms 39:1–4",
+    "text": "For the music leader, for Jeduthun. A psalm of David.\nI said, “I will guard my ways so I do not do wrong with my tongue; I will keep my mouth muzzled while the wicked are before me.”\nI was speechless in silence. I kept quiet, even from speaking good, and my pain grew worse.\nMy heart grew hot within me; as I reflected, a fire burned. Then I spoke with my tongue:",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-87342ba9257da6f241": {
+    "source": "Psalms 44:21–24",
+    "text": "If we had forgotten the name of our God and spread out our hands to a foreign god,\nwould God not discover this? For God knows the secrets of the heart.\nYet for Your sake we are killed all day long; we are regarded as sheep for slaughter.\nWake up! Why do You sleep, Adonai (Divine Sovereign)? Rise up; do not reject us forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8cb9974ecb35f299c1": {
+    "source": "Psalms 37:29–32",
+    "text": "The righteous will inherit the land and dwell on it forever.\nThe mouth of the righteous speaks chokhmah (wisdom), and their tongue speaks justice.\nThe Torah (teaching) of their God is in their heart; their steps do not falter.\nThe wicked watch the righteous and seek to kill them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8d5200f4720087e57e": {
+    "source": "Psalms 41:1–4",
+    "text": "For the music leader. A psalm of David.\nHappy is the person who considers the needs of the poor; on a day of trouble the Eternal will rescue them.\nThe Eternal will protect them and sustain their life. May they be blessed in the land; do not hand them over to the desires of their enemies.\nThe Eternal will support them on their sickbed. You transform their bed of suffering during their illness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-93b1485636db1c4b15": {
+    "source": "Psalms 40:1–4",
+    "text": "For the music leader. A psalm of David.\nI waited and waited for the Eternal, who bent toward me and heard my cry for help.\nGod lifted me from the roaring pit, from the muddy depths, set my feet on a rock, and made my steps firm.\nGod put a new song in my mouth, praise to our God. Many will see, stand in awe, and trust in the Eternal.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9b61a7c3d51ce0279d": {
+    "source": "Psalms 35:1–4",
+    "text": "Of David. Eternal One, contend with those who contend with me; fight those who fight me.\nTake up a shield and a buckler, and rise to my aid.\nDraw the spear and bar the way of those who pursue me. Say to my nefesh (living self), “I am your deliverance.”\nMay those who seek my life be disgraced and humiliated; may those who plan my harm turn back in shame.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9c83ca694acb362a59": {
+    "source": "Psalms 35:21–24",
+    "text": "They gape at me and say, “Aha, aha! Our own eyes have seen it!”\nYou have seen, Eternal One. Do not remain silent; Adonai, do not be far from me.\nWake up and rise to my defense, my God and Sovereign, to plead my cause.\nJudge me according to Your tzedek (righteousness), Eternal One, my God; do not let them rejoice over me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9f3384e495b35d82cb": {
+    "source": "Psalms 44:25–27",
+    "text": "Why do You hide Your face and forget our suffering and oppression?\nFor our nefesh (living self) sinks to the dust; our bodies cling to the ground.\nRise to our aid and redeem us for the sake of Your chesed (steadfast love).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a345f5736ab7e964cc": {
+    "source": "Psalms 44:1–4",
+    "text": "For the music leader. A maskil (reflective song) of the children of Korach.\nGod, we heard with our own ears; our ancestors told us of the work You accomplished in their days, in times long ago.\nWith Your hand You dispossessed nations and planted our ancestors; You afflicted peoples and caused our ancestors to spread out.\nFor they did not inherit the land by their sword, nor did their own arm save them. It was Your right hand, Your arm, and the light of Your presence, because You favored them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a6d8c820efa30662bd": {
+    "source": "Psalms 37:17–20",
+    "text": "For the arms of the wicked will be broken, but the Eternal sustains the righteous.\nThe Eternal knows the days of those who live with integrity, and their inheritance will endure forever.\nThey will not be put to shame in a time of trouble; in days of famine they will have enough.\nFor the wicked will perish, and the enemies of the Eternal will vanish like the richness of the pastures; they will vanish in smoke.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a81df441dc1d4ba4e0": {
+    "source": "Psalms 37:1–4",
+    "text": "Of David. Do not become angry over those who do harm; do not envy those who act unjustly.\nFor they will soon wither like grass and fade like green plants.\nTrust in the Eternal and do good; dwell in the land and cultivate emunah (faithfulness).\nFind delight in the Eternal, and God will give you the desires of your heart.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a833a5aa11c8ca67b2": {
+    "source": "Psalms 40:5–8",
+    "text": "Happy is the person who places their trust in the Eternal and does not turn to the arrogant or those who stray into falsehood.\nYou have done so much, Eternal One, my God; Your wonders and Your plans for us are beyond comparison. If I declare and speak of them, they are too many to count.\nYou did not desire sacrifice or offerings of grain; You opened my ears. You did not ask for a burnt offering or a sin offering.\nThen I said, “Here I am. In the scroll of the book it is written about me.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ab5f85bfe194a5e7b4": {
+    "source": "Psalms 37:5–8",
+    "text": "Entrust your way to the Eternal; trust in God, and God will act.\nGod will bring forth your righteousness like the light and your justice like the midday sun.\nBe still before the Eternal and wait patiently for God. Do not become angry over someone whose schemes succeed.\nLet go of anger and abandon fury; do not become agitated, for it leads only to harm.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b5dd53d84fcddb6e36": {
+    "source": "Psalms 37:21–24",
+    "text": "The wicked borrow and do not repay; the righteous show grace and give.\nFor those whom God blesses will inherit the land, while those whom God curses will be cut off.\nThe steps of a person are made firm by the Eternal, who delights in their way.\nThough they stumble, they will not be thrown down, for the Eternal holds their hand.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c53bf36ca23bf70862": {
+    "source": "Psalms 41:5–8",
+    "text": "I said, “Eternal One, show me grace; heal my nefesh (living self), for I have wronged You.”\nMy enemies speak ill of me: “When will this person die and their name disappear?”\nWhen one comes to see me, they speak falsehood, gathering malice in their heart; when they go outside, they spread it.\nAll who hate me whisper together against me; they imagine the worst for me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c6baeba0940c95ed40": {
+    "source": "Psalms 40:13–16",
+    "text": "For innumerable troubles surround me. My wrongs have caught up with me and I cannot see; they outnumber the hairs of my head, and my heart has failed me.\nBe willing to rescue me, Eternal One. Hurry to my help, Eternal One.\nMay those who seek to destroy my life be disgraced and put to shame together; may those who desire my harm turn back in humiliation.\nMay those who say to me, “Aha, aha!” be appalled at their own shame.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d64d8125f7e2286001": {
+    "source": "Psalms 44:13–16",
+    "text": "You sell Your people for nothing and make no profit from their price.\nYou make us the object of our neighbors' scorn, mocked and derided by those around us.\nYou make us a byword among the nations, an object of head-shaking among peoples.\nAll day my disgrace is before me, and shame covers my face,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-df0bfebf902762fe67": {
+    "source": "Psalms 42:1–4",
+    "text": "For the music leader. A maskil (reflective song) of the children of Korach.\nAs a deer longs for streams of water, so my nefesh (living self) longs for You, God.\nMy nefesh (living self) thirsts for God, for the living God. When will I come and see the face of God?\nMy tears have been my bread day and night, as people ask me all day, “Where is your God?”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e856eee35772e4e5cb": {
+    "source": "Psalms 41:9–12",
+    "text": "“Something deadly has taken hold of this person, and now that they lie down, they will never rise again.”\nEven my close friend, whom I trusted and who ate my bread, has raised their heel against me.\nBut You, Eternal One, show me grace and raise me up, and I will repay them.\nBy this I know that You delight in me: my enemy does not shout in triumph over me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e8c465aac7b862ee1d": {
+    "source": "Psalms 36:1–4",
+    "text": "For the music leader. Of David, servant of the Eternal.\nRebellion speaks to the wicked within my heart: there is no awe of God before their eyes.\nFor they flatter themselves in their own eyes, too much to discover and hate their wrongdoing.\nThe words of their mouths are harmful and deceitful; they have ceased to act wisely or do good.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ee6185fa79b7518402": {
+    "source": "Psalms 35:17–20",
+    "text": "Adonai (Divine Sovereign), how long will You watch? Rescue my life from their destruction, my only life from young lions.\nI will thank You in a great assembly and praise You among a vast people.\nDo not let those who are my enemies without reason rejoice over me; do not let those who hate me without cause wink at one another.\nFor they do not speak shalom (peace); they devise deceitful words against those who live quietly in the land.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f868d33fb55c77e719": {
+    "source": "Psalms 38:13–16",
+    "text": "Those who seek my life set traps; those who seek my harm speak of ruin and devise deceit all day long.\nBut I do not hear, like someone who is deaf; I do not open my mouth, like someone who cannot speak.\nI have become like someone who does not hear and has no reply in their mouth.\nFor I wait for You, Eternal One; You will answer, Adonai, my God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f98ad9119c24703838": {
+    "source": "Psalms 44:5–8",
+    "text": "You are my Sovereign, God; command deliverance for Jacob.\nThrough You we push back our adversaries; through Your name we trample those who rise against us.\nFor I do not trust in my bow, and my sword cannot save me.\nFor You have saved us from our adversaries, and You have put those who hate us to shame.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fce3e39d92e34272fd": {
+    "source": "Psalms 40:17–18",
+    "text": "May all who seek You rejoice and be glad in You. May those who love Your deliverance always say, “Great is the Eternal!”\nI am poor and needy, yet Adonai (Divine Sovereign) is mindful of me. You are my help and my rescuer. My God, do not delay.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fe1cb4660ea7802d29": {
+    "source": "Psalms 37:25–28",
+    "text": "I was young and now I am old, but I have not seen the righteous abandoned or their children begging for bread.\nThey are always giving generously and lending, and their descendants are a blessing.\nTurn away from evil and do good, and dwell securely forever.\nFor the Eternal loves justice and does not abandon the faithful. They are protected forever, but the descendants of the wicked are cut off.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
