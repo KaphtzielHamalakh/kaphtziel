@@ -1440,6 +1440,261 @@
     "source": "Psalms 37:25–28",
     "text": "I was young and now I am old, but I have not seen the righteous abandoned or their children begging for bread.\nThey are always giving generously and lending, and their descendants are a blessing.\nTurn away from evil and do good, and dwell securely forever.\nFor the Eternal loves justice and does not abandon the faithful. They are protected forever, but the descendants of the wicked are cut off.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-004672ea7eeca2b694": {
+    "source": "Psalms 49:9–12",
+    "text": "For the ransom of their nefesh (living self) is too costly; it remains beyond reach forever.\nNo one can live on forever and never see the grave.\nFor we see that the wise die; fools and the thoughtless perish together and leave their wealth to others.\nIn their minds their houses are eternal, their dwellings last for generations. They name lands after themselves.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-04490e2455ab27c4be": {
+    "source": "Psalms 51:21",
+    "text": "Then You will delight in righteous sacrifices, burnt offerings, and whole offerings; then bulls will be offered upon Your altar.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0637e8198b4732ee0a": {
+    "source": "Psalms 49:5–8",
+    "text": "I will incline my ear to a proverb and unfold my riddle to the music of a lyre.\nWhy should I fear in days of trouble, when the wrongdoing of those who follow at my heels surrounds me?\nThey trust in their wealth and boast of their abundant riches.\nNo one can redeem a sibling or give God a ransom for their life.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-08969f5277a6220556": {
+    "source": "Psalms 48:13–15",
+    "text": "Circle Zion, walk around her, and count her towers.\nPay attention to her ramparts, examine her palaces, so that you can tell a future generation:\nThis is God, our God forever and ever, who will guide us until death.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-12f85fd148d4eace2f": {
+    "source": "Psalms 53:5–7",
+    "text": "Do those who do harm understand nothing? They devour my people as they eat bread and do not call upon God.\nThere they trembled with terror where there was no cause for fear, for God scattered the bones of those camped against you. You put them to shame, because God rejected them.\nMay deliverance for Israel come from Zion! When God restores the fortunes of God's people, Jacob will exult and Israel will rejoice.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-159956186e488e26dd": {
+    "source": "Psalms 55:5–8",
+    "text": "My heart writhes within me, and the terrors of death have fallen upon me.\nFear and trembling come over me, and horror envelops me.\nI said, “If only I had wings like a dove, I would fly away and rest.”\nLook, I would wander far away and spend the night in the wilderness. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1b4ea053c46048b5f4": {
+    "source": "Psalms 53:1–4",
+    "text": "For the music leader, to the tune of Machalat. A maskil (reflective song) of David.\nThe fool says in their heart, “There is no God.” They have become corrupt, doing abominable wrong; no one does good.\nGod looks down from the heavens upon human beings to see whether anyone has understanding, anyone seeks God.\nAll have turned away; together they have become corrupt. There is no one doing good, not even one.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2061ec148f26d6f8e8": {
+    "source": "Psalms 56:13–14",
+    "text": "I am bound by vows to You, God; I will offer You thanks.\nFor You have rescued my nefesh (living self) from death, my feet from stumbling, so that I may walk before God in the light of life.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2d646828a95b2541bc": {
+    "source": "Psalms 52:1–4",
+    "text": "For the music leader. A maskil (reflective song) of David,\nwhen Doeg the Edomite went and told Saul, saying, “David has gone to the house of Ahimelech.”\nWhy do you boast of evil, mighty one? God's chesed (steadfast love) endures all day.\nYour tongue devises destruction, like a sharpened razor, working deceit.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-38c0e9fefccfcdbde5": {
+    "source": "Psalms 48:1–4",
+    "text": "A song, a psalm of the children of Korach.\nGreat is the Eternal and greatly praised, in the city of our God, upon the holy mountain.\nBeautiful in elevation, the joy of all the earth, is Mount Zion, in the far reaches of the north, the city of the great Sovereign.\nWithin her palaces, God is known as a stronghold.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3a3e86dd3e58ba2a90": {
+    "source": "Psalms 54:5–8",
+    "text": "For strangers have risen against me and ruthless people seek my life; they have not set God before them. Selah.\nLook, God is my helper; Adonai (Divine Sovereign) is among those who sustain my life.\nMay the harm return to my adversaries; in Your faithfulness put an end to them.\nI will offer You a freewill sacrifice; I will thank Your name, Eternal One, for it is good.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-53687b8abb9e1c1dcb": {
+    "source": "Psalms 56:5–8",
+    "text": "In God, whose word I praise, in God I trust; I will not fear. What can flesh do to me?\nAll day they distort my words; all their thoughts about me are for evil.\nThey gather and lurk, watching my footsteps, hoping to take my life.\nWill they escape because of their wrongdoing? In anger, bring down the peoples, God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5662bb5d8198dd09f2": {
+    "source": "Psalms 45:13–16",
+    "text": "The people of Tyre will come with gifts; the rich among the people will seek your favor.\nThe king's daughter is glorious within the palace; her clothing is intertwined with gold.\nIn embroidered garments she is led to the king; her young women companions follow her and are brought to you.\nThey are led with joy and rejoicing; they enter the palace of the king.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-56999e34231ab7e80d": {
+    "source": "Psalms 52:5–8",
+    "text": "You love evil more than good, falsehood more than speaking what is right. Selah.\nYou love all devouring words, you deceitful tongue.\nGod will tear you down forever, seize you and pull you from your tent, uproot you from the land of the living. Selah.\nThe righteous will see and stand in awe, and they will laugh at you:",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5745381e9b5427a175": {
+    "source": "Psalms 46:9–12",
+    "text": "Come, see the works of the Eternal, who has brought devastation upon the earth.\nGod brings wars to an end throughout the earth, breaks the bow, shatters the spear, and burns the chariots with fire.\nLet go, and know that I am God. I will be exalted among the nations, exalted throughout the earth.\nThe Eternal of heavenly hosts is with us; the God of Jacob is our stronghold. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5caa056647cefa8519": {
+    "source": "Psalms 55:1–4",
+    "text": "For the music leader, with stringed instruments. A maskil (reflective song) of David.\nListen, God, to my tefillah (prayer); do not hide Yourself from my plea.\nAttend to me and answer me. I am restless in my complaint and groan,\nbecause of the voice of the enemy, the oppression of the wicked; they heap trouble upon me and hate me in their anger.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-65bb02461667414bb6": {
+    "source": "Psalms 54:9",
+    "text": "For You have rescued me from every distress, and my eyes have seen the defeat of my enemies.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7a7079fd68b3c58f49": {
+    "source": "Psalms 51:9–12",
+    "text": "Purify me with hyssop and I will be clean; wash me and I will be whiter than snow.\nLet me hear gladness and joy; let the bones You crushed rejoice.\nHide Your face from my sins and wipe away all my wrongdoing.\nCreate a pure heart in me, God, and renew a steadfast ruach (spirit) within me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7b558efcb43bf4e4df": {
+    "source": "Psalms 55:21–24",
+    "text": "They raise their hands against those at peace with them; they violate their brit (covenant).\nTheir speech is smoother than butter, yet war is in their heart. Their words are softer than oil, yet they are drawn swords.\nCast your burden upon the Eternal, who will sustain you. God will never allow the righteous to be shaken.\nBut You, God, will bring them down to the pit of destruction. People of bloodshed and deceit will not live half their days. As for me, I trust in You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7c5102936f4f448bd3": {
+    "source": "Psalms 55:9–12",
+    "text": "I would hurry to a place of refuge from the raging wind and storm.\nConfuse, Adonai (Divine Sovereign), divide their speech, for I have seen violence and conflict in the city.\nDay and night these circle her walls, and wrongdoing and misery are within her.\nDestruction is in her midst; oppression and deceit never leave her public square.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-838966115f3c7fffa6": {
+    "source": "Psalms 48:9–12",
+    "text": "What we have heard we have now seen in the city of the Eternal of heavenly hosts, the city of our God. God will establish her forever. Selah.\nGod, we contemplate Your chesed (steadfast love) within Your sanctuary.\nLike Your name, God, Your praise reaches the ends of the earth; Your right hand is filled with righteousness.\nMay Mount Zion rejoice and the daughters of Judah exult because of Your judgments.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-83a28ea140f460707f": {
+    "source": "Psalms 51:17–20",
+    "text": "Adonai (Divine Sovereign), open my lips, and my mouth will declare Your praise.\nFor You do not desire sacrifice, or I would give it; You take no pleasure in burnt offerings.\nThe sacrifices of God are a broken ruach (spirit); a broken and crushed heart, God, You will not despise.\nIn Your favor, do good to Zion; rebuild the walls of Jerusalem.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8bb5cd3e81d03136ec": {
+    "source": "Psalms 47:5–8",
+    "text": "God chooses our inheritance for us, the pride of Jacob whom God loves. Selah.\nGod ascends with a teruah (joyful blast), the Eternal with the sound of the shofar (ram's horn).\nSing to God, sing! Sing to our Sovereign, sing!\nFor God is Sovereign of all the earth; sing a maskil (reflective song).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-90b98cd2845c77bf01": {
+    "source": "Psalms 51:1–4",
+    "text": "For the music leader. A psalm of David,\nwhen Nathan the prophet came to him, after David had gone to Bathsheba.\nShow me grace, God, according to Your chesed (steadfast love); in the abundance of Your rachamim (compassion), wipe away my transgressions.\nWash me thoroughly of my wrongdoing and cleanse me of my sin.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-961be381908d2f04e5": {
+    "source": "Psalms 49:1–4",
+    "text": "For the music leader. A psalm of the children of Korach.\nHear this, all peoples; listen, all who inhabit the world.\nPeople of humble origin and of high standing, rich and poor together.\nMy mouth will speak words of wisdom, and my heart's reflection will bring understanding.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-97a752f8e9a536ede7": {
+    "source": "Psalms 45:5–8",
+    "text": "In your splendor, ride forth and prevail for truth, humility, and tzedek (justice); may your right hand teach you wondrous deeds.\nYour arrows are sharp; peoples fall beneath you, struck in the hearts of the king's enemies.\nYour throne, given by God, endures forever and ever; the scepter of your kingdom is a scepter of justice.\nYou love righteousness and hate wrongdoing. Therefore God, your God, has anointed you with oil of joy above your companions.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9a4d3b32f8ba2acbd7": {
+    "source": "Psalms 50:1–4",
+    "text": "A psalm of Asaph. The Mighty One, God, the Eternal speaks, summoning the earth from sunrise to sunset.\nFrom Zion, the perfection of beauty, God shines forth.\nOur God comes and will not be silent. Fire consumes before the Divine, and a fierce storm rages all around.\nGod calls to the heavens above and to the earth, to judge God's people.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a000f73507af956d31": {
+    "source": "Psalms 56:9–12",
+    "text": "You have counted my wanderings. Put my tears in Your flask; are they not in Your book?\nThen my enemies will turn back on the day I call. This I know: God is for me.\nIn God I praise the word; in the Eternal I praise the word.\nIn God I trust; I will not fear. What can human beings do to me?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a0e1d1892ebc8a0347": {
+    "source": "Psalms 51:5–8",
+    "text": "For I know my transgressions, and my sin is always before me.\nAgainst You, You alone, I have sinned and done what is evil in Your sight, so that You are right when You speak and blameless when You judge.\nLook, I was brought forth in wrongdoing, and in sin my mother conceived me.\nLook, You desire truth in the innermost places; within what is hidden, You teach me chokhmah (wisdom).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a12078755ac21c4dfa": {
+    "source": "Psalms 49:17–20",
+    "text": "Do not be afraid when someone becomes wealthy, when the splendor of their house increases.\nFor when they die, they will take nothing with them; their splendor will not follow them down.\nThough they bless themselves during their lifetime, and people praise you when you prosper,\nthey will join the generation of their ancestors, who will never again see light.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a143ed60cb3ac5a834": {
+    "source": "Psalms 50:17–20",
+    "text": "You hate discipline and throw my words behind you.\nWhen you see a thief, you join them, and you share in the company of those who commit adultery.\nYou let your mouth loose for evil, and your tongue binds itself to deception.\nYou sit and speak against your sibling; you slander the child of your own mother.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a45cde56b74ef77d49": {
+    "source": "Psalms 50:9–12",
+    "text": "I will take no bull from your house, nor goats from your pens.\nFor every animal of the forest is mine, the beasts upon a thousand hills.\nI know every bird of the mountains, and all the creatures of the field are with me.\nIf I were hungry, I would not tell you, for the world and everything in it are mine.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a5a6b2db149f03057c": {
+    "source": "Psalms 56:1–4",
+    "text": "For the music leader, to the tune of The Silent Dove of Faraway Places. A mikhtam (inscribed song) of David, when the Philistines seized him in Gath.\nShow me grace, God, for people pursue me; all day those who fight me oppress me.\nMy adversaries pursue me all day, for many fight against me arrogantly.\nOn the day I am afraid, I put my trust in You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-aaad0e41be5fad0156": {
+    "source": "Psalms 46:5–8",
+    "text": "There is a river whose streams bring joy to the city of God, the holy dwelling place of the Most High.\nGod is in her midst; she will not be shaken. God will help her at the break of dawn.\nThe nations roar, kingdoms totter; God sounds a voice, and the earth melts.\nThe Eternal of heavenly hosts is with us; the God of Jacob is our stronghold. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-adf061590ad27d50fd": {
+    "source": "Psalms 55:13–16",
+    "text": "It is not an enemy who taunts me, for that I could bear; it is not someone who hates me who boasts against me, for I could hide from them.\nIt is you, my equal, my companion and my intimate friend,\nwith whom I shared sweet counsel; we walked together amid the throng in the house of God.\nMay death surprise them; may they go down alive into Sheol (realm of the dead), for evil is in their homes and within them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b5c6d71e2ad248a49c": {
+    "source": "Psalms 54:1–4",
+    "text": "For the music leader, with stringed instruments. A maskil (reflective song) of David,\nwhen the people of Ziph came and told Saul, “Is David not hiding among us?”\nGod, save me through Your name and vindicate me through Your gevurah (strength).\nGod, hear my tefillah (prayer); listen to the words of my mouth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c080d4995d9e9af869": {
+    "source": "Psalms 55:17–20",
+    "text": "But I will call to God, and the Eternal will save me.\nEvening, morning, and noon I will speak my anguish and groan, and God will hear my voice.\nGod redeems my nefesh (living self) in shalom (peace) from the battle against me, for many are arrayed against me.\nGod will hear and humble them, the One enthroned from ancient times. Selah. For they do not change and have no awe of God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c929305807d558060d": {
+    "source": "Psalms 49:21",
+    "text": "Those who live in honor without understanding are like animals that perish.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ca1ab60f988eb57d55": {
+    "source": "Psalms 50:21–23",
+    "text": "You have done these things and I remained silent. You imagined I would be like you. I will rebuke you and lay it all before your eyes.\nUnderstand this, you who forget God, lest I tear you apart and there be no one to rescue you.\nWhoever offers todah (thanksgiving) as a sacrifice honors me; to the one who sets their way in order I will show God's deliverance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d0f7d4e2e7229e058c": {
+    "source": "Psalms 45:9–12",
+    "text": "All your garments are scented with myrrh, aloes, and cassia; from ivory palaces, stringed instruments gladden you.\nDaughters of kings are among your honored guests; at your right stands the queen, adorned with gold of Ophir.\nListen, daughter, look and incline your ear; forget your people and the house of your father.\nThe king will desire your beauty; he is your lord, so bow before him.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d302bcb5c20cc75057": {
+    "source": "Psalms 46:1–4",
+    "text": "For the music leader. A song of the children of Korach, to the tune of Alamot.\nGod is our shelter and strength, a help readily found in times of distress.\nTherefore we will not be afraid though the earth changes and the mountains tumble into the heart of the seas.\nThough their waters roar and foam, though mountains tremble at their surging. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d328da9c0a0692fa23": {
+    "source": "Psalms 50:5–8",
+    "text": "Gather to me my faithful ones, those who make my brit (covenant) through sacrifice.\nThe heavens declare God's righteousness, for God is the judge. Selah.\nListen, my people, and I will speak; Israel, I will testify against you. I am God, your God.\nI do not rebuke you for your sacrifices; your burnt offerings are always before me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d4c3ce2940d56e6041": {
+    "source": "Psalms 51:13–16",
+    "text": "Do not cast me from Your presence, and do not take Your holy ruach (spirit) from me.\nRestore to me the joy of Your deliverance, and sustain me with a willing spirit.\nI will teach those who transgress Your ways, and those who sin will return to You.\nRescue me from bloodguilt, God of my deliverance; my tongue will sing of Your righteousness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-da77170470bbdc1337": {
+    "source": "Psalms 50:13–16",
+    "text": "Do I eat the flesh of bulls or drink the blood of goats?\nOffer God todah (thanksgiving) as a sacrifice, and fulfill your vows to the Most High.\nCall upon me on a day of distress; I will rescue you and you will honor me.\nBut to the wicked, God says: What right have you to recite my statutes or carry my brit (covenant) upon your lips?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e02b55ea8b1e76cc76": {
+    "source": "Psalms 47:9–10",
+    "text": "God reigns over the nations; God sits upon the holy throne.\nThe nobles of the peoples gather with the people of the God of Abraham, for the guardians of the earth belong to God, who is greatly exalted.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e9ec27fa5727c7ab78": {
+    "source": "Psalms 47:1–4",
+    "text": "For the music leader. A psalm of the children of Korach.\nClap your hands, all peoples; cry out to God with voices of joy.\nFor the Eternal, the Most High, is awe-inspiring, a great Sovereign over all the earth.\nGod subdues peoples beneath us and nations beneath our feet.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f6791ce77424244144": {
+    "source": "Psalms 48:5–8",
+    "text": "For look, the kings assembled and advanced together.\nThey saw, and were astonished; they were terrified and fled in haste.\nTrembling seized them there, anguish like that of a woman in labor.\nWith an east wind You shatter the ships of Tarshish.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f8c691292de12da1d5": {
+    "source": "Psalms 49:13–16",
+    "text": "Yet a person in honor does not remain; like animals, they perish.\nThis is their path, their folly, and those who come after them approve of their words. Selah.\nLike sheep they are appointed for Sheol (realm of the dead); death will shepherd them. The upright will rule over them in the morning; their form will wear away in Sheol, far from their dwelling.\nBut God will redeem my nefesh (living self) from the hand of Sheol (realm of the dead), for God will take me. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fbe920f4a1b1c1c6ec": {
+    "source": "Psalms 45:1–4",
+    "text": "For the music leader, to the tune of Lilies. A maskil (reflective song) of the children of Korach, a song of love.\nMy heart overflows with good words. I recite my composition for the king; my tongue is the pen of a skillful scribe.\nYou are the fairest among people; grace has been poured upon your lips. Therefore God has blessed you forever.\nStrap your sword to your thigh, mighty warrior, in your majesty and splendor.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fc60d076a39e8e155d": {
+    "source": "Psalms 52:9–11",
+    "text": "Look at the person who did not make God their refuge, who trusted in their great wealth and took strength in their destructive acts.\nBut I am like a flourishing olive tree in the house of God; I trust in God's chesed (steadfast love) forever and ever.\nI will thank You forever because of what You have done; I will hope in Your name, for it is good, in the presence of Your faithful ones.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fe9587bb6d2c5f668a": {
+    "source": "Psalms 45:17–18",
+    "text": "Your children will take the place of your ancestors; you will appoint them as rulers throughout the land.\nI will make your name remembered for every generation, and peoples will thank you forever and ever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
