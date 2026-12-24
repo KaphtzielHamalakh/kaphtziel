@@ -955,6 +955,231 @@
     "source": "Psalms 19:5–8",
     "text": "Yet their measure goes out through all the earth, their words to the world's farthest edge. God has set a tent for the sun among them.\nIt comes out like a bridegroom from his wedding canopy, rejoicing like an athlete about to run a course.\nIt rises from one end of the heavens and circles to the other; nothing is hidden from its heat.\nThe Torah (teaching) of the Eternal is whole, restoring the nefesh (soul); the testimony of the Eternal is trustworthy, making the inexperienced wise.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-00fcf610fb1542ccb4": {
+    "source": "Psalms 33:13–16",
+    "text": "From heaven the Eternal looks down and sees all humanity.\nFrom the divine dwelling place God watches all who inhabit the earth.\nThe One who forms their hearts together understands all their deeds.\nA king is not saved by the size of his army; a mighty warrior is not rescued by great strength.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-03a108ca702691f3ca": {
+    "source": "Psalms 25:17–20",
+    "text": "The troubles in my heart have grown; bring me out of my distress.\nSee my suffering and struggle, and lift away all my wrongs.\nSee how many enemies I have, how violently they hate me.\nGuard my life and rescue me; do not let me be disgraced, for I have taken refuge in you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0662f190ad2f74335a": {
+    "source": "Psalms 27:5–8",
+    "text": "For God will shelter me in a sukkah (shelter) on the day of trouble, hide me in the privacy of the divine tent, and lift me onto a rock.\nNow my head will rise above the enemies surrounding me. I will bring offerings of glad shouts in God's tent; I will sing and make music to the Eternal.\nHear my voice, Eternal One, when I call; be gracious to me and answer.\nMy heart has heard your call: Seek my face. Your face, Eternal One, I seek.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-08e2e6f811c018e9c0": {
+    "source": "Psalms 25:1–4",
+    "text": "Of David. To you, Eternal One, I lift my nefesh (living self).\nMy God, I trust you; do not let me be put to shame or let my enemies celebrate my defeat.\nLet none who hope in you be disgraced. Let shame fall on those who betray without cause.\nShow me your ways, Eternal One; teach me your paths.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-09a3caa179d86cfb18": {
+    "source": "Psalms 34:1–4",
+    "text": "Of David, when he changed his behavior before Abimelech, who drove him away, and he left.\nI will bless the Eternal at every moment; praise of God will always be on my lips.\nMy nefesh (living self) takes pride in the Eternal; let the humble hear and rejoice.\nDeclare the greatness of the Eternal with me; let us lift the divine name together.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1859a966b228c98c60": {
+    "source": "Psalms 31:5–8",
+    "text": "Free me from the net they have hidden for me, for you are my stronghold.\nInto your hand I entrust my ruach (spirit). You have redeemed me, Eternal One, God of truth.\nI hate those who cling to empty illusions; I put my trust in the Eternal.\nI will celebrate and rejoice in your chesed (steadfast love), for you have seen my affliction and known the distress of my soul.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1d668317ed9498e6f4": {
+    "source": "Psalms 29:1–4",
+    "text": "A psalm of David. Give the Eternal, you heavenly beings, give the Eternal glory and strength.\nGive the Eternal the glory due the divine name; bow down before the Eternal in holy splendor.\nThe voice of the Eternal is over the waters. The God of glory thunders; the Eternal is over the vast waters.\nThe voice of the Eternal is powerful; the voice of the Eternal is majestic.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1dffce66262a2d8fde": {
+    "source": "Psalms 34:17–20",
+    "text": "The face of the Eternal is turned against those who do harm, to erase their memory from the earth.\nThey cried out, and the Eternal heard and rescued them from all their troubles.\nThe Eternal is close to the brokenhearted and saves those whose ruach (spirit) has been crushed.\nMany troubles confront the righteous, and the Eternal rescues them from every one.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-20569628bea86e3694": {
+    "source": "Psalms 33:5–8",
+    "text": "God loves tzedakah (righteousness) and justice; the earth is filled with the Eternal's chesed (steadfast love).\nBy the word of the Eternal the heavens were made, and all their hosts by the ruach (breath) of God's mouth.\nGod gathers the waters of the sea into a heap and stores the deep waters in reservoirs.\nLet all the earth stand in awe of the Eternal; let all who inhabit the world be filled with reverence.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-22dd6e24a1273f1852": {
+    "source": "Psalms 29:5–8",
+    "text": "The voice of the Eternal shatters cedars; the Eternal breaks the cedars of Lebanon.\nGod makes Lebanon leap like a calf, and Sirion like a young wild ox.\nThe voice of the Eternal carves out flames of fire.\nThe voice of the Eternal shakes the wilderness; the Eternal shakes the wilderness of Kadesh.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-23deb81e72b6416a95": {
+    "source": "Psalms 31:17–20",
+    "text": "Let your face shine upon your servant; save me in your chesed (steadfast love).\nEternal One, do not let me be disgraced, for I have called to you. Let evildoers be disgraced and fall silent in Sheol (the realm of the dead).\nLet lying lips be silenced, lips that speak arrogantly against the righteous with pride and contempt.\nHow abundant is your goodness, which you have stored up for those who live in awe of you and shown before all humanity to those who take refuge in you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-24d15d9d77c550cd25": {
+    "source": "Psalms 28:5–8",
+    "text": "Because they do not understand the Eternal's deeds or the work of God's hands, God will tear them down and not rebuild them.\nBlessed is the Eternal, who has heard the sound of my pleas.\nThe Eternal is my strength and my shield. My heart trusted in God, and I was helped. My heart rejoices, and I offer thanks in song.\nThe Eternal is strength for the people and a saving refuge for the anointed one.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2799ea11b196910008": {
+    "source": "Psalms 31:1–4",
+    "text": "For the musical director. A psalm of David.\nIn you, Eternal One, I have found refuge; never let me be put to shame. Deliver me in your righteousness.\nTurn your ear toward me; hurry to rescue me. Be my rock of refuge, a fortress that saves me.\nFor you are my rock and my fortress; for the sake of your name, lead me and guide me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2d26487b20bedf078c": {
+    "source": "Psalms 30:5–8",
+    "text": "Sing to the Eternal, you faithful ones, and give thanks at the remembrance of God's holiness.\nDivine anger lasts a moment; divine favor lasts a lifetime. Weeping may stay through the evening, but morning brings a cry of joy.\nIn my ease I said, I will never be shaken.\nEternal One, by your favor you made my mountain stand firm. When you hid your face, I was terrified.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3aac690f87ed1c15ac": {
+    "source": "Psalms 34:21–23",
+    "text": "God guards all their bones; not one is broken.\nEvil will bring the wicked to death, and those who hate the righteous will bear their guilt.\nThe Eternal redeems the lives of God's servants; none who take refuge in God will be condemned.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4113b10253d1e66138": {
+    "source": "Psalms 25:9–12",
+    "text": "God guides the humble in justice and teaches the humble the divine way.\nAll the Eternal's paths are chesed (steadfast love) and truth for those who keep the covenant and its testimonies.\nFor the sake of your name, Eternal One, forgive my wrongdoing, for it is great.\nWhoever lives in awe of the Eternal will be shown the path to choose.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4320ef0355d30970a0": {
+    "source": "Psalms 33:17–20",
+    "text": "A horse is a false hope for deliverance; despite its strength, it cannot save.\nSee, the eye of the Eternal is upon those who live in awe of God, upon those who hope for divine chesed (steadfast love),\nto rescue their lives from death and keep them alive through famine.\nOur nefesh (living self) waits for the Eternal, our help and our shield.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-53dc6e350ad8e1d7c8": {
+    "source": "Psalms 32:5–8",
+    "text": "I made my wrongdoing known to you and did not conceal my guilt. I said, I will confess my transgressions to the Eternal, and you lifted the burden of my sin. Selah.\nTherefore let every faithful person pray to you while you may be found; even a flood of mighty waters will not reach them.\nYou are my hiding place; you protect me from distress and surround me with songs of rescue. Selah.\nI will give you insight and teach you the road to walk; I will offer counsel with my eye upon you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5767eb999e10a6a729": {
+    "source": "Psalms 25:13–16",
+    "text": "They will dwell in well-being, and their descendants will inherit the land.\nThe intimate counsel of the Eternal is for those who live in awe; God makes the covenant known to them.\nMy eyes are always turned toward the Eternal, who will free my feet from the net.\nTurn toward me and be gracious to me, for I am alone and afflicted.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-65c10be43e41e639ea": {
+    "source": "Psalms 32:9–11",
+    "text": "Do not be like a horse or mule without understanding, whose trappings of bit and bridle must hold it in check or it will not come near you.\nMany are the pains of those who do evil, but chesed (steadfast love) surrounds whoever trusts in the Eternal.\nRejoice in the Eternal and be glad, you righteous ones; sing out, all whose hearts are upright.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-72c6b7163f135b931f": {
+    "source": "Psalms 27:9–12",
+    "text": "Do not hide your face from me or turn your servant away in anger. You have been my help; do not abandon or forsake me, God of my deliverance.\nThough my father and mother leave me, the Eternal will take me in.\nTeach me your way, Eternal One; guide me along a level path because of those who watch for my downfall.\nDo not hand me over to the will of my adversaries, for false witnesses have risen against me, breathing violence.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-80eb9f42dc4ada5c4f": {
+    "source": "Psalms 26:1–4",
+    "text": "Of David. Judge me, Eternal One, for I have walked with integrity; I have trusted in the Eternal without wavering.\nExamine me, Eternal One, and put me to the test; refine my innermost feelings and my heart.\nYour chesed (steadfast love) is before my eyes, and I walk in your truth.\nI have not sat with deceptive people, and I will not join those who conceal their intentions.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-82e2abbfed88fd9b56": {
+    "source": "Psalms 34:13–16",
+    "text": "Who desires life and loves the prospect of many days in which to see good?\nGuard your tongue from evil and your lips from deceitful speech.\nTurn away from evil and do good; seek shalom (peace) and pursue it.\nThe eyes of the Eternal are upon the righteous and God's ears are open to their cries.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-83cfdcd560583e3a49": {
+    "source": "Psalms 31:25",
+    "text": "Be strong, and let your hearts take courage, all you who hope in the Eternal.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-87df323bfc4960c9ec": {
+    "source": "Psalms 33:9–12",
+    "text": "For God spoke and it came into being; God commanded and it stood.\nThe Eternal overturns the plans of nations and frustrates the intentions of peoples.\nThe counsel of the Eternal stands forever; the intentions of the divine heart endure from generation to generation.\nHappy is the nation whose God is the Eternal, the people chosen as God's own inheritance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-973111ec1f6e250cf4": {
+    "source": "Psalms 30:13",
+    "text": "so that my whole being may sing to you and never fall silent. Eternal One, my God, I will thank you forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-98a0bdb25f4c19d93d": {
+    "source": "Psalms 27:13–14",
+    "text": "If only I had not trusted that I would see the Eternal's goodness in the land of the living…\nHope in the Eternal. Be strong; let your heart take courage. Hope in the Eternal.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b38cbecee81942ae46": {
+    "source": "Psalms 29:9–11",
+    "text": "The voice of the Eternal sends deer into labor and strips forests bare; in God's sanctuary all cry, Glory!\nThe Eternal sat enthroned over the flood; the Eternal reigns forever.\nMay the Eternal give strength to the people; may the Eternal bless the people with shalom (peace).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b842363711c6185b49": {
+    "source": "Psalms 25:21–22",
+    "text": "May integrity and uprightness protect me, for I hope in you.\nRedeem Israel, God, from all its troubles.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bb74d87bcb8248d80f": {
+    "source": "Psalms 34:9–12",
+    "text": "Taste and see that the Eternal is good; happy is anyone who takes refuge in God.\nStand in awe of the Eternal, you holy ones, for those who live in awe lack nothing.\nYoung lions grow poor and hungry, but those who seek the Eternal lack no good thing.\nCome, children, listen to me; I will teach you yirah (awe) of the Eternal.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c4da01d69a6ad5390b": {
+    "source": "Psalms 34:5–8",
+    "text": "I sought the Eternal, who answered me and rescued me from all my fears.\nThose who look toward God become radiant; their faces will not be covered with shame.\nThis afflicted person cried out, and the Eternal heard, saving them from all their troubles.\nThe messenger of the Eternal encamps around those who live in awe of God and rescues them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c643c9984ec6eccc07": {
+    "source": "Psalms 26:5–8",
+    "text": "I hate gatherings of those who do harm; I will not sit with the wicked.\nI wash my hands in innocence and walk around your altar, Eternal One,\nraising my voice in gratitude and recounting all your wonders.\nEternal One, I love the dwelling place of your house, the place where your glory resides.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c795ad38b691e527b5": {
+    "source": "Psalms 30:9–12",
+    "text": "To you, Eternal One, I call, and I plead with my Sovereign:\nWhat gain is there in my blood, in my descent to the grave? Will dust thank you? Will it proclaim your truth?\nHear me, Eternal One, and be gracious to me; Eternal One, be my help.\nYou turned my mourning into dancing; you removed my sackcloth and clothed me in joy,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d3ee2323498d30306c": {
+    "source": "Psalms 33:21–22",
+    "text": "In God our hearts rejoice, for we trust in the holy name.\nMay your chesed (steadfast love), Eternal One, rest upon us as we place our hope in you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d848a9c55084a0ebd6": {
+    "source": "Psalms 26:9–12",
+    "text": "Do not gather my life with those who do wrong, or my days with people who shed blood,\nwhose hands hold schemes and whose right hands are full of bribes.\nAs for me, I will walk with integrity; redeem me and be gracious to me.\nMy feet stand on level ground; in the assemblies I will bless the Eternal.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-de463ca851ffce2273": {
+    "source": "Psalms 31:13–16",
+    "text": "I have been forgotten, erased from hearts like someone who has died; I have become like a lost vessel.\nI heard the slander of many, terror on every side, as they plotted together against me and schemed to take my life.\nYet I trust in you, Eternal One. I say, You are my God.\nMy times are in your hand; rescue me from my enemies and those who pursue me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dea7e74ed84e4ac29a": {
+    "source": "Psalms 31:21–24",
+    "text": "You hide them in the shelter of your presence from people's schemes; you protect them in a sukkah (shelter) from the quarrel of tongues.\nBlessed is the Eternal, who showed me wondrous chesed (steadfast love) in a besieged city.\nIn my panic I said, I have been cut off from your sight. Yet you heard my pleas when I cried to you for help.\nLove the Eternal, all you faithful ones. The Eternal protects those who are trustworthy and repays the arrogant abundantly.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e1402834e03e67151d": {
+    "source": "Psalms 27:1–4",
+    "text": "Of David. The Eternal is my light and my deliverance; whom should I fear? The Eternal is the stronghold of my life; whom should I dread?\nWhen evildoers came close to devour my flesh, my adversaries and enemies stumbled and fell.\nEven if an army camps against me, my heart will not fear. Even if war rises against me, I will still trust.\nOne thing I have asked of the Eternal; this is what I seek: to live in the house of the Eternal all the days of my life, to behold the divine beauty and seek insight in the sanctuary.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e3ef83b0968db8e3f8": {
+    "source": "Psalms 30:1–4",
+    "text": "A psalm, a song for the dedication of the house, of David.\nI will lift you high, Eternal One, for you drew me up and did not let my enemies rejoice over me.\nEternal One, my God, I cried to you for help and you healed me.\nEternal One, you brought my nefesh (living self) up from Sheol (the realm of the dead); you kept me alive from among those descending into the pit.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e806580cba4c76301c": {
+    "source": "Psalms 28:9",
+    "text": "Save your people and bless your inheritance; shepherd them and carry them forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-eb4f64748971401b36": {
+    "source": "Psalms 31:9–12",
+    "text": "You have not handed me over to my enemy; you have set my feet in an open space.\nBe gracious to me, Eternal One, for I am in distress. My eyes, my soul and my body are worn out with grief.\nMy life is spent in sorrow and my years in sighing; my strength fails because of my wrongdoing, and my bones grow weak.\nAll my enemies mock me; I am a disgrace to my neighbors and a source of fear to those who know me. People who see me in the street flee from me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ebe14b10c8105586d7": {
+    "source": "Psalms 33:1–4",
+    "text": "Sing with joy in the Eternal, you righteous ones; praise befits those who are upright.\nGive thanks to the Eternal with the lyre; make music to God on the ten-stringed harp.\nSing to God a new song; play skillfully with a joyful shout.\nFor the word of the Eternal is upright, and all God's work is done with faithfulness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ec1ced8050a006cd99": {
+    "source": "Psalms 32:1–4",
+    "text": "Of David. A teaching psalm. Happy is the one whose transgression is lifted away, whose sin is covered.\nHappy is anyone whose wrongdoing the Eternal does not count against them and whose spirit holds no deceit.\nWhen I kept silent, my bones wore away as I cried out all day.\nDay and night your hand weighed on me; my vitality dried up in the summer heat. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-edafde8c50b621a2f6": {
+    "source": "Psalms 28:1–4",
+    "text": "Of David. To you, Eternal One, I call. My rock, do not be deaf to me; if you remain silent, I will be like those descending into the pit.\nHear my pleas when I cry to you, when I lift my hands toward your innermost sanctuary.\nDo not drag me away with evildoers and those who cause harm, who speak shalom (peace) to their neighbors while harboring evil in their hearts.\nGive them what their deeds deserve, according to the harm they have done. Give them the consequences of their own actions; repay them in kind.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fe0560eec3588f6f9f": {
+    "source": "Psalms 25:5–8",
+    "text": "Guide me in your truth and teach me, for you are the God who saves me. I wait for you all day.\nRemember your compassion and your chesed (steadfast love), Eternal One; they have been with us from ancient times.\nDo not hold the wrongs of my youth or my transgressions against me. Remember me with your steadfast love, for the sake of your goodness, Eternal One.\nThe Eternal is good and upright, and therefore teaches those who have gone astray the way to walk.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
