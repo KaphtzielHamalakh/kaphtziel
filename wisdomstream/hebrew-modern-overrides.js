@@ -1,0 +1,404 @@
+/* WisdomStream contemporary Hebrew renderings. Reviewed against the public-domain Hebrew Tanach with Nikkud. */
+(function () {
+  const revisions = {
+  "ws-099a6d32f7f541d5dc": {
+    "source": "Ecclesiastes 2:22–24",
+    "text": "What do people get from all their work and the striving of their hearts as they labor under the sun?\nAll their days are painful, their work brings frustration, and even at night their hearts do not rest. This, too, is hevel (vapor, fleeting breath).\nNothing is better for a person than to eat, drink, and let their nefesh (living self) experience goodness in their work. I saw that even this comes from the hand of God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-125c71cef98125dffc": {
+    "source": "Ecclesiastes 4:7–9",
+    "text": "Again I turned and saw hevel (vapor, fleeting breath) under the sun.\nThere is a person alone, with no one beside them, neither child nor sibling. There is no end to their work, and their eyes are never satisfied with wealth. “For whom am I working so hard and depriving my nefesh (living self) of goodness?” This, too, is hevel, a bitter task.\nTwo are better than one, because they receive a good reward for their labor.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-27a2340ff87094c543": {
+    "source": "Ecclesiastes 1:10–12",
+    "text": "Someone might say, “Look, this is something new!” It already existed in times long before us.\nThose who came before are forgotten. Those yet to come will also be forgotten by the people who come after them.\nI, Kohelet, was king over Israel in Jerusalem.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2d53b814625ecba9dd": {
+    "source": "Ecclesiastes 1:7–9",
+    "text": "All the streams flow into the sea, yet the sea never fills. Back to the place where the streams go, they return to flow again.\nAll things are wearisome; no one can put it all into words. The eye is never satisfied with seeing, and the ear never filled with hearing.\nWhat has been will be again, and what has been done will be done again. There is nothing new under the sun.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2d5f394c6a5e0c8eab": {
+    "source": "Ecclesiastes 3:16–18",
+    "text": "I also saw under the sun that in the place of judgment there was wickedness, and in the place of tzedek (justice) there was wickedness.\nI said to myself, “God will judge the righteous and the wicked, because there is a time for every purpose and every deed.”\nI said to myself concerning human beings, “God puts them to the test so that they may see for themselves that they, too, are animals.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2f64467d8afc749ee1": {
+    "source": "Ecclesiastes 3:19–21",
+    "text": "For the fate of human beings and the fate of animals is one and the same: as one dies, so does the other. They all share one ruach (breath, wind, spirit). Human beings have no advantage over animals, for everything is hevel (vapor, fleeting breath).\nAll go to the same place. All came from the dust, and all return to the dust.\nWho knows whether the ruach of human beings rises upward and the ruach of animals descends into the earth?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-34fc3119cef4823c90": {
+    "source": "Ecclesiastes 1:13–15",
+    "text": "I devoted myself to seeking and exploring with wisdom everything done beneath the heavens. It is a bitter task that God has given human beings to struggle with.\nI saw all the deeds done under the sun. Everything is hevel (vapor, fleeting breath), a pursuit of the wind.\nWhat is bent cannot be straightened, and what is missing cannot be counted.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4134fe56d3f02fa6ee": {
+    "source": "Ecclesiastes 4:10–12",
+    "text": "If they fall, one can lift the other up. Pity the person who falls alone, with no one to help them up.\nIf two lie together, they can keep warm. How can one alone stay warm?\nIf someone overpowers the one who is alone, two can stand against the attacker. A cord woven of three strands is not quickly broken.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-49d2722ef154b1c6ba": {
+    "source": "Ecclesiastes 1:4–6",
+    "text": "One generation passes and another arrives, while the earth remains forever.\nThe sun rises, the sun sets, and hurries back to the place where it rises again.\nThe wind goes south and turns north; round and round it goes, returning along its own circuits.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6369d461cf1a493de6": {
+    "source": "Ecclesiastes 3:13–15",
+    "text": "Whenever anyone eats, drinks, and experiences goodness in all their work, that is a gift from God.\nI know that whatever God does will endure forever. Nothing can be added to it or taken away from it. God has done this so that people may stand in awe before the Divine.\nWhat is now has already been; what will be has already been. God seeks what has been driven away.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-65138a5694aedcfc0b": {
+    "source": "Ecclesiastes 2:7–9",
+    "text": "I bought enslaved men and women, and there were people born into slavery in my household. I also owned more herds and flocks than anyone before me in Jerusalem.\nI collected silver and gold, the treasures of kings and provinces. I acquired singers, men and women, and human pleasures, including many concubines (the Hebrew phrase is uncertain).\nI became greater and surpassed everyone who came before me in Jerusalem. My wisdom, too, remained with me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6c42a8e10085f0b1ff": {
+    "source": "Ecclesiastes 2:19–21",
+    "text": "Who knows whether that person will be wise or foolish? They will have control over everything I worked for and used my wisdom to achieve under the sun. This, too, is hevel (vapor, fleeting breath).\nI turned away and let my heart despair over all the work I had done under the sun.\nFor a person may work with wisdom, knowledge, and skill, only to leave their share to someone who did none of the work. This, too, is hevel and a great wrong.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7318fd8b02104c24e3": {
+    "source": "Ecclesiastes 1:1–3",
+    "text": "The words of Kohelet (the Gatherer), son of David, king in Jerusalem.\nHevel (vapor, fleeting breath) upon hevel, says Kohelet. Hevel upon hevel; everything is hevel.\nWhat lasting gain do people find in all the work they do under the sun?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-73cef794f26bd82e3d": {
+    "source": "Ecclesiastes 3:4–6",
+    "text": "A time to weep and a time to laugh; a time to mourn and a time to dance.\nA time to scatter stones and a time to gather stones; a time to embrace and a time to refrain from embracing.\nA time to seek and a time to lose; a time to keep and a time to throw away.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-74f5a8f4e8133021d5": {
+    "source": "Ecclesiastes 4:13–15",
+    "text": "Better a poor and wise young person than an old and foolish king who no longer knows how to heed a warning.\nFor the young person emerged from prison to rule, though born poor within the kingdom.\nI saw all the living who walk under the sun rally around the young successor who would take the king's place.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7681fe81f790b4434d": {
+    "source": "Ecclesiastes 3:1–3",
+    "text": "For everything there is a season, and a fitting time for every purpose under the heavens.\nA time to be born and a time to die; a time to plant and a time to uproot what was planted.\nA time to kill and a time to heal; a time to tear down and a time to build.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7c89882fc1e8b9fb04": {
+    "source": "Ecclesiastes 4:1–3",
+    "text": "Again I saw all the acts of oppression committed under the sun. Look at the tears of the oppressed: no one comforts them. Power rests in the hands of their oppressors, and no one comforts them.\nI considered those who are already dead more fortunate than those who are still alive.\nAnd better off than either are those who have never existed, who have never seen the evil deeds done under the sun.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-865e41f694f043fde7": {
+    "source": "Ecclesiastes 3:10–12",
+    "text": "I have seen the task that God has given human beings to struggle with.\nGod has made everything beautiful in its own time and placed a sense of eternity in human hearts. Yet people cannot grasp the work God has done from beginning to end.\nI know that nothing is better for them than to rejoice and do good during their lives.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8b9ef3dd1c3cd24d60": {
+    "source": "Ecclesiastes 3:7–9",
+    "text": "A time to tear and a time to sew; a time to be silent and a time to speak.\nA time to love and a time to hate; a time for war and a time for shalom (peace).\nWhat lasting gain do workers find in all their labor?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9b27f7b0bc6f4d06d7": {
+    "source": "Ecclesiastes 2:4–6",
+    "text": "I undertook great projects: I built houses for myself and planted vineyards.\nI made gardens and orchards and planted every kind of fruit tree in them.\nI made pools of water to irrigate groves of growing trees.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a48d7820c65cf2a8ed": {
+    "source": "Ecclesiastes 3:22",
+    "text": "I saw that there is nothing better than for people to rejoice in their own deeds, because that is their share. Who can bring them back to see what will happen after them?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a8c2e16c2b0443092b": {
+    "source": "Ecclesiastes 2:25–26",
+    "text": "For who can eat and who can find enjoyment apart from me?\nGod gives wisdom, knowledge, and joy to the person who is pleasing in God's sight. To the one who goes astray, God gives the task of gathering and accumulating things to hand over to the one who is pleasing in God's sight. This, too, is hevel (vapor, fleeting breath), a pursuit of the wind.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ac81955a6d403e67d8": {
+    "source": "Ecclesiastes 4:4–6",
+    "text": "I saw that all hard work and skillful achievement come from one person's envy of another. This, too, is hevel (vapor, fleeting breath), a pursuit of the wind.\nFools fold their hands and consume their own flesh.\nBetter a handful of rest than two handfuls of toil and a pursuit of the wind.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d0ca2df22f3b3dd58d": {
+    "source": "Ecclesiastes 1:16–18",
+    "text": "I said to myself, “Look, I have grown in wisdom beyond everyone who ruled Jerusalem before me. My heart has experienced much wisdom and knowledge.”\nI devoted myself to knowing wisdom, and to knowing madness and folly. I realized that this, too, is a pursuit of the wind.\nFor with great wisdom comes great frustration; those who increase their knowledge increase their pain.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-de2da790dd09f23544": {
+    "source": "Ecclesiastes 2:16–18",
+    "text": "For the wise and the foolish alike are eventually forgotten. In the days to come everything will be forgotten. How is it that the wise die just as the foolish do?\nI came to hate life, because the deeds done under the sun weighed bitterly on me. Everything is hevel (vapor, fleeting breath), a pursuit of the wind.\nI came to hate all the work I did under the sun, because I would have to leave it to the person who comes after me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-df72580267711619ad": {
+    "source": "Ecclesiastes 2:13–15",
+    "text": "I saw that wisdom has an advantage over folly, just as light has an advantage over darkness.\nThe wise have eyes in their heads; fools walk in darkness. Yet I also realized that the same fate overtakes them all.\nI said to myself, “The fate of the fool will overtake me, too. Why, then, have I become so wise?” I said in my heart that this, too, is hevel (vapor, fleeting breath).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e4ff2c5d91d667addb": {
+    "source": "Ecclesiastes 2:10–12",
+    "text": "I denied my eyes nothing they asked for; I kept my heart from no enjoyment. My heart rejoiced in all my work, and this was my share of all that work.\nThen I turned to look at everything my hands had made and all the effort I had spent making it. Everything was hevel (vapor, fleeting breath), a pursuit of the wind. There was no lasting gain under the sun.\nI turned to look at wisdom, madness, and folly. What can the one who comes after the king do, beyond what has already been done?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f850237c11195f3b25": {
+    "source": "Ecclesiastes 2:1–3",
+    "text": "I said to myself, “Come, let me test you with pleasure and let you experience what is good.” This, too, turned out to be hevel (vapor, fleeting breath).\nOf laughter I said, “It is madness,” and of pleasure, “What does it actually accomplish?”\nI explored in my heart how to draw my body toward wine, while my heart still guided me with wisdom, and how to embrace folly until I could see what is good for human beings to do under the heavens during their few days of life.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fc61842398406b9ee8": {
+    "source": "Ecclesiastes 4:16–17",
+    "text": "There was no end to all the people he led, yet those who came later did not rejoice in him. This, too, is hevel (vapor, fleeting breath), a pursuit of the wind.\nWatch your step when you go to the house of God. Draw near to listen rather than offering the sacrifices of fools, for they do not realize they are doing wrong.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0ce702e14021b50466": {
+    "source": "Ecclesiastes 8:10–12",
+    "text": "Then I saw the wicked buried, those who used to come and go from the holy place, and they were forgotten in the city where they had acted this way. This, too, is hevel (vapor, fleeting breath).\nWhen the sentence for an evil deed is not carried out quickly, people's hearts become filled with resolve to do evil.\nEven when someone who goes astray does evil a hundred times and is granted a long life, I know that goodness will come to those who stand in awe of God, who are reverent before the Divine.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-10f23daeb5ce9ca7af": {
+    "source": "Ecclesiastes 7:10–12",
+    "text": "Do not say, “Why were the old days better than these?” Wisdom is not what prompted that question.\nWisdom is good alongside an inheritance, and an advantage to those who see the sun.\nWisdom offers shelter, as money offers shelter. The advantage of knowledge is that wisdom preserves the lives of those who possess it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1b4a0dfafeb404b938": {
+    "source": "Ecclesiastes 5:1–3",
+    "text": "Do not rush to speak, and do not let your heart hurry to utter a word before God. For God is in the heavens and you are on the earth. So let your words be few.\nFor dreams come from many concerns, and the voice of a fool from many words.\nWhen you make a vow to God, do not delay in fulfilling it, for God takes no pleasure in fools. Fulfill what you vow.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1bbce444db9c429ab6": {
+    "source": "Ecclesiastes 7:7–9",
+    "text": "For oppression can drive a wise person mad, and a bribe can corrupt the heart.\nThe end of a thing is better than its beginning; a patient spirit is better than a proud one.\nDo not be quick in your spirit to get angry, for anger settles in the hearts of fools.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1e6e195bf343c252cf": {
+    "source": "Ecclesiastes 8:13–15",
+    "text": "But it will not go well for the wicked, whose days will not be prolonged like a shadow, because they do not stand in awe of God.\nThere is a hevel (vapor, fleeting breath) that happens on earth: righteous people receive what the wicked deserve, and wicked people receive what the righteous deserve. I said that this, too, is hevel.\nSo I praised joy, because there is nothing better for people under the sun than to eat, drink, and rejoice. Joy can accompany them in their labor during the days of life God has given them under the sun.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-258b0b08d8d37ac50d": {
+    "source": "Ecclesiastes 8:4–6",
+    "text": "For the king's word has authority. Who can ask him, “What are you doing?”\nThose who keep a command will experience no harm; a wise heart knows the proper time and judgment.\nEvery purpose has its time and judgment, even though human trouble weighs heavily.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-26ffcc569eb9ce5335": {
+    "source": "Ecclesiastes 6:10–12",
+    "text": "Whatever has been already has its name. What a human being is has been established, and no one can contend with one who is stronger.\nFor many words simply increase hevel (vapor, fleeting breath). What gain is there for humanity?\nWho knows what is good for people during life, through the few days of their fleeting lives, which pass like a shadow? Who can tell anyone what will happen after them under the sun?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-294cb9f491f6f14370": {
+    "source": "Ecclesiastes 11:10",
+    "text": "Remove frustration from your heart and turn suffering away from your body, for childhood and the dawn of life are hevel (vapor, fleeting breath).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2cd10f41dbe237657a": {
+    "source": "Ecclesiastes 5:16–18",
+    "text": "All their days they eat in darkness, with much frustration, sickness, and anger.\nHere is what I have seen to be good and fitting: to eat, drink, and experience goodness in all the work one does under the sun during the few days of life God has given. This is one's share.\nWhen God gives people wealth and possessions, along with the ability to enjoy them, receive their share, and rejoice in their work, that is a gift from God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2d5ea6ca52c253a6ca": {
+    "source": "Ecclesiastes 7:1–3",
+    "text": "A good name is better than fine oil, and the day of death better than the day of birth.\nBetter to go to a house of mourning than to a house of feasting, for death is the end of every human being. Let the living take it to heart.\nSorrow is better than laughter, for a sad face can make the heart better.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-35429ae9dcc62e27e6": {
+    "source": "Ecclesiastes 7:4–6",
+    "text": "The hearts of the wise are in the house of mourning, while the hearts of fools are in the house of celebration.\nBetter to listen to a wise person's rebuke than to listen to the song of fools.\nLike the crackling of thorns beneath a pot is the laughter of a fool. This, too, is hevel (vapor, fleeting breath).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-383e93851fcfd0f33f": {
+    "source": "Ecclesiastes 12:1–3",
+    "text": "Remember your Creator in the days of your youth, before the difficult days come and the years arrive when you say, “I find no pleasure in them.”\nBefore the sun and the light, the moon and the stars, grow dark, and the clouds return after the rain.\nOn the day when the guards of the house tremble, the strong people stoop, the grinders stop because they are few, and those looking through the windows grow dim.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3c4e3bb36d2d29a85b": {
+    "source": "Ecclesiastes 10:10–12",
+    "text": "If an iron blade is blunt and its edge has not been sharpened, much more strength is needed. The advantage of wisdom lies in working skillfully.\nIf the snake bites before it is charmed, there is no advantage to the snake charmer.\nThe words of the wise bring grace; the lips of fools consume them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3f7fa4840129bd20da": {
+    "source": "Ecclesiastes 11:4–6",
+    "text": "Those who watch the wind will never sow; those who gaze at the clouds will never reap.\nJust as you do not know the path of the ruach (breath, wind, spirit), or how bones form in a pregnant womb, you cannot know the work of God, who makes everything.\nSow your seed in the morning, and in the evening do not let your hands rest. You do not know which will succeed, this one or that one, or whether both alike will be good.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4da5eb67154e9b2f24": {
+    "source": "Ecclesiastes 8:1–3",
+    "text": "Who is like the wise, and who knows the meaning of a thing? A person's wisdom lights up their face and transforms its hardness.\nI say: obey the king's command, because of the oath taken before God.\nDo not be hasty to leave his presence, and do not persist in a bad cause, for he can do whatever he pleases.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-54d01e966bc84dd57b": {
+    "source": "Ecclesiastes 10:16–18",
+    "text": "Woe to you, land whose king is a child and whose officials feast in the morning.\nHappy are you, land whose king is of noble birth and whose officials eat at the proper time, for strength rather than drunkenness.\nThrough laziness the roof sags, and through idle hands the house leaks.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5eda5ae9bd488b50ef": {
+    "source": "Ecclesiastes 9:1–3",
+    "text": "I took all this to heart and sought to understand it: the righteous and the wise, and their deeds, are in the hand of God. People cannot know what awaits them, whether love or hatred. Everything lies before them.\nThe same fate comes to everyone: the righteous and the wicked, the good, the ritually pure and impure, those who offer sacrifices and those who do not. What happens to the good happens to those who go astray; to those who take an oath and those who are afraid to swear.\nThis is the evil in everything done under the sun: one fate awaits them all. Human hearts, too, are full of evil and madness throughout their lives, and afterward they go to the dead.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-66eeba9cad97af7fd2": {
+    "source": "Ecclesiastes 12:13–14",
+    "text": "The end of the matter, when everything has been heard: stand in awe of God and keep God's mitzvot (commandments), for this is the whole of human life.\nFor God will bring every deed into judgment, including every hidden thing, whether good or evil.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6eec4d7aba5236aecb": {
+    "source": "Ecclesiastes 11:7–9",
+    "text": "Light is sweet, and it is good for the eyes to see the sun.\nHowever many years people live, let them rejoice in all of them and remember the days of darkness, for there will be many. All that comes is hevel (vapor, fleeting breath).\nRejoice, young person, in your youth, and let your heart gladden you in the days of your youth. Walk in the ways of your heart and the sights of your eyes, knowing that for all these things God will bring you into judgment.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7483387f87b48affd0": {
+    "source": "Ecclesiastes 10:1–3",
+    "text": "Dead flies make a perfumer's oil stink and ferment. A little folly can outweigh wisdom and honor.\nThe heart of the wise inclines to the right, the heart of a fool to the left.\nEven as fools walk down the road, they lack understanding, announcing to everyone that they are foolish.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-768524d7c0f1abcf7f": {
+    "source": "Ecclesiastes 9:16–18",
+    "text": "I said, wisdom is better than strength, yet the wisdom of the poor is despised and their words go unheard.\nThe words of the wise spoken in quiet are heard more readily than the shouting of a ruler among fools.\nWisdom is better than weapons of war, but one wrongdoer can destroy much goodness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7a1b52e6ca65147693": {
+    "source": "Ecclesiastes 8:7–9",
+    "text": "For people do not know what will be. Who can tell them how it will happen?\nNo one has power over the ruach (breath, wind, spirit) to hold it back, nor authority over the day of death. There is no release from war, and wickedness cannot rescue those who practice it.\nI saw all this and gave my heart to every deed done under the sun, in times when one person has power over another to their harm.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7ce1ea2fb0ac20f058": {
+    "source": "Ecclesiastes 11:1–3",
+    "text": "Send your bread out upon the waters, for after many days you will find it again.\nGive a share to seven, even to eight, for you do not know what trouble may come upon the earth.\nWhen clouds are full of rain, they pour it out on the earth. Whether a tree falls south or north, where it falls, there it will lie.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8174600f9511ab4a9b": {
+    "source": "Ecclesiastes 5:7–9",
+    "text": "If you see the poor oppressed and justice and tzedek (justice) stolen in a province, do not be surprised by the matter: one high official is watched by a higher one, and there are still higher officials over them.\nThe produce of the land benefits everyone; even a king depends on a cultivated field.\nThose who love money will never be satisfied with money. Those who love abundance will never be satisfied with their income. This, too, is hevel (vapor, fleeting breath).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8582d54fa02f4358c0": {
+    "source": "Ecclesiastes 12:7–9",
+    "text": "Then the dust returns to the earth as it was, and the ruach (breath, wind, spirit) returns to God who gave it.\nHevel (vapor, fleeting breath) upon hevel, says Kohelet. Everything is hevel.\nBesides being wise, Kohelet also taught the people knowledge. He weighed, examined, and arranged many proverbs.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-86b26373c4960d7277": {
+    "source": "Ecclesiastes 10:4–6",
+    "text": "If a ruler's temper rises against you, do not abandon your place, for calm can put great offenses to rest.\nThere is a wrong I have seen under the sun, like an error issuing from someone in power:\nFolly is placed in lofty positions, while the wealthy sit in lowly ones.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8b5ed543c20970d60c": {
+    "source": "Ecclesiastes 9:4–6",
+    "text": "For whoever is still connected to the living has hope; a living dog is better than a dead lion.\nThe living know that they will die, but the dead know nothing. They have no further reward, for their memory is forgotten.\nTheir love, their hatred, and their envy have already vanished. They will never again have a share in anything done under the sun.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8fe9d47826ed4c7eca": {
+    "source": "Ecclesiastes 10:7–9",
+    "text": "I have seen slaves riding horses and nobles walking on the ground like slaves.\nWhoever digs a pit may fall into it; whoever breaks through a wall may be bitten by a snake.\nThose who quarry stones may be hurt by them; those who split wood may be endangered by it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9188203d5a178b8024": {
+    "source": "Ecclesiastes 7:28–29",
+    "text": "My nefesh (living self) continued seeking what I could not find. I found one man among a thousand, but I found no woman among all these.\nOnly this I found: God made human beings upright, yet they have sought out many schemes.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-96132040e36e473ea0": {
+    "source": "Ecclesiastes 6:4–6",
+    "text": "For it comes as hevel (vapor, fleeting breath) and departs in darkness; its name is covered in darkness.\nIt neither sees the sun nor knows anything, yet it has more rest than the other.\nEven if a person lived a thousand years twice over without experiencing goodness, does everyone not go to the same place?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-96b93f4df85c686663": {
+    "source": "Ecclesiastes 10:19–20",
+    "text": "Bread is made for laughter, wine gladdens life, and money answers everything.\nDo not curse the king even in your thoughts, or curse the rich in your bedroom. A bird of the sky may carry your voice, and a winged creature may repeat the words.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9937ea2fb5eca2702d": {
+    "source": "Ecclesiastes 8:16–17",
+    "text": "When I devoted my heart to knowing wisdom and seeing the activity that takes place on earth, where people's eyes see no sleep by day or night,\nI saw all the work of God, and that people cannot discover the work being done under the sun. However hard they labor to understand it, they will not discover it. Even if the wise claim to know, they cannot fully discover it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a3a01f34f73563287c": {
+    "source": "Ecclesiastes 5:13–15",
+    "text": "That wealth is lost through some misfortune. The owner has a child, yet has nothing left in their hands.\nAs people emerge naked from their mother's womb, naked they leave as they came. They carry away nothing from their work that they can take in their hands.\nThis, too, is a grievous wrong: exactly as they came, they must leave. What gain is there in working for the wind?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a905bef957b298b5d6": {
+    "source": "Ecclesiastes 12:10–12",
+    "text": "Kohelet sought to find words of delight and to write uprightly, words of truth.\nThe words of the wise are like sharp prods, like firmly driven nails are the words of collected sayings. They are given by one shepherd.\nBeyond these, my child, be careful: there is no end to the making of many books, and much study wearies the body.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-abdac4a4aec95585da": {
+    "source": "Ecclesiastes 6:7–9",
+    "text": "All human labor is for the mouth, yet the nefesh (living self) is never filled.\nWhat advantage do the wise have over fools? What advantage does a poor person have who knows how to conduct themselves among the living?\nBetter what the eyes see than the wandering of the nefesh. This, too, is hevel (vapor, fleeting breath), a pursuit of the wind.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b6079d50fdacf7feea": {
+    "source": "Ecclesiastes 12:4–6",
+    "text": "When the doors to the street are closed and the sound of grinding grows faint; when one rises at the sound of a bird, and all the daughters of song are lowered.\nWhen people fear heights and terrors along the road; the almond tree blossoms, the grasshopper drags itself along, and the caper berry fails. For people are going to their eternal home, and mourners circle the street.\nBefore the silver cord is snapped and the golden bowl is broken, before the pitcher shatters at the spring and the wheel breaks at the cistern.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c2ae1753f9c254d85d": {
+    "source": "Ecclesiastes 5:4–6",
+    "text": "Better not to make a vow than to make one and fail to fulfill it.\nDo not let your mouth lead your body into wrongdoing, and do not say in the presence of the messenger, “It was a mistake.” Why should God be angered by your words and destroy the work of your hands?\nFor with many dreams come fleeting things and many words. Stand in awe of God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c38a57a3892f417393": {
+    "source": "Ecclesiastes 9:13–15",
+    "text": "I saw this example of wisdom under the sun, and it seemed great to me.\nThere was a small city with few people in it. A great king came against it, surrounded it, and built huge siegeworks around it.\nA poor and wise man was found there, and by his wisdom he saved the city. Yet no one remembered that poor man.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cab584d473a548354f": {
+    "source": "Ecclesiastes 7:19–21",
+    "text": "Wisdom gives the wise more strength than ten rulers in a city.\nThere is no righteous person on earth who does good and never goes astray.\nDo not take to heart everything people say, lest you hear your servant curse you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cee242e1f21f2d7643": {
+    "source": "Ecclesiastes 6:1–3",
+    "text": "There is an evil I have seen under the sun, and it weighs heavily on humanity.\nGod may give someone wealth, possessions, and honor so that their nefesh (living self) lacks nothing it desires, yet not grant them the power to enjoy it. A stranger consumes it instead. This is hevel (vapor, fleeting breath), a painful affliction.\nA person may have a hundred children and live many years, but if their nefesh is never satisfied with goodness and they are not even given a burial, I say that a stillborn child is better off than they are.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d151579c800dd6676b": {
+    "source": "Ecclesiastes 10:13–15",
+    "text": "Their speech begins with foolishness and ends in harmful madness.\nFools multiply words. No one knows what will happen, and who can tell anyone what will happen after them?\nThe labor of fools exhausts them, for they do not even know the way into town.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d4cfa118b2699387ab": {
+    "source": "Ecclesiastes 9:10–12",
+    "text": "Whatever your hand finds to do, do it with all your strength, for there is no action, planning, knowledge, or wisdom in sheol (realm of the dead), where you are going.\nAgain I saw under the sun that the race does not belong to the swift, the battle to the strong, food to the wise, wealth to the discerning, or favor to the knowledgeable. Time and chance overtake them all.\nFor people do not know their own time. Like fish caught in a cruel net, like birds caught in a snare, human beings are trapped in a time of trouble when it falls upon them suddenly.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dac1ec2082d14c0286": {
+    "source": "Ecclesiastes 7:25–27",
+    "text": "I turned my heart toward knowing, exploring, and seeking wisdom and an explanation, to understand wickedness as folly and foolishness as madness.\nI found more bitter than death the woman who is a trap, whose heart is a net and whose hands are chains. The one who is pleasing to God escapes her, while the one who goes astray is caught by her.\nSee, this is what I found, says Kohelet, adding one thing to another to arrive at an account.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dd4cfd85b55a702457": {
+    "source": "Ecclesiastes 7:22–24",
+    "text": "Your heart knows well that you yourself have cursed others many times.\nI tested all this with wisdom. I said, “I will become wise,” yet wisdom was far from me.\nWhat has been is far away and deep, very deep. Who can discover it?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-de488fa525d61874cd": {
+    "source": "Ecclesiastes 5:19",
+    "text": "For they will dwell little on the passing days of their lives, because God keeps them occupied with joy in their hearts.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e3a074afeaab4cdcc6": {
+    "source": "Ecclesiastes 7:16–18",
+    "text": "Do not be excessively righteous or make yourself overly wise. Why bring ruin upon yourself?\nDo not be excessively wicked, and do not act foolishly. Why die before your time?\nIt is good to hold on to one and not let go of the other, for those who stand in awe of God will come through them all.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-edc4da54515f9d9dde": {
+    "source": "Ecclesiastes 5:10–12",
+    "text": "When wealth increases, so do those who consume it. What advantage is there to its owners beyond seeing it with their own eyes?\nThe sleep of workers is sweet, whether they eat little or much. The abundance of the wealthy gives them no rest.\nThere is a grievous wrong I have seen under the sun: wealth hoarded by its owner to their own harm.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f552bc7b363085f744": {
+    "source": "Ecclesiastes 9:7–9",
+    "text": "Go, eat your bread with joy and drink your wine with a glad heart, for God has already accepted your deeds.\nLet your clothes always be white, and let there be oil on your head.\nEnjoy life with the partner you love throughout the days of your fleeting life that God has given you under the sun, all your fleeting days. This is your share in life and in the work you do under the sun.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f9a48cc99ad2f19997": {
+    "source": "Ecclesiastes 7:13–15",
+    "text": "Look at the work of God: who can straighten what God has bent?\nIn a good day, enjoy the good; on a difficult day, consider this: God made the one alongside the other so that people cannot know anything of what will follow.\nI have seen everything in the days of my fleeting life: righteous people perish despite their righteousness, and wicked people prolong their lives despite their wickedness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  }
+};
+  if (!Array.isArray(window.STILL_CARDS)) return;
+  for (const card of window.STILL_CARDS) {
+    if (!Object.prototype.hasOwnProperty.call(revisions, card.id)) continue;
+    const next = revisions[card.id];
+    if (card.source === next.source && card.credit === "JPS 1917 English translation") {
+      card.text = next.text;
+      card.credit = next.credit;
+    }
+  }
+})();
