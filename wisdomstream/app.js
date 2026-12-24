@@ -151,77 +151,73 @@ function videoCard(c,live){
 }
 
 const VIDEO_SPACING=6;
+const fingerprintCache=new WeakMap();
 function readingFingerprint(c){
  if(!c||c.video||c.art)return c?.id;
+ if(fingerprintCache.has(c))return fingerprintCache.get(c);
  const t=(c.text||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
  if(!t)return c.id;
  let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);
- return 't:'+t.length+':'+(h>>>0).toString(36);
+ const value='t:'+t.length+':'+(h>>>0).toString(36);fingerprintCache.set(c,value);return value;
 }
 const creatorKey=s=>(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function videoCreator(c){
  const channel=creatorKey(c.channel), publisher=creatorKey(c.source), teacher=creatorKey(c.author);
- // Credit the person featured on the card, but treat readings uploaded by
- // Jayasara as one rotation shelf, even when their featured teachers differ.
  if([channel,publisher,teacher].some(key=>key.includes('jayasara')||key.includes('jaya sara')))return 'samaneri jayasara';
  return teacher||channel||publisher||c.id;
 }
-function mixForDiscovery(pool,recent,scoped=false){
- const ids=new Set(), fingerprints=new Set(), oldText=new Set([...recent].map(id=>readingFingerprint(byId.get(id)))), fresh=[], familiar=[], freshClips=[], familiarClips=[];
- for(const c of shuffled(pool)){
-  const signature=readingFingerprint(c);
-  if(ids.has(c.id)||fingerprints.has(signature))continue;
-  ids.add(c.id);fingerprints.add(signature);
-  const seen=recent.has(c.id)||oldText.has(signature);
-  (c.video?(seen?familiarClips:freshClips):(seen?familiar:fresh)).push(c);
+function roundRobin(items,key){
+ const shelves=new Map();
+ for(const c of shuffled(items)){
+  const k=key(c);
+  if(!shelves.has(k))shelves.set(k,[]);
+  shelves.get(k).push(c);
  }
- const arrange=items=>scoped?shuffled(items):balanceCatalog(shuffled(items));
- const clips=list=>{
-  const shelves=new Map();
-  for(const clip of shuffled(list)){
-   const key=videoCreator(clip);
-   if(!shelves.has(key))shelves.set(key,[]);
-   shelves.get(key).push(clip);
-  }
-  const ordered=[];let previous;
-  while(shelves.size){
-   const keys=shuffled([...shelves.keys()]);
-   if(keys.length>1&&keys[0]===previous)[keys[0],keys[1]]=[keys[1],keys[0]];
-   for(const key of keys){
-    const queue=shelves.get(key);
-    ordered.push(queue.pop());previous=key;
-    if(!queue.length)shelves.delete(key);
-   }
-  }
-  return ordered;
- };
- const readings=[...arrange(fresh),...arrange(familiar)];
- const videos=[...clips(freshClips),...clips(familiarClips)];
- const out=[];let v=0;
- for(let i=0;i<readings.length;i++){
-  out.push(readings[i]);
-  if((i+1)%VIDEO_SPACING===0&&v<videos.length)out.push(videos[v++]);
+ const ordered=[];let previous;
+ while(shelves.size){
+  const keys=shuffled([...shelves.keys()]);
+  if(keys.length>1&&keys[0]===previous)[keys[0],keys[1]]=[keys[1],keys[0]];
+  for(const k of keys){const q=shelves.get(k);ordered.push(q.pop());previous=k;if(!q.length)shelves.delete(k);}
  }
- return out.concat(videos.slice(v));
+ return ordered;
 }
-function balanceCatalog(items){
- const art=[], video=[], byGroup=new Map();
- for(const c of items){
-  if(c.art){art.push(c);continue;}
-  if(c.video){video.push(c);continue;}
-  if(!byGroup.has(c.group))byGroup.set(c.group,[]);
-  byGroup.get(c.group).push(c);
+function interleave(primary,secondary,preferredSpacing){
+ if(!primary.length)return secondary;
+ if(!secondary.length)return primary;
+ // Spread media over the whole cycle rather than gathering unseen clips at its end.
+ const out=[];let j=0;
+ const spacing=Math.max(1,Math.min(preferredSpacing,Math.ceil(primary.length/secondary.length)));
+ for(let i=0;i<primary.length;i++){
+  out.push(primary[i]);
+  if((i+1)%spacing===0&&j<secondary.length)out.push(secondary[j++]);
  }
- const queues=shuffled([...byGroup.values()]), result=[];
- let read=0;
- while(queues.length){
-  for(let i=queues.length-1;i>=0;i--){
-    result.push(queues[i].pop());
-    if(++read%4===0&&art.length)result.push(art.pop());
-    if(!queues[i].length)queues.splice(i,1);
-  }
+ return out.concat(secondary.slice(j));
+}
+function mixForDiscovery(pool,recent,scoped=false){
+ const rank=new Map(), textRank=new Map();
+ let n=0;
+ for(const id of recent){
+  if(!rank.has(id))rank.set(id,n);
+  const fingerprint=id.startsWith('t:')?id:readingFingerprint(byId.get(id));
+  if(fingerprint&&!textRank.has(fingerprint))textRank.set(fingerprint,n);
+  n++;
  }
- return result.concat(art,video);
+ const ids=new Set(), fingerprints=new Set(), fresh=[], familiar=[];
+ // Keep one stable representative of identical reading text, even when it has multiple IDs.
+ for(const c of pool){
+  const fingerprint=readingFingerprint(c);
+  if(ids.has(c.id)||fingerprints.has(fingerprint))continue;
+  ids.add(c.id);fingerprints.add(fingerprint);
+  const recency=Math.min(rank.get(c.id)??Infinity,textRank.get(fingerprint)??Infinity);
+  if(recency===Infinity)fresh.push(c);else familiar.push({card:c,recency});
+ }
+ const readings=fresh.filter(c=>!c.video&&!c.art), art=fresh.filter(c=>c.art), clips=fresh.filter(c=>c.video);
+ const balanced=scoped?roundRobin(readings,c=>creatorKey(c.author)||c.id):roundRobin(readings,c=>c.group);
+ const newOrder=interleave(interleave(balanced,shuffled(art),4),roundRobin(clips,videoCreator),VIDEO_SPACING);
+ // Every unread card precedes EVERY previously seen card (including video).
+ // When the complete catalog has been explored, recycle least-recently seen first;
+ // this avoids repeated openings even across launches and refreshes.
+ return newOrder.concat(familiar.sort((a,b)=>b.recency-a.recency).map(x=>x.card));
 }
 async function refreshVideoLibrary(){
  const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),15000);
@@ -244,12 +240,7 @@ async function refreshVideoLibrary(){
   try{localStorage.setItem(VIDEO_CACHE,JSON.stringify(raw));}catch{}
   if(JSON.stringify(incoming)===JSON.stringify(VIDEO_ITEMS))return true;
   VIDEO_ITEMS=incoming;
-  catalog=composeCatalog();
-  for(const item of VIDEO_ITEMS)byId.set(item.id,item);
-  renderFilters();
-  if(tab==='feed'&&group==='All'&&!$('feedSearch').value.trim()&&window.scrollY<24&&!document.activeElement?.closest('.card')){
-    C=freshOrder(C.map(c=>c.id));rememberOrder(C);renderFeed();
-  }
+  reconcileCatalog();
   return true;
  }catch{return false;}finally{clearTimeout(timeout);}
 }
@@ -347,17 +338,7 @@ function refreshPublicCards(){
    const after=await probePublicCards(abort.signal);
    if(!after||after.token!==before.token)return false;
    publicRevision=before.token;publicCards=out;publicCardIDs=new Set(out.map(c=>c.id));
-   catalog=composeCatalog();
-   for(const c of catalog)byId.set(c.id,c);
-   // Keep current viewport/order. New cards join the tail, or are redistributed at the top.
-   const live=new Map(catalog.map(c=>[c.id,c])), current=new Set(C.map(c=>c.id));
-   const safeTop=tab==='feed'&&window.scrollY<=24&&!$('modal').open&&!document.activeElement?.closest('.card')&&!document.hidden;
-   C=safeTop?freshOrder(C.map(c=>c.id)):C.filter(c=>live.has(c.id)).map(c=>live.get(c.id)).concat(catalog.filter(c=>!current.has(c.id)));
-   renderFilters();
-   if(activeCatalogQuery())redrawCatalogSearch();
-   else if(safeTop)renderFeed();
-   if(tab==='notes')renderNotebook();
-   if(safeTop&&location.hash.startsWith('#card='))openShared();
+   reconcileCatalog();
    return true;
   }catch{return false;}finally{clearTimeout(timer);publicLoad=null;}
  })();
@@ -408,19 +389,22 @@ function btn(label,cls,act,k){const n=el('button',cls);n.type='button';if(k)n.in
 let scrollMore, readingObserver, feedFrame=0, cycleOrder=[], cycleIndex=0;
 const PROGRESS='kaphtziel-wisdomstream-stillwater-feed-position-v1';
 let lastRead='', readingOrder=null;
-const DISCOVERY_HISTORY='kaphtziel-wisdomstream-wisdom-discovery-recent-v1', HISTORY_MAX=480;
+const DISCOVERY_HISTORY='kaphtziel-wisdomstream-wisdom-discovery-recent-v1', HISTORY_MAX=100000;
 let discoveryHistory=[];
 try{
- const stored=JSON.parse(localStorage.getItem(DISCOVERY_HISTORY)||'[]');
- if(Array.isArray(stored))discoveryHistory=stored.filter(id=>typeof id==='string'&&id.length<200).slice(0,HISTORY_MAX);
+ const records=JSON.parse(localStorage.getItem(DISCOVERY_HISTORY)||'[]');
+ if(Array.isArray(records))discoveryHistory=[...new Set(records.filter(id=>typeof id==='string'&&id.length<200))].slice(0,HISTORY_MAX);
+ 
 }catch{}
 function rememberDiscovery(ids){
  if(!ids.length)return;
- const next=[...new Set([...ids.slice().reverse(),...discoveryHistory])].slice(0,HISTORY_MAX);
+ const next=[...new Set([...ids.filter(id=>typeof id==='string').slice().reverse(),...discoveryHistory])].slice(0,HISTORY_MAX);
  if(next.length===discoveryHistory.length&&next.every((id,i)=>id===discoveryHistory[i]))return;
  discoveryHistory=next;
- try{localStorage.setItem(DISCOVERY_HISTORY,JSON.stringify(next));}catch{}
+ try{localStorage.setItem(DISCOVERY_HISTORY,JSON.stringify(next));}
+ catch{try{localStorage.setItem(DISCOVERY_HISTORY,JSON.stringify(next.slice(0,20000)));}catch{}}
 }
+function rememberSeen(cards){rememberDiscovery(cards.filter(Boolean).map(c=>c.id));}
 try{lastRead=localStorage.getItem(PROGRESS)||'';}catch(e){}
 const resumeId=lastRead;
 const ORDER='kaphtziel-wisdomstream-stillwater-feed-order-v1', RESUME_ORDER='kaphtziel-wisdomstream-stillwater-resume-order-v2';
@@ -435,8 +419,8 @@ function previousOrder(storageKey){
 function rememberOrder(order,storageKey=ORDER){
  try{localStorage.setItem(storageKey,JSON.stringify(order.map(c=>c.id)));}catch(e){}
 }
-function freshOrder(exclude){
- return mixForDiscovery(catalog,new Set([...discoveryHistory,...exclude.slice(0,batch*3)]));
+function freshOrder(exclude=[]){
+ return mixForDiscovery(catalog,new Set([...exclude.slice(0,batch),...discoveryHistory]));
 }
 const previous=previousOrder(ORDER);
 const resumeOrder=previousOrder(RESUME_ORDER);
@@ -467,15 +451,14 @@ function showResume(){
 function watchReading(cards){
  if(typeof IntersectionObserver!=='function')return;
  if(!readingObserver)readingObserver=new IntersectionObserver(entries=>{
-   if(tab!=='feed'||group!=='All'||$('feedSearch').value.trim())return;
-   const candidates=entries.filter(e=>e.isIntersecting && e.intersectionRatio>=.62);
+   if(tab!=='feed'||activeCatalogQuery())return;
+   const candidates=entries.filter(e=>e.isIntersecting&&e.intersectionRect.height>=Math.min(e.boundingClientRect.height*.55,innerHeight*.5));
    if(!candidates.length)return;
-  rememberDiscovery(candidates.map(e=>e.target.dataset.card).filter(Boolean));
-  if(window.scrollY<150)return;
-   const id=candidates.at(-1).target.dataset.card;if(byId.get(id)?.video)return;
-   if(id===lastRead)return;
+   rememberDiscovery(candidates.map(e=>e.target.dataset.card).filter(Boolean));
+   if(window.scrollY<150||group!=='All')return;
+   const id=candidates.at(-1).target.dataset.card;if(byId.get(id)?.video||id===lastRead)return;
    lastRead=id;try{localStorage.setItem(PROGRESS,id);if(readingOrder!==C){rememberOrder(C,RESUME_ORDER);readingOrder=C;}}catch(e){}
- },{threshold:[.62]});
+ },{threshold:[.1,.25,.5,.62,.85]});
  for(const n of cards)readingObserver.observe(n);
 }
 let shelf={},storageOK=true,group='All',limit=batch,tab='feed',toastTime;
@@ -557,6 +540,31 @@ function filtered(){
  const result=q?searchCatalog(base,group,q):group==='All'?base:mixForDiscovery(base.filter(c=>c.group===group),new Set(discoveryHistory),true);
  lastFilter={base,group,q,result};return result;
 }
+function reconcileCatalog(){
+ catalog=composeCatalog();
+ for(const c of catalog)byId.set(c.id,c);
+ const root=$('feed'), q=activeCatalogQuery();
+ const safeTop=tab==='feed'&&window.scrollY<=24&&!$('modal').open&&!document.activeElement?.closest('.card')&&!document.hidden;
+ const prefix=!q&&!safeTop?[...root.children].map(n=>byId.get(n.dataset.card)).filter(Boolean):[];
+ const scope=group==='All'?catalog:catalog.filter(c=>c.group===group);
+ const shownIds=new Set(prefix.map(c=>c.id)), shownText=new Set(prefix.map(readingFingerprint));
+ const tail=mixForDiscovery(scope.filter(c=>!shownIds.has(c.id)&&!shownText.has(readingFingerprint(c))),new Set(discoveryHistory),group!=='All');
+ const result=prefix.concat(tail);
+ lastFilter=null;cycleOrder=[];cycleIndex=0;
+ C=group==='All'&&!q?result:freshOrder();
+ if(group!=='All'&&!q)lastFilter={base:catalog,group,q:'',result};
+ rememberOrder(C);
+ renderFilters();
+ if(q)redrawCatalogSearch();
+ else if(safeTop){limit=batch;renderFeed();}
+ else{
+  // Existing displayed DOM nodes remain stable; the next batch uses the same prefix.
+  limit=Math.max(prefix.length,Math.min(prefix.length+batch,result.length));
+  if(tab==='feed'&&!$('modal').open&&!document.hidden)renderFeed({append:true});
+ }
+ if(tab==='notes')renderNotebook();
+ if(safeTop&&location.hash.startsWith('#card='))openShared();
+}
 const glyphs={'All':'≋','Mishnah':'מ','Talmud':'ת','Kabbalah':'✡','Mussar':'מ','Early Buddhism':'◉','Mahāyāna':'✺','Tibetan Buddhism':'❖','Zen':'◯','Sufism':'☾','Vedanta':'ॐ','Poetry':'✒','Modern thinkers':'✦','Looking':'⊙'};
 function glyph(type){return glyphs[type]||'•';}
 function card(c,mode='feed'){
@@ -587,7 +595,7 @@ function card(c,mode='feed'){
  if(mode==='notes'&&shelf[c.id]?.history?.length){const details=el('details','sw-history');details.append(el('summary',null,'Earlier reflections'));for(const h of shelf[c.id].history){details.append(el('p','sw-date',new Date(h.at).toLocaleDateString()),el('p','sw-lines',h.note));}inner.append(details);}
  n.append(inner);return n;
 }
-function renderFilters(){const n=$('filters');n.replaceChildren();for(const type of ['All','Looking',...new Set(catalog.map(c=>c.group).filter(g=>g!=='Looking'))]){const b=btn('','chip',()=>{group=type;limit=batch;syncFilters();renderFeed();});b.dataset.group=type;
+function renderFilters(){const n=$('filters');n.replaceChildren();for(const type of ['All','Looking',...new Set(catalog.map(c=>c.group).filter(g=>g!=='Looking'))]){const b=btn('','chip',()=>{group=type;limit=batch;lastFilter=null;if(group==='All'&&!activeCatalogQuery())C=freshOrder();syncFilters();renderFeed();});b.dataset.group=type;
  const mark=el('span','filter-mark',glyph(type));mark.setAttribute('aria-hidden','true');
  b.append(mark,el('span','filter-name',type==='All'?'For you':type==='Looking'?'Art':type));n.append(b);}syncFilters();}
 function syncFilters(){for(const b of $('filters').children)b.setAttribute('aria-pressed',String(group===b.dataset.group));}
@@ -596,14 +604,8 @@ function nextCycleBatch(){
  const pool=group==='All'?catalog:catalog.filter(c=>c.group===group);
  if(!pool.length)return;
  if(cycleIndex>=cycleOrder.length){
-  const prev=cycleOrder.length?cycleOrder:pool;
-  const last=prev.at(-1)?.id;
-  const avoid=new Set([...discoveryHistory,...prev.slice(-batch*3).map(c=>c.id)]);
-  cycleOrder=mixForDiscovery(pool,avoid,group!=='All');
-  if(cycleOrder.length>1&&cycleOrder[0].id===last){
-   const swap=cycleOrder.findIndex(c=>c.id!==last);
-   if(swap>0)[cycleOrder[0],cycleOrder[swap]]=[cycleOrder[swap],cycleOrder[0]];
-  }
+  const tail=[...$('feed').children].slice(-batch).map(n=>n.dataset.card).filter(Boolean).reverse();
+  cycleOrder=mixForDiscovery(pool,new Set([...tail,...discoveryHistory]),group!=='All');
   cycleIndex=0;
  }
  const fresh=cycleOrder.slice(cycleIndex,cycleIndex+batch).map(c=>card(c));
@@ -647,7 +649,7 @@ function renderFeed({append=false}={}){
  const existing=root.children.length;
  const ready=list.slice(existing,limit);
  const fresh=ready.map(c=>card(c));root.append(...fresh);watchReading(fresh);
- if(!append&&tab==='feed'&&group==='All'&&!$('feedSearch').value.trim())rememberDiscovery(ready.map(c=>c.id));
+ if(!append&&tab==='feed'&&!activeCatalogQuery())rememberDiscovery(ready.map(c=>c.id));
  const searching=Boolean(activeCatalogQuery());
  const label=group==='All'?'Your feed':group==='Looking'?'Art':group;
  const scope=group==='All'?'':(' in '+label);
@@ -842,10 +844,10 @@ function freshFeed(explicit=false){
  if(activeCatalogQuery()){if(explicit){void refreshPublicCards().then(ok=>finishCatalogSearchSource('reading',ok));}return true;}
  const previous=[...$('feed').children].map(node=>node.dataset.card).filter(Boolean);
  rememberDiscovery(previous.slice(0,batch));
- C=freshOrder([...previous,...C.map(c=>c.id)]);rememberOrder(C);limit=batch;
+ C=freshOrder([...previous,...C.map(c=>c.id)]);rememberOrder(C);lastFilter=null;limit=batch;
  renderFeed();window.scrollTo(0,0);
  if(explicit)toast('Feed refreshed');
- if(explicit)void refreshPublicCards().then(ok=>finishCatalogSearchSource('reading',ok));
+ if(explicit){void refreshPublicCards().then(ok=>finishCatalogSearchSource('reading',ok));void refreshVideoLibrary().then(ok=>finishCatalogSearchSource('video',ok));}
  return true;
 }
 $('freshMix').addEventListener('click',()=>freshFeed(true));
