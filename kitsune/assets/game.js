@@ -783,7 +783,7 @@ function landscape(){
  for(let j=0;j<10;j++){let x=R(-16,16);if(abs(x)>3)tree(x,R(9,14),R(4.6,7.4))}
  fence(-8,7.35,8,7.35,12);garden();
  }else [null,bambooWorld,market,snowWorld,castleWorld][wi]();
- batch();
+ gatewayVisual(dockGateway(),false);batch();
  fox();prizes();
  let m=material({color:wi===3?'#fff':wi===4?'#ffe588':theme.leaf[2],side:T.DoubleSide});
  petals=new T.InstancedMesh(shape.rock,m,218);world.add(petals);petals.frustumCulled=false;
@@ -808,7 +808,7 @@ function buildWorld(){
  if(wi>=2)sun.position.set(-15,13,-3);else sun.position.set(-10,18,5);
  scene.fog=new T.FogExp2(theme.fog,wi===3?.029:.021);
  renderer.shadowMap.needsUpdate=true;
- setSky();exploreMarkerEls.forEach(e=>e.remove());exploreMarkerEls=[];landscape();resetPosition();if(exploreActive)restoreExplorePosition();exploreRefreshControls();
+ setSky();exploreMarkerEls.forEach(e=>e.remove());exploreMarkerEls=[];landscape();resetPosition();if(exploreActive)restoreExplorePosition();else if(portalArrival){Object.assign(player,portalArrival);portalArrival=null}exploreRefreshControls();
 }
 function resetPosition(){Object.assign(player,{x:0,z:.4,y:0,jump:0,angle:Math.PI,steps:0});yaw=0;pitch=.176;zoom=1;nav=null;near=-1;keys={};stick.x=stick.y=0;home=false}
 function setSky(){
@@ -849,11 +849,12 @@ function walk(dt,t){
   vx=nav.x-p.x;vz=nav.z-p.z;
   if(hypot(vx,vz)<(nav.k!=null?.95:.19)){
    let go=nav.k;nav=nav.next||null;vx=vz=0;
-   if(go!=null){if(exploreActive)openExploreObject(go);else startLesson(go)}
+   if(go!=null&&activateNearby(go)===true)return;
   }
  }
  let len=hypot(vx,vz);walking=len>.036;
  if(walking){
+  const beforeX=p.x,beforeZ=p.z;
   let speed=nav?min(1,5.85*dt/len):(keys.shift?5.85:4.24)*dt/max(len,1);
   if(exploreActive)Object.assign(p,resolveExplorePoint(p,p.x+vx*speed,p.z+vz*speed));else if(network)Object.assign(p,safePoint(p.x+vx*speed,p.z+vz*speed));else{
   let nextX=clamp(p.x+vx*speed,-6.54,6.54),nextZ=clamp(p.z+vz*speed,-11.78,4.8);
@@ -864,6 +865,7 @@ function walk(dt,t){
    if(abs(p.x)<=3.12)nextX=3.12*Math.sign(nextX);else nextZ=p.z<=1.22?1.22:2.05
   }
   p.x=nextX;p.z=nextZ;}
+  if(portalCrossed(beforeX,beforeZ,p.x,p.z))return;
   p.angle+=between(p.angle,Math.atan2(vx,vz))*min(1,dt*15);
   let before=p.steps;p.steps+=dt*(nav?15:12);
   if(Math.floor(before/Math.PI)!==Math.floor(p.steps/Math.PI)&&!p.y)fx('step');
@@ -1228,9 +1230,111 @@ const FOLKLORE_LINES={"momotaro": ["川に大きな桃が流れてきました�
 let exploreActive=false,exploreObjects=[],exploreObstacles=[],exploreCameraObstacles=[],exploreMarkerEls=[],exploreSaveAt=0,exploreLastPos=null;
 const exploreCenters=[[-15,-15],[15,-15],[-15,11],[15,11]];
 const exploreLimits={min:-24,max:24};
+
+// Physical torii gateways. Portal IDs are separate from existing story/stone identities.
+let dockGatewayPin=null,portalArrival=null,portalBusy=false;
+const dockGateway=()=>({id:'dock-gateway',kind:'portal',name:'Explore '+FOLKLORE_WORLDS[wi].name,shortName:'WORLD GATE',x:0,z:4.05,target:wi,region:true,tint:FOLKLORE_WORLDS[wi].accent});
+function worldGateways(i=wi){
+ const gates=[{id:'dock',kind:'exit',name:'Study dock',shortName:'STUDY DOCK',x:0,z:22,target:i,region:false,tint:'#e5b464'}];
+ if(i>0)gates.push({id:'portal-prev',kind:'portal',name:FOLKLORE_WORLDS[i-1].name,shortName:themes[i-1].key,x:-9,z:22,target:i-1,region:true,tint:FOLKLORE_WORLDS[i-1].accent});
+ if(i<4)gates.push({id:'portal-next',kind:'portal',name:FOLKLORE_WORLDS[i+1].name,shortName:themes[i+1].key,x:9,z:22,target:i+1,region:true,tint:FOLKLORE_WORLDS[i+1].accent});
+ return gates;
+}
+const isGateway=o=>o?.kind==='portal'||o?.kind==='exit';
+function gatewayLabel(o){return o.id==='dock'?'Enter study dock':o.id==='dock-gateway'?'Enter '+FOLKLORE_WORLDS[wi].name:'Enter '+themes[o.target].key+' · '+o.name}
+function portalReserved(x,z,r){return worldGateways().some(o=>Math.abs(x-o.x)<2.8+r&&z>12-r)}
+function gatewayVisual(o,large=true){
+ const {x,z,tint}=o,s=large?1:.88,post=1.78*s,ink='#34283a',verm='#a74535',golden='#f7d493';
+ // Two open posts, feet, raised lintels and curved eaves define a genuinely walkable torii.
+ for(const a of [-1,1]){
+  const xx=x+a*post;
+  put('tube',ink,xx,.21*s,z,.62*s,.42*s,.62*s);
+  put('tube',verm,xx,1.81*s,z,.41*s,3.26*s,.41*s);
+  for(const y of [.48,2.99])put('tube',golden,xx,y*s,z,.51*s,.10*s,.51*s);
+  put('box',ink,xx,3.17*s,z,.61*s,.23*s,.56*s);
+  lantern(x+a*2.28*s,2.44*s,z,.84*s);
+ }
+ put('box',verm,x,2.91*s,z,4.65*s,.26*s,.44*s);
+ put('box',verm,x,3.53*s,z,5.12*s,.34*s,.58*s);
+ put('box',ink,x,3.76*s,z,5.18*s,.23*s,.76*s);
+ for(const a of [-1,1])put('box',ink,x+a*2.72*s,3.85*s,z,.75*s,.23*s,.76*s,0,0,a*.21);
+ put('box',golden,x,3.46*s,z,5.06*s,.05*s,.62*s,0,0,0,lit);
+ // Soft, translucent magic curtain, with open silhouettes through the opening.
+ let shimmer=canvasTex(256,256,(g,w,h)=>{
+  g.clearRect(0,0,w,h);const aura=g.createRadialGradient(w*.5,h*.6,3,w*.5,h*.6,w*.68);aura.addColorStop(0,'#ffffff6a');aura.addColorStop(.32,tint+'76');aura.addColorStop(.8,tint+'20');aura.addColorStop(1,'#ffffff00');g.fillStyle=aura;g.fillRect(0,0,w,h);
+  for(let a=0;a<4;a++){g.strokeStyle=a%2?'#ffffff8f':tint+'9a';g.lineWidth=1.4;g.beginPath();for(let j=0;j<=80;j++){let t=j/80,xx=w*(.5+.39*sin(t*6.28+a*1.57)*(1-.21*sin(t*3.14))),yy=h*t;j?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke()}
+  for(let j=0;j<31;j++){const xx=((j*79+52)%178)+39,yy=((j*137+9)%226)+13;g.fillStyle=j%4?'#fff8dcab':'#ffe8b8';g.fillRect(xx,yy,j%4?2:4,j%4?2:4)}
+ });
+ const veil=plane(x,1.51*s,z,3.03*s,2.80*s,material({map:shimmer,transparent:true,depthWrite:false,side:T.DoubleSide}));
+ animations.push(t=>{veil.material.opacity=.78+.16*sin(t*1.7+o.x*.16)});
+ let plaque=canvasTex(384,154,(g,w,h)=>{
+  g.fillStyle='#292337';g.fillRect(0,0,w,h);g.lineWidth=6;g.strokeStyle=golden;g.strokeRect(5,5,w-10,h-10);g.fillStyle='#fff7d7';g.font='bold 47px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(o.shortName,w/2,49,w-25);
+  g.fillStyle='#ffe8b2';g.font='bold 24px sans-serif';g.fillText(o.id==='dock'?themes[wi].key+' · Return to lessons':o.id==='dock-gateway'?FOLKLORE_WORLDS[wi].name:o.name,w/2,113,w-22);
+ });
+ for(const a of [-1,1])plane(x,3.21*s,z+a*.31*s,2.62*s,1.02*s,material({map:plaque}),0,a===1?0:Math.PI);
+ // Ground inlay does not obstruct travel; posts alone are collisions in the expedition.
+ const inlay=canvasTex(256,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#322b4155';g.beginPath();g.ellipse(w/2,h/2,w*.48,h*.43,0,0,TAU);g.fill();g.strokeStyle='#fff5caac';g.lineWidth=5;g.stroke();for(let a=0;a<8;a++){const t=a*TAU/8;g.fillStyle='#ffe9b0';g.fillRect(w/2+cos(t)*84-2,h/2+sin(t)*35-2,4,4)}});
+ plane(x,.025,z,3.28*s,1.48*s,material({map:inlay,transparent:true,depthWrite:false}),-Math.PI/2);
+ if(large){for(const a of [-1,1])addExploreObstacle(x+a*post,z,.32);exploreCameraObstacles.push({x,z,r:2.65,threshold:2.65})}
+}
+function approachGateway(o){
+ if(unavailable){if(exploreActive)openExploreObject(o.id);else travelGateway(o);return}
+ if(hypot(player.x-o.x,player.z-o.z)<2.2){travelGateway(o);return}
+ // Turn the camera toward the landmark as the fox approaches.
+ yaw=Math.atan2(player.x-o.x,player.z-o.z);home=false;routeTo(o.x,o.z,o.id);fx('go');
+}
+function ensureDockGatewayPin(){
+ if(dockGatewayPin)return dockGatewayPin;
+ let b=document.createElement('button');b.className='pin portal-pin';b.textContent='⛩ World gateway';b.setAttribute('aria-label','Walk to the world gateway');b.hidden=true;b.onclick=()=>approachGateway(dockGateway());$('pins').append(b);dockGatewayPin=b;return b;
+}
+function updateDockGatewayPin(){
+ const b=ensureDockGatewayPin(),o=dockGateway();
+ if(exploreActive||unavailable){b.hidden=true;return}
+ const q=V(o.x,2.65,o.z).project(cam),ww=innerWidth,hh=innerHeight,x=ww*(q.x+1)/2,y=hh*(1-q.y)/2;
+ b.hidden=q.z<-1||q.z>1||x<82||x>ww-82||y<hh*.25||y>hh*.70;
+ if(!b.hidden){b.style.left=x+'px';b.style.top=y+'px'}
+}
+function portalCrossed(beforeX,beforeZ,afterX,afterZ){
+ if(portalBusy||afterZ<=beforeZ||player.y>.65)return false;
+ const gates=exploreActive?worldGateways():[dockGateway()];
+ for(const o of gates){
+  if(beforeZ>=o.z||afterZ<o.z)continue;
+  const x=beforeX+(afterX-beforeX)*((o.z-beforeZ)/(afterZ-beforeZ));
+  if(Math.abs(x-o.x)<1.15)return travelGateway(o);
+ }
+ return false;
+}
+function travelGateway(o){
+ if(!isGateway(o)||portalBusy)return false;
+ portalBusy=true;
+ const old=wi,wasExplore=exploreActive;
+ if(wasExplore)rememberExplore();
+ if(panel.open)closePanel();nav=null;near=-1;resetTouch();$('act').hidden=true;
+ wi=state.wi=o.target;exploreActive=!!o.region;state.folklore.active=exploreActive;
+ // Arrive several steps inside the destination. Never spawn in a portal trigger.
+ const arrivalX=wasExplore&&o.region?(o.target>old?-9:9):0;
+ portalArrival=exploreActive?{x:arrivalX,z:13}:{x:0,z:.4};
+ if(exploreActive)state.folklore.positions[wi]={...portalArrival};
+ save();fx('travel');$('fade').style.opacity='1';
+ try{
+  if(!unavailable)buildWorld();
+  else {setSky();portalArrival=null;if(exploreActive)loreJournal()}
+  hud();toast(exploreActive?themes[wi].key+' · '+FOLKLORE_WORLDS[wi].name:themes[wi].key+' · Study dock');
+ }catch(e){console.error(e);portalArrival=null;gfxFallback(e)}
+ finally{$('fade').style.opacity='0';portalBusy=false}
+ return true;
+}
+function activateNearby(k){
+ if(k===-1||k==null)return false;
+ if(exploreActive)return openExploreObject(k);
+ if(k==='dock-gateway')return travelGateway(dockGateway());
+ if(typeof k==='number'&&k>=0)startLesson(k);
+ return false;
+}
+
 const exploreEscape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function loreSlots(i=wi){
- const m=FOLKLORE_WORLDS[i];let objects=[{id:'dock',kind:'exit',name:'Study dock',x:0,z:22}];
+ const m=FOLKLORE_WORLDS[i];let objects=worldGateways(i);
  m.characters.forEach((row,j)=>{
   const [x,z]=exploreCenters[j],npc={id:row[0],kind:'story',name:row[1],x,z,row,index:j};
   objects.push(npc);
@@ -1264,8 +1368,8 @@ function switchExploration(active){
 function exploreRefreshControls(){
  const counts=exploreCounts();const launch=$('explore-launch'),journal=$('explore-log'),info=$('explore-indicator');
  if(!launch)return;
- launch.innerHTML=exploreActive?'← Study dock':'🧭 Explore the world';
- launch.setAttribute('aria-label',exploreActive?'Return to study dock':'Explore '+FOLKLORE_WORLDS[wi].name);
+ launch.innerHTML=exploreActive?'⛩ Walk to dock gate':'⛩ Walk to world gate';
+ launch.setAttribute('aria-label',exploreActive?'Walk to the study dock gateway':'Walk to the gateway to '+FOLKLORE_WORLDS[wi].name);if(dockGatewayPin&&exploreActive)dockGatewayPin.hidden=true;
  journal.hidden=!exploreActive;info.hidden=!exploreActive;
  info.textContent=counts.heard+'/4 stories · '+counts.found+'/12 kanji · '+counts.done+'/4 quests';
  if(exploreActive){$('place').textContent=FOLKLORE_WORLDS[wi].name;$('locjp').innerHTML='<span class="level">'+themes[wi].key+'</span><span lang="ja">'+FOLKLORE_WORLDS[wi].jp+'</span>'}
@@ -1273,7 +1377,7 @@ function exploreRefreshControls(){
  if(!exploreActive){for(let el of exploreMarkerEls)el.hidden=true;exploreMarkerEls.forEach(el=>el.remove());exploreMarkerEls=[]}
 }
 function installExploreControls(){
- $('explore-launch').onclick=()=>switchExploration(!exploreActive);
+ $('explore-launch').onclick=()=>approachGateway(exploreActive?worldGateways()[0]:dockGateway());
  $('explore-log').onclick=loreJournal;
  $('explore-indicator').onclick=loreJournal;
 }
@@ -1316,7 +1420,7 @@ function exploreTerrain(){
   g.fillStyle=FOLKLORE_WORLDS[wi].ground;g.fillRect(0,0,w,h);
   g.translate(w/2,h/2);g.scale(w/58,h/58);
   for(let i=0;i<12000;i++){g.fillStyle=pick(['#ffffff24','#182c2012','#fff5c219','#5a3d1712']);g.beginPath();g.ellipse(R(-29,29),R(-29,29),R(.06,.65),R(.04,.48),R(0,TAU),0,TAU);g.fill()}
-  const lines=[[[0,25],[0,7],[-15,11]],[ [0,7],[15,11] ],[[0,7],[-8,-3],[-15,-15]],[[0,7],[8,-3],[15,-15]],[[-15,-15],[0,-18],[15,-15]],[[-15,11],[-17,-4],[-15,-15]],[[15,11],[17,-4],[15,-15]]];
+  const lines=[[[0,25],[0,7],[-15,11]],[ [0,7],[15,11] ],[[0,7],[-8,-3],[-15,-15]],[[0,7],[8,-3],[15,-15]],[[-15,-15],[0,-18],[15,-15]],[[-15,11],[-17,-4],[-15,-15]],[[15,11],[17,-4],[15,-15]]];for(const o of worldGateways().filter(o=>o.kind==='portal'))lines.push([[0,17],[o.x,13],[o.x,25]]);
   for(let [width,color] of [[3.6,'#775d4e38'],[3.18,theme.path]]){g.lineWidth=width;g.strokeStyle=color;g.lineCap='round';g.lineJoin='round';for(let line of lines){g.beginPath();g.moveTo(...line[0]);line.slice(1).forEach(p=>g.lineTo(...p));g.stroke()}}
   for(let [x,z] of exploreCenters){g.fillStyle=wi===3?'#c5d7e7':theme.path;g.beginPath();g.arc(x,z,3.2,0,TAU);g.fill();g.lineWidth=.09;g.strokeStyle='#fff5db8f';g.stroke()}
  });
@@ -1329,30 +1433,30 @@ function explorePond(x,z,r){
  for(let j=0;j<24;j++){let a=j*TAU/24;put('rock','#84968b',x+cos(a)*(r+.1),.19,z+sin(a)*(r+.1),.62,.38,.57,R(0,.3),a)}
  addExploreObstacle(x,z,r+.15)
 }
+// Illustrated, original folklore sprite assets. Each asset is uniquely keyed by the existing
+// stable story ID. Feet stay anchored to the existing pedestal when the camera rotates.
 function exploreNPC(o){
- const [id,name,jp,land,c,kind]=o.row,{x,z}=o,skin='#f2c8a6',hair='#473544',outline='#443243';
- const body=(type,color,u,y,v,w,h=w,d=w,rx=0,ry=0,rz=0)=>put(type,color,x+u,y,z+v,w,h,d,rx,ry,rz);
- if(['bird','hare','tanuki'].includes(kind)){
-  let fur=kind==='hare'?'#f7f6e9':c;
-  body('ball',fur,0,.62,0,.94,1.04,.8);body('ball',fur,0,1.29,.05,.82,.75,.76);body('ball','#f7e9c6',0,1.18,.31,.58,.34,.25);
-  for(let a of [-1,1]){body('orb','#282940',a*.18,1.37,.371,.09,.12,.07);body('ball',kind==='bird'?c:'#c99b86',a*.31,.7,.08,.32,.55,.33,0,0,-a*.23);if(kind!=='bird')body('ball',fur,a*.27,1.72,0,kind==='hare'?.24:.31,kind==='hare'?.75:.32,.23,0,0,a*.16)}
-  if(kind==='bird'){body('cone','#e59f42',0,1.29,.47,.22,.28,.22,Math.PI/2);body('ball','#665043',0,.65,-.54,.35,.2,.85,-.25);body('ball','#d7b68c',0,.84,.31,.61,.58,.2);for(let a of [-1,1])body('box','#d8a252',a*.17,.12,.15,.15,.15,.37)}else{body('orb','#af827f',0,1.21,.45,.15,.09,.12);body('ball',fur,0,.51,-.5,.49,.62,.68)} 
- }else{
-  let tall=kind==='boy'||kind==='girl'?.83:1;
-  const p=(type,color,u,y,v,w,h=w,d=w,rx=0,ry=0,rz=0)=>body(type,color,u,y*tall,v,w,h*tall,d,rx,ry,rz);
-  p('taper',c,0,.62,0,.85,1.18,.65);p('box','#f8e3b3',0,.92,.22,.72,.13,.25);
-  for(let a of [-1,1]){p('ball',c,a*.43,.82,0,.37,.53,.35,0,0,a*.24);p('ball',skin,a*.44,.6,.06,.23,.23,.22);p('box',outline,a*.22,.08,.14,.3,.16,.47)}
-  p('ball',skin,0,1.62,0,.81,.76,.73);p('ball',kind==='elder'?'#e9e4db':kind==='spirit'?'#dbe6ef':hair,0,1.87,-.075,.8,.39,.74);
-  if(kind==='princess'||kind==='spirit'){p('ball',kind==='spirit'?'#e5effa':hair,0,1.43,-.28,.79,.92,.45);p('orb','#e8bd5f',.32,1.9,.1,.13)}
-  if(kind==='elder')p('ball','#f3f0df',0,1.42,.26,.53,.17,.27);
-  for(let a of [-1,1])p('orb','#272739',a*.15,1.65,.313,.065,.095,.05);
-  p('orb','#a75f64',0,1.49,.352,.11,.035,.046);
-  if(kind==='fisher'){p('cone','#cfbb8b',0,2.0,0,1.11,.36,1.11);bar('#a47a46',[x+.5,.29,z],[x+.66,2.08,z],.07)}
-  if(kind==='monk'){p('ball','#856540',.28,.9,.32,.36,.51,.2);p('box','#ba9e69',.22,1.27,.37,.08,.7,.08)}
-  if(kind==='warrior'){p('box','#4d4a52',0,.68,.3,.66,.66,.2);for(let a of [-1,1])p('box','#ad895c',a*.29,1.06,.12,.32,.19,.28)}
- }
- body('tube','#baa575',0,.02,0,1.36,.075,1.36);lamp(x-1.45,z-.85,.64)
+ const [id,name,jp]=o.row,{x,z}=o;
+ const worldHeight={momotaro:1.95,hanasaka:2.14,sparrow:1.05,hare:1.50,kaguya:2.24,urashima:2.15,mirror:1.91,fisher:2.28,hidesato:2.37,kintaro:1.85,badger:1.65,yamato:2.22,yuki:2.32,sakura:2.15,longlife:2.18,otei:2.02,hoichi:2.11,mujina:2.32,aoyagi:2.27,akinosuke:2.23}[id]||2.10;
+ const root=typeof face==='string'&&face.includes('/assets/')?'./assets/':'./';
+ const sm=new T.SpriteMaterial({transparent:true,depthWrite:true,alphaTest:.08});newMats.push(sm);
+ const sprite=new T.Sprite(sm);sprite.center.set(.5,0);sprite.position.set(x,.035,z);sprite.visible=false;world.add(sprite);
+ const setArt=(map,w,h)=>{sm.map=map;sm.needsUpdate=true;sprite.scale.set(worldHeight*w/h,worldHeight,1);sprite.visible=true};
+ const fallback=()=>{if(!newMats.includes(sm))return;
+  const tx=canvasTex(256,320,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#fff6d8';g.beginPath();g.roundRect(12,52,w-24,h-64,22);g.fill();g.lineWidth=4;g.strokeStyle='#8c6f55';g.stroke();g.fillStyle='#614936';g.textAlign='center';g.textBaseline='middle';g.font='bold 46px serif';g.fillText(jp.slice(0,4),w/2,h*.43);g.font='bold 23px sans-serif';g.fillText(name.slice(0,19),w/2,h*.67)});
+  setArt(tx,256,320);
+ };
+ const texture=new T.TextureLoader().load(root+'npc-'+id+'.png',loaded=>{
+  // A world transition can dispose an in-flight image. Do not revive stale scene resources.
+  if(!newMats.includes(sm)||!newTex.includes(loaded)){loaded.dispose();return}
+  const image=loaded.image,w=image&&image.width,h=image&&image.height;
+  if(!(w>0&&h>0)){fallback();return}
+  setArt(loaded,w,h);
+ },undefined,fallback);
+ texture.colorSpace=T.SRGBColorSpace;newTex.push(texture);
+ put('tube','#baa575',x,.02,z,1.36,.075,1.36);lamp(x-1.45,z-.85,.64)
 }
+
 function exploreKanji(o){
  const {x,z}=o,done=state.folklore.found[loreKey(wi,o.id)];
  put('tube','#8b7567',x,.11,z,.92,.22,.92);put('rock',done?'#b0a995':'#f8c66f',x,.55,z,.8,1,.6,0,.1);
@@ -1378,10 +1482,10 @@ function exploreLandscape(){
  if(wi===4){keep(0,-4.5,1.23,3);addExploreObstacle(0,-4.5,5.3,5.9);for(let a of [-1,1]){gate(a*7,-5,.57);addExploreObstacle(a*7-1.38,-5,.3);addExploreObstacle(a*7+1.38,-5,.3)}}
  else{explorePond(0,-4.5,wi===1?4.9:wi===3?4.15:3.6);if(wi===1){for(let a of [-1,1]){for(let n=0;n<13;n++){put('box','#c99864',a*6,0.02,-8+n*.58,2.1,.105,.56);}}}}
  for(let [i,[x,z]] of exploreCenters.entries())exploreLandmark(i,x,z);
- gate(0,23,.75);addExploreObstacle(-1.815,23,.35,.55);addExploreObstacle(1.815,23,.35,.55);
+ worldGateways().forEach(o=>gatewayVisual(o,true));
  for(let [i,o] of exploreObjects.entries()){if(o.kind==='story')exploreNPC(o);else if(o.kind==='kanji')exploreKanji(o)}
  // The trees and rocks sit outside the traversal paths and interaction clearings.
- function clear(x,z,r){return exploreObjects.every(o=>hypot(x-o.x,z-o.z)>r+2.4)&&exploreCenters.every(([a,b])=>hypot(x-a,z-b+4)<6?false:true)&&exploreObstacles.every(o=>hypot(x-o.x,z-o.z)>r+o.r+.8)&&hypot(x,z-19)>3&&Math.abs(x)>2.2}
+ function clear(x,z,r){return !portalReserved(x,z,r)&&exploreObjects.every(o=>hypot(x-o.x,z-o.z)>r+2.4)&&exploreCenters.every(([a,b])=>hypot(x-a,z-b+4)<6?false:true)&&exploreObstacles.every(o=>hypot(x-o.x,z-o.z)>r+o.r+.8)&&hypot(x,z-19)>3&&Math.abs(x)>2.2}
  for(let j=0,placed=0;j<600&&placed<43;j++){
    let x=R(-23,23),z=R(-23,23),r=R(.43,.75);if(!clear(x,z,r+1.05))continue;
    if(wi===1){for(let k=0;k<3;k++)bamboo(x+R(-.5,.5),z+R(-.55,.55),R(4.5,8.2))}
@@ -1400,26 +1504,26 @@ function exploreLandscape(){
  particles=Array.from({length:218},()=>[R(-24,24),R(0,9),R(-24,24),R(.04,.137),R(.47,1.18)]);
 }
 function restoreExplorePosition(){
- const p=state.folklore.positions[wi]||{x:0,z:14.5};
- const pos=exploreWalkable(p.x,p.z)?p:({x:0,z:14.5});
- player.x=pos.x;player.z=pos.z;exploreLastPos={...pos};exploreSaveAt=time;
+ const p=portalArrival||state.folklore.positions[wi]||{x:0,z:13};
+ const pos=exploreWalkable(p.x,p.z)?p:({x:0,z:13});
+ player.x=pos.x;player.z=pos.z;exploreLastPos={...pos};exploreSaveAt=time;if(portalArrival){state.folklore.positions[wi]={...pos};portalArrival=null;save()}
 }
-function exploreObjectLabel(o){return o.kind==='story'?(state.folklore.heard[loreKey(wi,o.id)]?o.name:'💬 '+o.name):o.kind==='kanji'?(state.folklore.found[loreKey(wi,o.id)]?'✓ '+o.kanji:'漢 '+o.kanji):'Study dock'}
+function exploreObjectLabel(o){return o.kind==='story'?(state.folklore.heard[loreKey(wi,o.id)]?o.name:'💬 '+o.name):o.kind==='kanji'?(state.folklore.found[loreKey(wi,o.id)]?'✓ '+o.kanji:'漢 '+o.kanji):'⛩ '+gatewayLabel(o)}
 function openExploreObject(id){if(typeof id!=='string')return;const o=exploreObjects.find(x=>x.id===id)||loreSlots().find(x=>x.id===id);if(!o)return;nav=null;
- if(o.kind==='exit'){switchExploration(false);return}
+ if(isGateway(o))return travelGateway(o);
  if(o.kind==='story')return loreStory(o);
  if(o.kind==='kanji')return loreStone(o);
 }
 function updateExploreUI(){
  if(!exploreActive)return;
- if(exploreMarkerEls.length!==exploreObjects.length){exploreMarkerEls.forEach(e=>e.remove());exploreMarkerEls=exploreObjects.map(o=>{let b=document.createElement('button');b.className='pin explore-pin';b.hidden=true;b.onclick=()=>{if(hypot(player.x-o.x,player.z-o.z)<=2.2)openExploreObject(o.id);else exploreRoute(o.x,o.z,o.id)};$('pins').append(b);return b})}
+ if(exploreMarkerEls.length!==exploreObjects.length){exploreMarkerEls.forEach(e=>e.remove());exploreMarkerEls=exploreObjects.map(o=>{let b=document.createElement('button');b.className='pin explore-pin'+(isGateway(o)?' portal-pin':'');b.hidden=true;b.onclick=()=>{if(isGateway(o))return approachGateway(o);if(hypot(player.x-o.x,player.z-o.z)<=2.2)openExploreObject(o.id);else exploreRoute(o.x,o.z,o.id)};$('pins').append(b);return b})}
  const ww=innerWidth,hh=innerHeight,nearby=exploreObjects.map((o,i)=>({o,i,d:hypot(player.x-o.x,player.z-o.z)})).sort((a,b)=>a.d-b.d);
  const chosen=nearby[0];near=chosen?.d<2.25?chosen.o.id:-1;
  $('act').hidden=near===-1;
- if(near!==-1)$('act').textContent=chosen.o.kind==='story'?'Talk to '+chosen.o.name:chosen.o.kind==='kanji'?'Discover '+chosen.o.kanji:'Return to study dock';
+ if(near!==-1)$('act').textContent=chosen.o.kind==='story'?'Talk to '+chosen.o.name:chosen.o.kind==='kanji'?'Discover '+chosen.o.kanji:gatewayLabel(chosen.o);
  for(let b of exploreMarkerEls)b.hidden=true;
  let shown=0,previous=[];const priority=nearby.filter(item=>item.d<=11).sort((a,b)=>{const score=v=>v.d+(v.o.kind==='kanji'&&state.folklore.found[loreKey(wi,v.o.id)]?4:0);return score(a)-score(b)});
- for(let {o,i,d} of priority){if(shown>=3)break;const q=V(o.x,o.kind==='story'?2.45:o.kind==='exit'?2.1:1.85,o.z).project(cam);
+ for(let {o,i,d} of priority){if(shown>=3)break;const q=V(o.x,o.kind==='story'?2.45:isGateway(o)?3.25:1.85,o.z).project(cam);
   let x=ww*(q.x+1)/2,y=hh*(1-q.y)/2;
   if(q.z<-1||q.z>1||x<68||x>ww-68||y<hh*.25||y>hh*.73||previous.some(p=>hypot(x-p[0],y-p[1])<85))continue;
   const b=exploreMarkerEls[i];b.hidden=false;b.textContent=exploreObjectLabel(o);b.style.left=x+'px';b.style.top=y+'px';previous.push([x,y]);shown++
@@ -1445,9 +1549,11 @@ function loreStone(o){
 }
 function loreJournal(){
  const m=FOLKLORE_WORLDS[wi],objects=loreSlots(),counts=exploreCounts(),labels=objects.filter(o=>o.kind==='story');
- const map='<svg viewBox="0 0 264 260" role="img" aria-label="Map of exploration region"><rect width="264" height="260" rx="17" fill="'+m.ground+'"/><path d="M132 242V165L50 184V50H214V184L132 165 M50 50L132 165L214 50" stroke="'+themes[wi].path+'" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="132" cy="109" r="24" fill="'+(wi===4?'#504975':'#7dbeca')+'" stroke="#eef1e9" stroke-width="2"/>'+objects.filter(o=>o.kind==='story').map(o=>{let u=132+o.x*4.5,v=126+o.z*4.5,hit=state.folklore.heard[loreKey(wi,o.id)];return '<circle cx="'+u+'" cy="'+v+'" r="12" fill="'+(hit?m.accent:'#fff8e6')+'" stroke="#614e49" stroke-width="1.5"/><text x="'+u+'" y="'+(v+4)+'" font-size="11" text-anchor="middle" font-weight="bold" fill="'+(hit?'white':'#514234')+'">'+(o.index+1)+'</text>'}).join('')+
- (exploreActive?'<circle cx="'+(132+clamp(player.x,-24,24)*4.5)+'" cy="'+(126+clamp(player.z,-24,24)*4.5)+'" r="6" fill="#fb543b" stroke="white" stroke-width="2"/>':'')+'<text x="132" y="244" text-anchor="middle" fill="#233a38" font-size="11" font-weight="bold">DOCK</text></svg>';
- openPanel('lore-journal','<div class="eyebrow">'+themes[wi].key+' · Expeditions</div><h1>'+escapeLore(m.name)+'</h1><p>'+escapeLore(m.description)+'</p><div class="lore-map">'+map+'</div>'+stats([[counts.heard+'/4','Stories'],[counts.found+'/12','Kanji'],[counts.done+'/4','Quests']])+'<div class="stack">'+labels.map((o,i)=>{let id=loreKey(wi,o.id),heard=state.folklore.heard[id],done=state.folklore.completed[id],found=objects.filter(t=>t.kind==='kanji'&&t.story===o.id&&state.folklore.found[loreKey(wi,t.id)]).length;return '<button class="lore-entry secondary" data-lore="'+o.id+'" '+(!heard&&!unavailable?'disabled':'')+'><span>'+Number(i+1)+'. '+escapeLore(heard||unavailable?o.name:o.row[3])+'</span><small>'+(done?'✓ Complete':heard?found+'/3 stones':unavailable?'Read story':'Undiscovered')+'</small></button>'}).join('')+'</div><div class="actions">'+button('loreClose','Back to world','primary','Footprints')+'</div><p class="attribution">Folklore sources: '+escapeLore(FOLKLORE_SOURCES.ozaki.name)+' · '+escapeLore(FOLKLORE_SOURCES.hearn.name)+'. Retellings are original; traditional stories vary by region.</p>');
+ const map='<svg viewBox="0 0 264 260" role="img" aria-label="Map of exploration region"><rect width="264" height="260" rx="17" fill="'+m.ground+'"/><path d="M132 242V165L50 184V50H214V184L132 165 M50 50L132 165L214 50" stroke="'+themes[wi].path+'" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+objects.filter(o=>o.kind==='portal').map(o=>'<path d="M132 203L'+(132+o.x*4.5)+' 185V225" stroke="'+themes[wi].path+'" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>').join('')+'<circle cx="132" cy="109" r="24" fill="'+(wi===4?'#504975':'#7dbeca')+'" stroke="#eef1e9" stroke-width="2"/>'+objects.filter(o=>o.kind==='story').map(o=>{let u=132+o.x*4.5,v=126+o.z*4.5,hit=state.folklore.heard[loreKey(wi,o.id)];return '<circle cx="'+u+'" cy="'+v+'" r="12" fill="'+(hit?m.accent:'#fff8e6')+'" stroke="#614e49" stroke-width="1.5"/><text x="'+u+'" y="'+(v+4)+'" font-size="11" text-anchor="middle" font-weight="bold" fill="'+(hit?'white':'#514234')+'">'+(o.index+1)+'</text>'}).join('')+
+ objects.filter(isGateway).map(o=>{let u=132+o.x*4.5,v=126+o.z*4.5;return '<rect x="'+(u-13)+'" y="'+(v-9)+'" width="26" height="16" rx="3" fill="#50314b" stroke="#fff3c7"/><text x="'+u+'" y="'+(v+3)+'" font-size="9" text-anchor="middle" font-weight="bold" fill="white">'+(o.kind==='exit'?'DOCK':themes[o.target].key)+'</text>'}).join('')+
+ (exploreActive?'<circle cx="'+(132+clamp(player.x,-24,24)*4.5)+'" cy="'+(126+clamp(player.z,-24,24)*4.5)+'" r="6" fill="#fb543b" stroke="white" stroke-width="2"/>':'')+'</svg>';
+ openPanel('lore-journal','<div class="eyebrow">'+themes[wi].key+' · Expeditions</div><h1>'+escapeLore(m.name)+'</h1><p>'+escapeLore(m.description)+'</p><div class="lore-map">'+map+'</div>'+stats([[counts.heard+'/4','Stories'],[counts.found+'/12','Kanji'],[counts.done+'/4','Quests']])+'<h3>Gateways</h3><p>Walk through a marked torii or use these directions.</p><div class="stack portal-list">'+objects.filter(isGateway).map(o=>'<button class="secondary lore-entry" data-gateway="'+o.id+'"><span>⛩ '+escapeLore(o.kind==='exit'?'Study dock':themes[o.target].key+' · '+o.name)+'</span><small>Walk to gate</small></button>').join('')+'</div><h3>Stories</h3><div class="stack">'+labels.map((o,i)=>{let id=loreKey(wi,o.id),heard=state.folklore.heard[id],done=state.folklore.completed[id],found=objects.filter(t=>t.kind==='kanji'&&t.story===o.id&&state.folklore.found[loreKey(wi,t.id)]).length;return '<button class="lore-entry secondary" data-lore="'+o.id+'" '+(!heard&&!unavailable?'disabled':'')+'><span>'+Number(i+1)+'. '+escapeLore(heard||unavailable?o.name:o.row[3])+'</span><small>'+(done?'✓ Complete':heard?found+'/3 stones':unavailable?'Read story':'Undiscovered')+'</small></button>'}).join('')+'</div><div class="actions">'+button('loreClose','Back to world','primary','Footprints')+'</div><p class="attribution">Folklore sources: '+escapeLore(FOLKLORE_SOURCES.ozaki.name)+' · '+escapeLore(FOLKLORE_SOURCES.hearn.name)+'. Retellings are original; traditional stories vary by region.</p>');
+ content.querySelectorAll('[data-gateway]').forEach(b=>b.onclick=()=>{const o=objects.find(o=>o.id===b.dataset.gateway);closePanel();approachGateway(o)});
  content.querySelectorAll('[data-lore]').forEach(b=>b.onclick=()=>loreStory(labels.find(o=>o.id===b.dataset.lore)));
  $('loreClose').onclick=closePanel;
 }
@@ -1508,7 +1614,8 @@ function updatePins(){
   if(v>hh-88)v=hh*.315;
   occupied.push({u,v,half});b.style.left=u+'px';b.style.top=v+'px';b.classList.toggle('side',side);
  }
- if(near!==closest){near=closest;$('act').hidden=near<0;if(near>=0)$('act').innerHTML='<kbd>F</kbd> Practice '+cats[near]}
+ const gate=dockGateway(),gd=hypot(player.x-gate.x,player.z-gate.z);if(gd<2.25&&gd<dist)closest=gate.id;updateDockGatewayPin();
+ if(near!==closest){near=closest;$('act').hidden=near===-1;if(near!==-1)$('act').innerHTML='<kbd>F</kbd> '+(near===gate.id?gatewayLabel(gate):'Practice '+cats[near])}
  $('recenter').hidden=abs(between(yaw,0))<.08&&abs(pitch-.176)<.03&&zoom===1;
 }
 const panel=$('panel'),content=$('content');
@@ -1529,14 +1636,14 @@ function worlds(){
 }
 $('map').onclick=$('location').onclick=worlds;
 function jump(){if(!player.jump&&player.y===0){player.jump=5.8;fx('jump')}}
-$('act').onclick=()=>{if(exploreActive){if(near!==-1)openExploreObject(near)}else if(near>=0)startLesson(near)};$('jump').onclick=jump;
+$('act').onclick=()=>activateNearby(near);$('jump').onclick=jump;
 $('recenter').onclick=()=>home=true;
 window.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return;
  let k=e.key.toLowerCase();if(modal){if(!e.repeat&&lesson)quizKey(k,e);return}
  if(e.code==='Space' && !document.activeElement.matches('button:focus-visible')){e.preventDefault();if(!e.repeat)jump();return}
  keys[k]=true;if(e.repeat)return;
- if(k==='f'){if(exploreActive){if(near!==-1)openExploreObject(near)}else if(near>=0)startLesson(near)}
+ if(k==='f')activateNearby(near)
  if(k==='m')worlds();if(k==='j')journal();if(k==='r')daily();if(k==='c')home=true;
  if(k==='escape'){nav=null;home=true}
 });
