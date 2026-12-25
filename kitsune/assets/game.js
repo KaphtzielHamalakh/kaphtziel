@@ -909,7 +909,7 @@ function tick(t0){
   aux.position.set(x+sin(t*.5+i)*1.64,(y+9-t*(wi===4?-.34:.69)%9)%9,z+cos(t+i));
   aux.rotation.set(t,i+t*1.3,t*2);aux.scale.set(s,.018,s*(wi===3?.9:.5));aux.updateMatrix();petals.setMatrixAt(i,aux.matrix);
  }
- petals.visible=!reduceMotion;petals.instanceMatrix.needsUpdate=true;if(!reduceMotion)for(let animate of animations)animate(time);renderer.render(scene,cam)
+ petals.visible=!reduceMotion;petals.instanceMatrix.needsUpdate=true;if(!reduceMotion)for(let animate of animations)animate(time);updateExploreActors(time,!reduceMotion);renderer.render(scene,cam)
 }
 let last=0;
 
@@ -1451,28 +1451,92 @@ function explorePond(x,z,r){
  for(let j=0;j<24;j++){let a=j*TAU/24;put('rock','#84968b',x+cos(a)*(r+.1),.19,z+sin(a)*(r+.1),.62,.38,.57,R(0,.3),a)}
  addExploreObstacle(x,z,r+.15)
 }
-// Illustrated, original folklore sprite assets. Each asset is uniquely keyed by the existing
-// stable story ID. Feet stay anchored to the existing pedestal when the camera rotates.
-function exploreNPC(o){
- const [id,name,jp]=o.row,{x,z}=o;
- const worldHeight={momotaro:1.95,hanasaka:2.14,sparrow:1.05,hare:1.50,kaguya:2.24,urashima:2.15,mirror:1.91,fisher:2.28,hidesato:2.37,kintaro:1.85,badger:1.65,yamato:2.22,yuki:2.32,sakura:2.15,longlife:2.18,otei:2.02,hoichi:2.11,mujina:2.32,aoyagi:2.27,akinosuke:2.23}[id]||2.10;
+// Original anime cut-outs in a flexible, camera-facing 3-D mesh. The feet remain grounded;
+// the rig independently animates torso/head, garment edges, wings/ears/tails and greetings.
+let exploreActors=[];
+const npcHeight={momotaro:2.30,hanasaka:2.44,sparrow:1.32,hare:1.72,kaguya:2.53,urashima:2.44,mirror:2.28,fisher:2.62,hidesato:2.71,kintaro:2.25,badger:1.93,yamato:2.56,yuki:2.63,sakura:2.50,longlife:2.51,otei:2.34,hoichi:2.43,mujina:2.65,aoyagi:2.60,akinosuke:2.56};
+const npcKinds={momotaro:'youth',hanasaka:'elder',sparrow:'bird',hare:'hare',kaguya:'silk',urashima:'youth',mirror:'silk',fisher:'elder',hidesato:'warrior',kintaro:'youth',badger:'tanuki',yamato:'warrior',yuki:'silk',sakura:'elder',longlife:'elder',otei:'silk',hoichi:'musician',mujina:'silk',aoyagi:'silk',akinosuke:'warrior'};
+function npcImageURL(id,embedded=true){
+ const bundled=typeof KITSUNE_NPC_ART!=='undefined'&&KITSUNE_NPC_ART[id];
+ if(embedded&&bundled)return bundled;
  const root=typeof face==='string'&&face.includes('/assets/')?'./assets/':'./';
- const sm=new T.SpriteMaterial({transparent:true,depthWrite:true,alphaTest:.08});newMats.push(sm);
- const sprite=new T.Sprite(sm);sprite.center.set(.5,0);sprite.position.set(x,.035,z);sprite.visible=false;world.add(sprite);
- const setArt=(map,w,h)=>{sm.map=map;sm.needsUpdate=true;sprite.scale.set(worldHeight*w/h,worldHeight,1);sprite.visible=true};
- const fallback=()=>{if(!newMats.includes(sm))return;
-  const tx=canvasTex(256,320,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#fff6d8';g.beginPath();g.roundRect(12,52,w-24,h-64,22);g.fill();g.lineWidth=4;g.strokeStyle='#8c6f55';g.stroke();g.fillStyle='#614936';g.textAlign='center';g.textBaseline='middle';g.font='bold 46px serif';g.fillText(jp.slice(0,4),w/2,h*.43);g.font='bold 23px sans-serif';g.fillText(name.slice(0,19),w/2,h*.67)});
-  setArt(tx,256,320);
- };
- const texture=new T.TextureLoader().load(root+'npc-'+id+'.png',loaded=>{
-  // A world transition can dispose an in-flight image. Do not revive stale scene resources.
-  if(!newMats.includes(sm)||!newTex.includes(loaded)){loaded.dispose();return}
-  const image=loaded.image,w=image&&image.width,h=image&&image.height;
-  if(!(w>0&&h>0)){fallback();return}
-  setArt(loaded,w,h);
- },undefined,fallback);
- texture.colorSpace=T.SRGBColorSpace;newTex.push(texture);
- put('tube','#baa575',x,.02,z,1.36,.075,1.36);lamp(x-1.45,z-.85,.64)
+ return root+'npc-'+id+'.png';
+}
+function loadNPCImage(id,ok,failed){
+ // Don't use THREE.TextureLoader: its default anonymous CORS request fails for a
+ // file:// WKWebView even with read access to the containing directory.
+ // The native JS asset contains the exact PNG data, so decoding stays offline.
+ const first=npcImageURL(id),fallback=npcImageURL(id,false);
+ function decode(url,again){
+  const image=new Image();
+  image.onload=()=>{const width=image.naturalWidth,height=image.naturalHeight;
+   if(width>0&&height>0)ok(image,width,height);
+   else if(again)decode(fallback,false);else failed();
+  };
+  image.onerror=()=>{if(again)decode(fallback,false);else failed()};
+  image.src=url;
+ }
+ decode(first,first!==fallback);
+}
+function npcMotion(actor,t,motion){
+ const {mesh,geometry,rest,kind,phase}=actor;
+ mesh.rotation.y=Math.atan2(cam.position.x-actor.x,cam.position.z-actor.z);
+ if(!actor.ready)return;
+ const d=hypot(player.x-actor.x,player.z-actor.z);
+ if(d<3.6&&!actor.greeted){actor.greeted=true;actor.greetAt=t}
+ else if(d>5.0)actor.greeted=false;
+ const age=t-actor.greetAt;
+ const welcome=actor.greeted&&age>=0&&age<1.65?sin(Math.PI*age/1.65):0;
+ const wave=t*(kind==='silk'?1.8:kind==='elder'?1.6:2.6)+phase;
+ const lively=['youth','bird','hare','tanuki'].includes(kind);
+ const loose=kind==='silk'||kind==='elder';
+ const breathe=motion?sin(wave)*.027:0;
+ const greeting=motion?welcome:0;
+ const lean=motion?(sin(wave*.57)*.025+greeting*(kind==='elder'?.045:.028)):0;
+ const arm=motion?(sin(wave*1.37)*.022+greeting*.078):0;
+ const cloth=motion?sin(wave*1.53)*.045*(loose?1.5:.68):0;
+ const attr=geometry.attributes.position,arr=attr.array;
+ // The local UV-based weights move the upper head and outer sleeve/ear/wing
+ // independently of the torso. Keep the bottom 7% pinned to the ground.
+ for(let j=0;j<arr.length;j+=3){
+  const u=rest[j],v=rest[j+1],y=max(0,(v-.055)/.945),edge=min(1,abs(u)*2);
+  const upper=max(0,(v-.56)/.44),mid=max(0,1-abs(v-.49)/.30)*edge*edge;
+  const hem=max(0,1-abs(v-.25)/.24)*edge*edge;
+  let dx=lean*y*y+cloth*hem+sin(wave*.89)*upper*upper*(motion?(loose?.027:.017):0);
+  let dy=breathe*y+Math.sign(u)*arm*mid+greeting*(lively?.105:.032)*y*y;
+  if(kind==='bird'){dx+=motion?sin(wave*1.8)*mid*.07:0;dy+=motion?cos(wave*1.8)*mid*.055:0}
+  if(kind==='hare'){dx+=motion?sin(wave*1.4)*Math.sign(u)*upper*upper*.045:0;dy+=motion?cos(wave*.92)*upper*.037:0}
+  if(kind==='tanuki'){dx+=motion?sin(wave*1.6)*hem*.067:0;dy+=motion?cos(wave*1.6)*hem*.028:0}
+  arr[j]=u+dx*y;arr[j+1]=v+dy*y;arr[j+2]=rest[j+2]+(motion?.034*sin(wave*.8)*mid*y:0);
+ }
+ attr.needsUpdate=true;
+ // Young and animal characters bounce a little with a greeting; elders bow.
+ mesh.position.y=.045+(motion&&lively?greeting*.095:0);
+}
+function updateExploreActors(t,motion){
+ if(exploreActive)for(const actor of exploreActors)npcMotion(actor,t,motion);
+}
+function exploreNPC(o){
+ const [id,name]=o.row,{x,z}=o;
+ const h=npcHeight[id]||2.4,kind=npcKinds[id]||'youth';
+ const material=new T.MeshBasicMaterial({transparent:true,depthWrite:true,alphaTest:.075,side:T.DoubleSide});
+ newMats.push(material);
+ const geometry=new T.PlaneGeometry(1,1,16,22);geometry.translate(0,.5,0);
+ const rest=geometry.attributes.position.array.slice();newGeo.push(geometry);
+ const mesh=new T.Mesh(geometry,material);mesh.position.set(x,.045,z);mesh.visible=false;mesh.frustumCulled=false;mesh.name='NPC '+id;world.add(mesh);
+ const actor={id,mesh,geometry,material,rest,kind,x,z,phase:o.index*1.81+x*.16,ready:false,greeted:false,greetAt:-100,failed:false};
+ exploreActors.push(actor);
+ const current=()=>newMats.includes(material)&&exploreActors.includes(actor);
+ loadNPCImage(id,(image,width,height)=>{
+  if(!current())return; // A rapid gateway transition may dispose this scene.
+  const texture=new T.Texture(image);texture.colorSpace=T.SRGBColorSpace;
+  texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter;
+  texture.needsUpdate=true;newTex.push(texture);
+  material.map=texture;material.needsUpdate=true;
+  mesh.scale.set(h*width/height,h,1);actor.ready=true;mesh.visible=true;
+ },()=>{if(current()){actor.failed=true;console.error('NPC illustration unavailable: '+id)}});
+ // Low base and lantern remain; the artwork itself is the interactive character.
+ put('tube','#baa575',x,.02,z,1.36,.075,1.36);lamp(x-1.45,z-.85,.64);
 }
 
 function exploreKanji(o){
@@ -1495,7 +1559,7 @@ function exploreLandmark(i,x,z){
  if(wi===4){for(let a of [-1,1])for(let n=0;n<3;n++)lantern(x+a*(1.6+n*.5),2.6,z-3.0,.65)}
 }
 function exploreLandscape(){
- network=null;animations=[];exploreObstacles=[];exploreCameraObstacles=[];exploreObjects=loreSlots();leaves=foliageMat();exploreTerrain();
+ network=null;animations=[];exploreActors=[];exploreObstacles=[];exploreCameraObstacles=[];exploreObjects=loreSlots();leaves=foliageMat();exploreTerrain();
  // Center landmark anchors the map and offers routes around its sides.
  if(wi===4){keep(0,-4.5,1.23,3);addExploreObstacle(0,-4.5,5.3,5.9);for(let a of [-1,1]){gate(a*7,-5,.57);addExploreObstacle(a*7-1.38,-5,.3);addExploreObstacle(a*7+1.38,-5,.3)}}
  else{explorePond(0,-4.5,wi===1?4.9:wi===3?4.15:3.6);if(wi===1){for(let a of [-1,1]){for(let n=0;n<13;n++){put('box','#c99864',a*6,0.02,-8+n*.58,2.1,.105,.56);}}}}
@@ -1534,14 +1598,14 @@ function openExploreObject(id){if(typeof id!=='string')return;const o=exploreObj
 }
 function updateExploreUI(){
  if(!exploreActive)return;
- if(exploreMarkerEls.length!==exploreObjects.length){exploreMarkerEls.forEach(e=>e.remove());exploreMarkerEls=exploreObjects.map(o=>{let b=document.createElement('button');b.className='pin explore-pin'+(isGateway(o)?' portal-pin':'');b.hidden=true;b.onclick=()=>{if(isGateway(o))return approachGateway(o);if(hypot(player.x-o.x,player.z-o.z)<=2.2)openExploreObject(o.id);else exploreRoute(o.x,o.z,o.id)};$('pins').append(b);return b})}
+ if(exploreMarkerEls.length!==exploreObjects.length){exploreMarkerEls.forEach(e=>e.remove());exploreMarkerEls=exploreObjects.map(o=>{let b=document.createElement('button');b.className='pin explore-pin'+(isGateway(o)?' portal-pin':o.kind==='story'?' npc-pin':'');b.hidden=true;b.onclick=()=>{if(isGateway(o))return approachGateway(o);if(hypot(player.x-o.x,player.z-o.z)<=2.2)openExploreObject(o.id);else exploreRoute(o.x,o.z,o.id)};$('pins').append(b);return b})}
  const ww=innerWidth,hh=innerHeight,nearby=exploreObjects.map((o,i)=>({o,i,d:hypot(player.x-o.x,player.z-o.z)})).sort((a,b)=>a.d-b.d);
  const chosen=nearby[0];near=chosen?.d<2.25?chosen.o.id:-1;
  $('act').hidden=near===-1;
  if(near!==-1)$('act').textContent=chosen.o.kind==='story'?'Talk to '+chosen.o.name:chosen.o.kind==='kanji'?'Discover '+chosen.o.kanji:gatewayLabel(chosen.o);
  for(let b of exploreMarkerEls)b.hidden=true;
  let shown=0,previous=[];const priority=nearby.filter(item=>item.d<=11).sort((a,b)=>{const score=v=>v.d+(v.o.kind==='kanji'&&state.folklore.found[loreKey(wi,v.o.id)]?4:0);return score(a)-score(b)});
- for(let {o,i,d} of priority){if(shown>=3)break;const q=V(o.x,o.kind==='story'?2.45:isGateway(o)?3.25:1.85,o.z).project(cam);
+ for(let {o,i,d} of priority){if(shown>=3)break;const q=V(o.x,o.kind==='story'?(npcHeight[o.id]||2.4)+.45:isGateway(o)?3.25:1.85,o.z).project(cam);
   let x=ww*(q.x+1)/2,y=hh*(1-q.y)/2;
   if(q.z<-1||q.z>1||x<68||x>ww-68||y<hh*.25||y>hh*.73||previous.some(p=>hypot(x-p[0],y-p[1])<85))continue;
   const b=exploreMarkerEls[i];b.hidden=false;b.textContent=exploreObjectLabel(o);b.style.left=x+'px';b.style.top=y+'px';previous.push([x,y]);shown++
@@ -1553,7 +1617,7 @@ function loreStory(o){
  if(!o||o.kind!=='story')return;const row=o.row,id=loreKey(wi,o.id),first=!state.folklore.heard[id];state.folklore.heard[id]=true;
  const targets=loreSlots().filter(x=>x.kind==='kanji'&&x.story===o.id),found=targets.filter(x=>state.folklore.found[loreKey(wi,x.id)]).length;
  const completed=!!state.folklore.completed[id];if(first)save();
- openPanel('lore','<div class="eyebrow">Folklore · '+themes[wi].key+' · '+escapeLore(row[3])+'</div><h1>'+escapeLore(row[1])+'</h1><p class="lore-japanese" lang="ja">'+escapeLore(row[2])+'</p><div class="lore-story"><p>'+escapeLore(row[7])+'</p></div><div class="lore-reading"><p lang="ja">'+escapeLore(FOLKLORE_LINES[row[0]][0])+'</p><small>'+escapeLore(FOLKLORE_LINES[row[0]][1])+'</small></div><h3>Kanji quest · '+found+'/3</h3><p>'+escapeLore(row[8])+'</p><div class="lore-stones">'+targets.map(t=>'<span class="'+(state.folklore.found[loreKey(wi,t.id)]?'found':'')+'">'+escapeLore(t.kanji)+'</span>').join('')+'</div><p class="attribution">Original retelling of '+escapeLore(row[10])+' · '+escapeLore(FOLKLORE_SOURCES[row[9]].name)+'</p><div class="actions">'+button('loreBack','Continue exploring','secondary','Footprints')+(completed?'<span class="lore-complete">✓ Quest complete</span>':found===3?button('loreReward','Complete quest +30 XP','primary','Trophy'):button('loreMap','Trail journal','primary','Map'))+'</div>');
+ openPanel('lore','<div class="eyebrow">Folklore · '+themes[wi].key+' · '+escapeLore(row[3])+'</div><div class="lore-speaker"><img class="lore-portrait" alt="" src="'+npcImageURL(row[0])+'"><div><h1>'+escapeLore(row[1])+'</h1><p class="lore-japanese" lang="ja">'+escapeLore(row[2])+'</p></div></div><div class="lore-story"><p>'+escapeLore(row[7])+'</p></div><div class="lore-reading"><p lang="ja">'+escapeLore(FOLKLORE_LINES[row[0]][0])+'</p><small>'+escapeLore(FOLKLORE_LINES[row[0]][1])+'</small></div><h3>Kanji quest · '+found+'/3</h3><p>'+escapeLore(row[8])+'</p><div class="lore-stones">'+targets.map(t=>'<span class="'+(state.folklore.found[loreKey(wi,t.id)]?'found':'')+'">'+escapeLore(t.kanji)+'</span>').join('')+'</div><p class="attribution">Original retelling of '+escapeLore(row[10])+' · '+escapeLore(FOLKLORE_SOURCES[row[9]].name)+'</p><div class="actions">'+button('loreBack','Continue exploring','secondary','Footprints')+(completed?'<span class="lore-complete">✓ Quest complete</span>':found===3?button('loreReward','Complete quest +30 XP','primary','Trophy'):button('loreMap','Trail journal','primary','Map'))+'</div>');
  $('loreBack').onclick=closePanel;
  if($('loreMap'))$('loreMap').onclick=loreJournal;
  if($('loreReward'))$('loreReward').onclick=()=>{if(!state.folklore.completed[id]&&targets.every(t=>state.folklore.found[loreKey(wi,t.id)])){state.folklore.completed[id]=true;state.xp+=30;save();hud();fx('good');toast('+30 XP · Folklore quest complete')}loreStory(o)}
