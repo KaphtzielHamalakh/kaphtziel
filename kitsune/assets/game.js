@@ -783,7 +783,7 @@ function landscape(){
  for(let j=0;j<10;j++){let x=R(-16,16);if(abs(x)>3)tree(x,R(9,14),R(4.6,7.4))}
  fence(-8,7.35,8,7.35,12);garden();
  }else [null,bambooWorld,market,snowWorld,castleWorld][wi]();
- gatewayVisual(dockGateway(),false);batch();
+ batch();buildDockGatewayVisual();
  fox();prizes();
  let m=material({color:wi===3?'#fff':wi===4?'#ffe588':theme.leaf[2],side:T.DoubleSide});
  petals=new T.InstancedMesh(shape.rock,m,218);world.add(petals);petals.frustumCulled=false;
@@ -801,7 +801,7 @@ function initGfx(){
  } catch(e){console.error(e);gfxFallback(e)}
 }
 function buildWorld(){
- theme=themes[wi];seed=238+wi*14;
+ theme=themes[wi];seed=238+wi*14;dockGatewayModel=null;
  if(world){scene.remove(world);world.traverse(n=>{if(n.isInstancedMesh)n.dispose()});[...newGeo,...newMats,...newTex].forEach(a=>a.dispose());newGeo.length=newMats.length=newTex.length=0}
  world=new T.Group();scene.add(world);world.add(new T.HemisphereLight(theme.sky,wi>=3?'#b09dc9':'#edc4b4',theme.light));
  sun.color.set(theme.tint);sun.intensity=theme.sun;
@@ -882,7 +882,7 @@ function walk(dt,t){
   if(hypot(p.x-x,p.z-z)<.78&&p.y<1){state.stars[wi+'-'+id]=true;g.visible=shadow.visible=false;state.xp+=5;save();hud();fx('coin');floatXP(5)}
  }
  let r=(aspect()>.99?7.56:8.45)*zoom;
- cam.position.set(p.x+sin(yaw)*r,3.51*zoom,p.z+cos(yaw)*r);cam.rotation.set(-pitch,yaw,0,'YXZ');cam.updateMatrixWorld();
+ cam.position.set(p.x+sin(yaw)*r,3.51*zoom,p.z+cos(yaw)*r);cam.rotation.set(-pitch,yaw,0,'YXZ');cam.updateMatrixWorld();updateDockGatewayVisibility();
  // Slice away walls and foliage only when they stand between the traveler and the camera.
  let cut=exploreActive?explorationCameraCut(r,p):.11;
  for(let i=.83;i>.02;i-=.04){
@@ -1277,6 +1277,24 @@ function gatewayVisual(o,large=true){
  plane(x,.025,z,3.28*s,1.48*s,material({map:inlay,transparent:true,depthWrite:false}),-Math.PI/2);
  if(large){for(const a of [-1,1])addExploreObstacle(x+a*post,z,.32);exploreCameraObstacles.push({x,z,r:2.65,threshold:2.65})}
 }
+// Keep the physical dock gate in its own group so a near camera cannot obscure
+// the fox and lessons. The actual gate remains walkable; only its geometry is cut away.
+let dockGatewayModel=null;
+function buildDockGatewayVisual(){
+ const root=world;dockGatewayModel=new T.Group();root.add(dockGatewayModel);world=dockGatewayModel;
+ try{gatewayVisual(dockGateway(),false);batch()}finally{world=root}
+}
+function dockGatewayOccludes(cx,cz,px,pz){
+ const o=dockGateway(),planeZ=o.z,dc=cz-planeZ,dp=pz-planeZ;
+ if(dc*dp>=0)return false;
+ const ratio=(planeZ-cz)/(pz-cz),x=cx+(px-cx)*ratio;
+ return Math.abs(x-o.x)<3.35;
+}
+function updateDockGatewayVisibility(){
+ if(!dockGatewayModel||exploreActive)return;
+ const visible=!dockGatewayOccludes(cam.position.x,cam.position.z,player.x,player.z);
+ if(visible!==dockGatewayModel.visible){dockGatewayModel.visible=visible;renderer.shadowMap.needsUpdate=true}
+}
 function approachGateway(o){
  if(unavailable){if(exploreActive)openExploreObject(o.id);else travelGateway(o);return}
  if(hypot(player.x-o.x,player.z-o.z)<2.2){travelGateway(o);return}
@@ -1289,7 +1307,7 @@ function ensureDockGatewayPin(){
 }
 function updateDockGatewayPin(){
  const b=ensureDockGatewayPin(),o=dockGateway();
- if(exploreActive||unavailable){b.hidden=true;return}
+ if(exploreActive||unavailable||dockGatewayModel?.visible===false){b.hidden=true;return}
  const q=V(o.x,2.65,o.z).project(cam),ww=innerWidth,hh=innerHeight,x=ww*(q.x+1)/2,y=hh*(1-q.y)/2;
  b.hidden=q.z<-1||q.z>1||x<82||x>ww-82||y<hh*.25||y>hh*.70;
  if(!b.hidden){b.style.left=x+'px';b.style.top=y+'px'}
