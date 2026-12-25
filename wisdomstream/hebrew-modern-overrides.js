@@ -2180,6 +2180,301 @@
     "source": "Psalms 75:9–11",
     "text": "For there is a cup in the hand of the Eternal, filled with foaming, spiced wine. God pours from it; all the wicked of the earth will drain its dregs and drink.\nAs for me, I will declare this forever; I will sing to the God of Jacob.\nI will cut off every horn of the wicked; the horns of the righteous will be lifted up.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-03d1236bf5c936c1c8": {
+    "source": "Psalms 87:1–4",
+    "text": "Of the children of Korach. A psalm, a song. God's foundation is upon the holy mountains.\nThe Eternal loves the gates of Zion more than all the dwellings of Jacob.\nGlorious things are spoken of you, city of God. Selah.\nI will mention Rahab (Egypt) and Babylon among those who know me; look, Philistia and Tyre, with Cush: this one was born there.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-07b8b065d60e25e067": {
+    "source": "Psalms 78:53–56",
+    "text": "God led them in safety so they did not fear; the sea covered their enemies.\nGod brought them to the sacred territory, to the mountain God's right hand had acquired.\nGod drove nations out before them, allotted them land by measuring line as an inheritance, and settled the tribes of Israel in their tents.\nYet they tested and rebelled against God Most High and did not keep God's testimonies.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0aa6c11ab36ebae0b9": {
+    "source": "Psalms 86:9–12",
+    "text": "All the nations You made will come and bow before You, Adonai, and honor Your name.\nFor You are great and do wonders; You alone are God.\nTeach me Your way, Eternal One, and I will walk in Your truth. Unify my heart to stand in awe of Your name.\nI will thank You, Adonai, my God, with my whole heart, and honor Your name forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0bb4d33d444bcf5db4": {
+    "source": "Psalms 79:5–8",
+    "text": "How long, Eternal One? Will You be angry forever? Will Your jealousy burn like fire?\nPour out Your fury upon the nations that do not know You and upon kingdoms that have not called on Your name.\nFor they have devoured Jacob and laid waste to Jacob's dwelling.\nDo not hold the wrongdoings of former generations against us. Let Your rachamim (compassion) come quickly to meet us, for we have been brought very low.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0ec34f14c55d160ab7": {
+    "source": "Psalms 88:13–16",
+    "text": "Will Your wonders be known in darkness, Your righteousness in the land of forgetfulness?\nBut I cry out to You, Eternal One, and in the morning my prayer comes to meet You.\nWhy, Eternal One, do You reject my nefesh (living self)? Why do You hide Your face from me?\nI have been afflicted and near death since my youth; I have borne Your terrors and am overwhelmed.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-17cc7a90181f80fb3a": {
+    "source": "Psalms 84:1–4",
+    "text": "For the music leader, according to the Gittit. A psalm of the children of Korach.\nHow beloved are Your dwelling places, Eternal One of heavenly hosts!\nMy nefesh (living self) longs and even yearns for the courts of the Eternal; my heart and my flesh sing for joy to the living God.\nEven a bird finds a home, and a swallow a nest where she may place her young, near Your altars, Eternal One of heavenly hosts, my Sovereign and my God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-197a7989d4af67fa18": {
+    "source": "Psalms 88:17–19",
+    "text": "Your burning anger has swept over me; Your terrors have brought me to ruin.\nThey surround me like water all day long; they close in around me together.\nYou have put loved ones and friends far from me; darkness is my closest companion.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1aa79ef96470a59e93": {
+    "source": "Psalms 85:9–12",
+    "text": "Let me hear what the Eternal God will speak, for God will speak shalom (peace) to God's people and faithful ones. May they not return to folly.\nSurely God's deliverance is near to those who stand in awe of God, so that kavod (glory) may dwell in our land.\nChesed (steadfast love) and emet (truth) have met; tzedek (justice) and shalom (peace) have kissed.\nTruth will sprout from the earth, and righteousness will look down from the heavens.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2097a37e4ebb7e81e2": {
+    "source": "Psalms 86:1–4",
+    "text": "A tefillah (prayer) of David. Turn Your ear to me, Eternal One, and answer me, for I am poor and needy.\nGuard my nefesh (living self), for I am faithful. Save Your servant, You who are my God, for I trust in You.\nShow me grace, Adonai (Divine Sovereign), for I call to You all day long.\nMake the life of Your servant glad, for to You, Adonai, I lift my nefesh (living self).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-23660831e73ab94162": {
+    "source": "Psalms 85:1–4",
+    "text": "For the music leader. A psalm of the children of Korach.\nEternal One, You favored Your land; You restored the fortunes of Jacob.\nYou lifted the wrongdoing of Your people and covered all their sins. Selah.\nYou withdrew all Your fury and turned away from Your burning anger.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-241f0762a2b8984a16": {
+    "source": "Psalms 86:17",
+    "text": "Give me a sign of goodness, so those who hate me may see and be ashamed, because You, Eternal One, have helped and comforted me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-29b9e648a2cdd01f6b": {
+    "source": "Psalms 86:5–8",
+    "text": "For You, Adonai, are good and forgiving, abundant in chesed (steadfast love) toward all who call to You.\nListen, Eternal One, to my tefillah (prayer); attend to the sound of my pleas.\nOn a day of distress I call to You, for You answer me.\nThere is none like You among the gods, Adonai, and there are no deeds like Yours.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2ecc2b2ac0b71f5202": {
+    "source": "Psalms 80:1–4",
+    "text": "For the music leader, to the tune of Lilies. A testimony, a psalm of Asaph.\nShepherd of Israel, listen! You who guide Joseph like a flock, who sit enthroned among the cherubim, shine forth!\nBefore Ephraim, Benjamin, and Manasseh, awaken Your gevurah (might) and come to save us.\nGod, restore us; let Your face shine upon us, and we will be saved.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2fd94922357311d0c8": {
+    "source": "Psalms 78:33–36",
+    "text": "So God brought their days to an end in hevel (fleeting breath) and their years in terror.\nWhen God struck them down, they sought God; they turned back and earnestly sought the Divine.\nThey remembered that God was their rock, and God Most High their redeemer.\nYet they flattered God with their mouths and lied with their tongues.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-336594dd6231688ff4": {
+    "source": "Psalms 78:61–64",
+    "text": "God gave divine strength into captivity and divine splendor into the hand of an adversary.\nGod gave the people over to the sword and grew angry with the inheritance.\nFire consumed their young men, and their young women heard no wedding songs.\nTheir priests fell by the sword, and their widows could not weep.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-33966e823c23e20469": {
+    "source": "Psalms 81:17",
+    "text": "I would feed them with the finest wheat; with honey from the rock I would satisfy you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-361fde3c610a211042": {
+    "source": "Psalms 79:9–12",
+    "text": "Help us, God of our deliverance, for the sake of the kavod (glory) of Your name. Rescue us and forgive our sins for Your name's sake.\nWhy should the nations say, “Where is their God?” Let the nations see, before our eyes, justice for the shed blood of Your servants.\nLet the groaning of prisoners come before You; by the greatness of Your arm preserve those condemned to die.\nReturn to our neighbors sevenfold the insults with which they have insulted You, Adonai (Divine Sovereign).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3bbce536f759a3af43": {
+    "source": "Psalms 88:1–4",
+    "text": "A song, a psalm of the children of Korach. For the music leader, according to Machalat Le'anot. A maskil (reflective song) of Heman the Ezrahite.\nEternal One, God of my deliverance, I cry out by day and at night in Your presence.\nLet my tefillah (prayer) come before You; turn Your ear toward my cry.\nFor my nefesh (living self) is full of troubles, and my life has reached Sheol (realm of the dead).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5127b0b355997df27f": {
+    "source": "Psalms 83:1–4",
+    "text": "A song, a psalm of Asaph.\nGod, do not remain silent; do not be speechless or still, God.\nFor look, Your enemies are in an uproar, and those who hate You have raised their heads.\nThey devise secret plots against Your people and conspire against those You shelter.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-54ad708fabab8b4649": {
+    "source": "Psalms 78:45–48",
+    "text": "God sent swarms that consumed them and frogs that devastated them.\nGod gave their crops to the devouring insects and the fruit of their labor to locusts.\nGod destroyed their vines with hail and their sycamores with frost.\nGod gave over their animals to hail and their livestock to fiery bolts.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5ac4eea900d4aede6e": {
+    "source": "Psalms 78:5–8",
+    "text": "God established a testimony in Jacob and placed Torah (teaching) in Israel, commanding our ancestors to make these things known to their children,\nso that a future generation might know, children yet to be born who would rise and tell their own children,\nso that they would place their trust in God, not forget God's deeds, and keep God's mitzvot (commandments).\nMay they not become like their ancestors, a stubborn and rebellious generation, a generation whose heart was not steady and whose ruach (spirit) was not faithful to God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5acc87957dbe3bf6dd": {
+    "source": "Psalms 78:25–28",
+    "text": "Human beings ate the bread of the mighty; God sent them provisions until they were satisfied.\nGod sent an east wind through the heavens and guided the south wind with divine power.\nGod rained meat upon them like dust, and winged birds like the sand of the seas.\nGod caused them to fall in the midst of the camp, around their dwellings.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5bece9a18a3161f5e5": {
+    "source": "Psalms 80:13–16",
+    "text": "Why have You broken down its fences, so that all who pass by pick its fruit?\nThe wild boar from the forest devours it, and creatures of the field feed upon it.\nGod of heavenly hosts, please return! Look down from the heavens and see; tend this vine.\nTend the stock Your right hand planted, the son You strengthened for Yourself.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-642551f14672bd9d9c": {
+    "source": "Psalms 83:17–19",
+    "text": "Fill their faces with shame, so they may seek Your name, Eternal One.\nMay they be ashamed and terrified forever, may they be humiliated and perish.\nLet them know that You, whose name is the Eternal, are alone the Most High over all the earth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-65033d58aa2ab6f31e": {
+    "source": "Psalms 84:5–8",
+    "text": "Happy are those who dwell in Your house; they will continue to praise You. Selah.\nHappy are those whose strength is in You, whose hearts hold the paths of pilgrimage.\nAs they pass through the Valley of Baca, they make it a spring; the early rain also covers it with blessings.\nThey go from strength to strength; each appears before God in Zion.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-68976f6c1b5f9444a9": {
+    "source": "Psalms 84:9–12",
+    "text": "Eternal One, God of heavenly hosts, hear my tefillah (prayer); listen, God of Jacob. Selah.\nLook upon our shield, God; behold the face of Your anointed one.\nFor a day in Your courts is better than a thousand elsewhere. I would rather stand at the threshold of the house of my God than dwell in the tents of wickedness.\nFor the Eternal God is a sun and a shield. The Eternal gives grace and kavod (glory), withholding no good thing from those who walk with integrity.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-69102a5ccd22429240": {
+    "source": "Psalms 78:65–68",
+    "text": "Then Adonai (Divine Sovereign) awoke as from sleep, like a warrior stirred by wine.\nGod struck the adversaries back and put them to lasting shame.\nGod rejected the tent of Joseph and did not choose the tribe of Ephraim.\nGod chose the tribe of Judah, Mount Zion, which God loved.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6e3b1a0fc81bb7446c": {
+    "source": "Psalms 88:5–8",
+    "text": "I am counted among those who descend to the pit; I have become like a person without strength.\nCut loose among the dead, like the slain lying in the grave, whom You no longer remember, who are cut off from Your hand.\nYou have placed me in the lowest pit, in dark places, in the depths.\nYour fury weighs heavily upon me; You have afflicted me with all Your breakers. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-75c7170a7f288883aa": {
+    "source": "Psalms 79:1–4",
+    "text": "A psalm of Asaph. God, nations have entered Your inheritance, defiled Your holy sanctuary, and turned Jerusalem into ruins.\nThey have given the bodies of Your servants as food to the birds of the heavens, the flesh of Your faithful ones to the wild animals of the earth.\nThey have poured out their blood like water around Jerusalem, and there is no one to bury them.\nWe have become a reproach to our neighbors, mocked and derided by those around us.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-76ecf2bdc2bc3b08fd": {
+    "source": "Psalms 88:9–12",
+    "text": "You have set my acquaintances far from me and made me abhorrent to them. I am shut in and cannot go out.\nMy eyes grow dim with suffering; I call to You, Eternal One, every day. I spread out my hands toward You.\nWill You perform wonders for the dead? Will the shades rise and thank You? Selah.\nWill Your chesed (steadfast love) be told in the grave, Your emunah (faithfulness) in the place of destruction?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-78f9c3a1c5d0c53c0c": {
+    "source": "Psalms 86:13–16",
+    "text": "For Your chesed (steadfast love) toward me is great; You have rescued my nefesh (living self) from the depths of Sheol (realm of the dead).\nGod, arrogant people have risen against me, a company of ruthless people seek my life, and they have not set You before them.\nBut You, Adonai, are a God of compassion and grace, slow to anger, abundant in chesed (steadfast love) and truth.\nTurn toward me and show me grace; give Your strength to Your servant, and save the child of the woman who serves You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-793fe4fd894873e6b3": {
+    "source": "Psalms 84:13",
+    "text": "Eternal One of heavenly hosts, happy are those who trust in You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-79843b2a855eccb8df": {
+    "source": "Psalms 79:13",
+    "text": "But we are Your people, the flock You tend. We will thank You forever; generation after generation we will tell of Your praise.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-86b4b210f2b47e73ad": {
+    "source": "Psalms 83:13–16",
+    "text": "those who said, “Let us take for ourselves the dwelling places of God.”\nMy God, make them like swirling dust, like straw before the wind.\nAs fire burns a forest and flame sets mountains ablaze,\nso pursue them with Your tempest and terrify them with Your storm.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8a6a61a9df8fad8fe0": {
+    "source": "Psalms 78:9–12",
+    "text": "The descendants of Ephraim, armed with bows, turned back on the day of battle.\nThey did not keep God's brit (covenant) and refused to walk in God's Torah (teaching).\nThey forgot God's deeds and the wonders God had shown them.\nBefore their ancestors God did wonders in the land of Egypt, in the fields of Zoan.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9183bbed40a8012ae4": {
+    "source": "Psalms 85:5–8",
+    "text": "Restore us, God of our deliverance, and put an end to Your anger with us.\nWill You be angry with us forever, prolonging Your anger from generation to generation?\nWill You not turn and give us life again, so Your people may rejoice in You?\nShow us Your chesed (steadfast love), Eternal One, and grant us Your deliverance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-91941b62a2ed340cf9": {
+    "source": "Psalms 78:57–60",
+    "text": "They turned back and betrayed God like their ancestors; they turned aside like an unreliable bow.\nThey angered God with their high places and provoked divine jealousy with carved idols.\nGod heard and grew angry, deeply rejecting Israel.\nGod abandoned the dwelling at Shiloh, the tent pitched among human beings.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-92d885ba0c3af6b06e": {
+    "source": "Psalms 78:37–40",
+    "text": "Their hearts were not steadfast with God; they were not faithful to God's brit (covenant).\nBut God is rachum (compassionate), forgiving wrongdoing and not destroying. Again and again God turns back anger and does not awaken the full fury.\nGod remembered that they were flesh, a ruach (breath, wind) that passes and does not return.\nHow often they rebelled against God in the wilderness, grieving the Divine in the desert!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-92db2bd72109e475f6": {
+    "source": "Psalms 82:5–8",
+    "text": "They know nothing and understand nothing; they walk about in darkness, and all the foundations of the earth are shaken.\nI said, “You are elohim (divine beings), all of you children of the Most High.”\nYet you will die like mortals and fall like any of the rulers.\nRise up, God, judge the earth, for all the nations are Your inheritance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-95c9dd2ec0d1982d11": {
+    "source": "Psalms 81:1–4",
+    "text": "For the music leader, according to the Gittit. Of Asaph.\nSing joyfully to God our strength; shout for joy to the God of Jacob.\nLift up a song and sound the tambourine, the sweet lyre with the harp.\nSound the shofar (ram's horn) at the new moon, at the full moon for our festival day.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9a34c8185a0422d866": {
+    "source": "Psalms 81:9–12",
+    "text": "Hear, my people, and I will testify to you. Israel, if only you would listen to me!\nLet there be no strange god among you; do not bow down to a foreign god.\nI am the Eternal, your God, who brought you up out of the land of Egypt. Open your mouth wide, and I will fill it.\nBut my people did not listen to my voice, and Israel did not consent to me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9a4b7eee51672fb118": {
+    "source": "Psalms 78:1–4",
+    "text": "A maskil (reflective song) of Asaph. Listen, my people, to my Torah (teaching); incline your ears to the words of my mouth.\nI will open my mouth with a parable; I will utter riddles from long ago,\nthings we have heard and come to know, things our ancestors told us.\nWe will not hide them from their children; we will tell the next generation of the praises of the Eternal, God's strength, and the wonders God has done.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9afbee84d4e947d595": {
+    "source": "Psalms 82:1–4",
+    "text": "A psalm of Asaph. God stands in the divine assembly; among the gods, God brings judgment.\nHow long will you judge unjustly and show favor to the wicked? Selah.\nDefend the weak and the orphan; uphold the rights of the poor and destitute.\nRescue the weak and needy; deliver them from the hand of the wicked.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9b00edb8fa50cd0e44": {
+    "source": "Psalms 78:13–16",
+    "text": "God split the sea and brought them through, making the waters stand like a wall.\nGod led them by a cloud during the day and by the light of fire throughout the night.\nGod split rocks in the wilderness and gave them abundant water from the depths.\nGod brought streams out of the rock, sending waters down like rivers.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a7e92e8cd6bf0949cc": {
+    "source": "Psalms 81:5–8",
+    "text": "For this is a statute for Israel, a ruling of the God of Jacob.\nGod established it as a testimony in Joseph when God went out over the land of Egypt. I hear a language I did not know:\nI removed the burden from their shoulder; their hands were freed from the basket.\nIn distress you called and I rescued you. I answered you in the secret place of thunder; I tested you at the waters of Meribah. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b561c9b180c6258540": {
+    "source": "Psalms 85:13–14",
+    "text": "The Eternal will give what is good, and our land will yield its harvest.\nRighteousness will walk before God and make a path for God's footsteps.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b6f5423c789106b071": {
+    "source": "Psalms 78:21–24",
+    "text": "When the Eternal heard, God became angry; fire was kindled against Jacob, and anger rose against Israel,\nbecause they did not believe in God or trust God's deliverance.\nYet God commanded the skies above and opened the doors of the heavens.\nGod rained manna upon them to eat and gave them the grain of the heavens.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bfad39a205a968a3a4": {
+    "source": "Psalms 78:69–72",
+    "text": "God built the sanctuary like the heights, like the earth established forever.\nGod chose David, God's servant, and took him from the sheepfolds.\nFrom tending nursing ewes, God brought him to shepherd Jacob, God's people, and Israel, God's inheritance.\nHe tended them with integrity of heart and guided them with skillful hands.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c1387bee2fe7792462": {
+    "source": "Psalms 78:17–20",
+    "text": "Yet they continued to sin against God, rebelling against the Most High in the dry land.\nThey tested God in their hearts, demanding food to satisfy their appetites.\nThey spoke against God, saying, “Can God set a table in the wilderness?\nLook, God struck a rock, waters flowed, and streams flooded out. Can God also give bread and provide meat for God's people?”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ca18688be94f482508": {
+    "source": "Psalms 81:13–16",
+    "text": "So I let them follow their stubborn hearts, walking according to their own counsels.\nIf only my people would listen to me, if Israel would walk in my ways!\nI would quickly subdue their enemies and turn my hand against their adversaries.\nThose who hate the Eternal would cringe before God, and their appointed fate would last forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d5c4c67b75362c31fe": {
+    "source": "Psalms 83:9–12",
+    "text": "Assyria, too, has joined them, lending strength to the children of Lot. Selah.\nDo to them what You did to Midian, to Sisera and Jabin at the stream of Kishon,\nwho perished at En-dor and became dung for the soil.\nMake their nobles like Oreb and Zeeb, all their princes like Zebah and Zalmunna,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dac6008e1e7a9a1209": {
+    "source": "Psalms 80:9–12",
+    "text": "You brought a vine out of Egypt; You drove out nations and planted it.\nYou cleared a place before it, and it took deep root and filled the land.\nThe mountains were covered with its shade, and its branches were like mighty cedars.\nIt sent its branches as far as the sea, and its shoots as far as the River.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-deeb64f1f44a310aff": {
+    "source": "Psalms 80:17–20",
+    "text": "It is burned with fire, cut down; they perish at the rebuke of Your face.\nMay Your hand be upon the person at Your right hand, upon the human being You strengthened for Yourself.\nThen we will not turn back from You. Give us life, and we will call upon Your name.\nEternal One, God of heavenly hosts, restore us; let Your face shine upon us, and we will be saved.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e020a2838484119ffa": {
+    "source": "Psalms 78:29–32",
+    "text": "They ate and were thoroughly satisfied; God brought them what they craved.\nBut their cravings had not passed, and their food was still in their mouths,\nwhen God's anger rose against them, striking down the strongest among them and felling the young men of Israel.\nDespite all this, they continued to sin and did not believe in God's wonders.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e0fa38701588959714": {
+    "source": "Psalms 87:5–7",
+    "text": "And of Zion it will be said, “This one and that one were born in her,” and the Most High will establish her.\nThe Eternal will count, when registering the peoples: “This one was born there.” Selah.\nSingers and dancers alike say, “All my springs are in you.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e30189624727c1bf46": {
+    "source": "Psalms 78:41–44",
+    "text": "Again they tested God and provoked the Holy One of Israel.\nThey did not remember God's hand, the day God redeemed them from the adversary,\nwhen God set signs in Egypt and wonders in the fields of Zoan.\nGod turned their rivers into blood, so they could not drink from their streams.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e5f0a2c84c75a27176": {
+    "source": "Psalms 80:5–8",
+    "text": "Eternal One, God of heavenly hosts, how long will You burn with anger at the prayer of Your people?\nYou have fed them the bread of tears and given them tears to drink in abundance.\nYou make us an object of contention for our neighbors, and our enemies laugh among themselves.\nGod of heavenly hosts, restore us; let Your face shine upon us, and we will be saved.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ec780d10518884d868": {
+    "source": "Psalms 83:5–8",
+    "text": "They say, “Come, let us wipe them out as a nation, so the name of Israel will no longer be remembered.”\nFor with one heart they conspire together; they make a brit (covenant) against You:\nthe tents of Edom and the Ishmaelites, Moab and the Hagrites,\nGebal, Ammon and Amalek, Philistia with the inhabitants of Tyre.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f76fe58abea96d9a97": {
+    "source": "Psalms 78:49–52",
+    "text": "God sent against them fierce anger, rage, wrath and distress, a company of messengers of calamity.\nGod made a path for anger, did not spare their lives from death, and gave them over to pestilence.\nGod struck every firstborn in Egypt, the first fruits of their strength in the tents of Ham.\nGod led the people out like sheep and guided them like a flock through the wilderness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
