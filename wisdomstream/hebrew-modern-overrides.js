@@ -3830,6 +3830,456 @@
     "source": "Psalms 144:9–12",
     "text": "God, I will sing a new song to you; I will make music for you on a ten-stringed harp.\nYou grant deliverance to kings and rescue your servant David from the deadly sword.\nFree me and rescue me from the hands of foreigners whose mouths utter falsehood and whose right hands swear falsely.\nMay our sons be like flourishing plants in their youth, our daughters like beautifully carved pillars for a palace.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-010ffe9402f197209f": {
+    "source": "Proverbs 4:3–4",
+    "text": "For I was once my father's son, tender and dear to my mother.\nHe taught me and said, “Let your heart hold fast to my words. Guard my instructions and live.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-01dbb0bf43094624c2": {
+    "source": "Proverbs 1:33",
+    "text": "Whoever listens to me will live in safety, at ease without fear of harm.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0320eb43b6b585d7ff": {
+    "source": "Proverbs 6:17–18",
+    "text": "haughty eyes, a lying tongue, and hands that shed innocent blood;\na heart that devises harmful schemes, feet that hurry to do evil;",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0b648352281c9cbbd0": {
+    "source": "Proverbs 5:19–20",
+    "text": "A beloved doe, a graceful mountain goat: may her breasts satisfy you always; may you be ever enchanted by her love.\nWhy, my child, be enchanted by someone outside your covenant and embrace the bosom of a stranger?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-112575f068a1e9623e": {
+    "source": "Proverbs 6:1–2",
+    "text": "My child, if you have pledged security for your neighbor or shaken hands to guarantee a stranger's debt,\nyou have been ensnared by the words of your mouth, caught by your own promises.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1163e37b446b1c153a": {
+    "source": "Proverbs 1:21–22",
+    "text": "At the head of bustling crowds she calls; at the entrances to the city gates she speaks:\n“How long, inexperienced ones, will you love being naïve? How long will mockers delight in mockery and fools hate knowledge?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-142e5e88f5beb38c78": {
+    "source": "Proverbs 2:21–22",
+    "text": "For the upright will dwell in the land, and people of integrity will remain there.\nThe wicked will be cut off from the land, and the treacherous will be uprooted from it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1f622c356155582dcc": {
+    "source": "Proverbs 3:17–18",
+    "text": "Her ways are pleasant ways, and all her paths lead to shalom (peace).\nShe is an etz chayim (tree of life) to those who grasp her; those who hold fast to her are happy.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-22cfe56e5317b0eda3": {
+    "source": "Proverbs 6:21–22",
+    "text": "Bind them continually to your heart; wear them around your neck.\nWhen you walk, they will guide you; when you lie down, they will protect you; when you wake, they will speak with you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-26d409765a83ed6a7a": {
+    "source": "Proverbs 2:19–20",
+    "text": "Those who enter do not return; they do not reach the paths of life.\nSo walk the way of good people and keep to the paths of the righteous.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-281600118dad68bfa9": {
+    "source": "Proverbs 4:15–16",
+    "text": "Avoid it; do not travel on it. Turn away and pass by.\nFor they cannot sleep unless they have caused harm; sleep is stolen from them unless they make someone stumble.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2f079e8a89d0042279": {
+    "source": "Proverbs 3:1–2",
+    "text": "My child, do not forget my Torah (teaching); let your heart guard my instructions.\nFor they will add length of days, years of life and shalom (well-being) to you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-30e1206b00f5e59ef7": {
+    "source": "Proverbs 6:9–10",
+    "text": "How long will you lie there, you who are idle? When will you rise from your sleep?\nA little sleep, a little dozing, a little folding of hands to rest,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-31f00869be6315f7a4": {
+    "source": "Proverbs 2:17–18",
+    "text": "who leaves the companion of her youth and forgets the covenant of her God.\nFor her house slopes down toward death and her paths toward the shades of the dead.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-36c02eba8a9329e70e": {
+    "source": "Proverbs 5:17–18",
+    "text": "Let them be yours alone, not shared with strangers.\nMay your fountain be blessed; rejoice with the wife of your youth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-388ba2fd24876d01a2": {
+    "source": "Proverbs 3:29–30",
+    "text": "Do not scheme to harm a neighbor who lives securely beside you.\nDo not quarrel with anyone without cause if they have done you no harm.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3ac1a8f83e298672b3": {
+    "source": "Proverbs 3:5–6",
+    "text": "Trust in Adonai with your whole heart; do not rely only on your own understanding.\nKnow God in all your ways, and God will straighten your paths.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4446b8450d31b55611": {
+    "source": "Proverbs 1:17–18",
+    "text": "A net is spread in vain in full view of a bird.\nYet they lie in wait for their own blood, setting an ambush for their own lives.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-44845c1a401a4ba72a": {
+    "source": "Proverbs 4:25–26",
+    "text": "Let your eyes look straight ahead; let your gaze remain fixed before you.\nMake level the path for your feet, and let all your ways be firmly established.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-46065955844c715f3a": {
+    "source": "Proverbs 4:1–2",
+    "text": "Listen, children, to a father's instruction; pay attention so that you may know understanding.\nI give you good teaching; do not abandon my Torah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-46457cc93a0acc74df": {
+    "source": "Proverbs 1:15–16",
+    "text": "My child, do not walk their road; keep your feet away from their path.\nTheir feet hurry toward harm; they rush to shed blood.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-48ac1b057dde4aba0b": {
+    "source": "Proverbs 4:7–8",
+    "text": "The beginning of wisdom is to acquire wisdom; with all you acquire, acquire understanding.\nPrize her and she will lift you up; she will honor you when you embrace her.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4af9bca29b1d9b62c7": {
+    "source": "Proverbs 2:5–6",
+    "text": "then you will understand awe of Adonai and find knowledge of God.\nFor Adonai gives wisdom; knowledge and understanding come from God's own mouth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4be4183b053655afc5": {
+    "source": "Proverbs 6:27–28",
+    "text": "Can a person scoop fire into their lap without burning their clothes?\nCan a person walk on hot coals without burning their feet?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-51236522c175da99fb": {
+    "source": "Proverbs 6:23–24",
+    "text": "For the mitzvah (instruction) is a lamp and Torah is light; corrections that teach discipline are the way of life.\nThey will preserve you from a woman who means harm, from the smooth words of a stranger.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5144202479c13d154e": {
+    "source": "Proverbs 5:23",
+    "text": "They will die for lack of discipline and wander astray through their great folly.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-52fc8fd970fe996fe4": {
+    "source": "Proverbs 2:9–10",
+    "text": "Then you will understand righteousness, justice and fairness, every good course of action.\nFor wisdom will enter your heart, and knowledge will be delightful to your nefesh (inner being).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-561f5311e64cded600": {
+    "source": "Proverbs 5:13–14",
+    "text": "I did not listen to my teachers or incline my ear to those who instructed me.\nI came close to utter ruin in the midst of the assembly and congregation.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-577b603b4fe0163f4f": {
+    "source": "Proverbs 6:19–20",
+    "text": "a false witness who breathes lies, and anyone who sows discord among siblings.\nGuard your father's instruction, my child, and do not abandon your mother's Torah (teaching).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5c9f05fe9c797d37b9": {
+    "source": "Proverbs 3:3–4",
+    "text": "May chesed (lovingkindness) and emet (truthfulness) never leave you. Bind them around your neck; inscribe them on the tablet of your heart.\nThen you will find favor and good regard in the eyes of God and other people.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5e37f353468e49c281": {
+    "source": "Proverbs 3:9–10",
+    "text": "Honor Adonai with your wealth and with the first of all your harvest.\nThen your barns will be filled with abundance, and your vats will overflow with new wine.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-60c9e0febd1fe8e195": {
+    "source": "Proverbs 6:31–32",
+    "text": "Yet if caught, they must repay sevenfold, even giving all the wealth of their household.\nSomeone who commits adultery lacks good judgment; whoever does this destroys their own nefesh (life).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-61f103019932620b00": {
+    "source": "Proverbs 4:13–14",
+    "text": "Hold fast to musar (discipline); do not let go. Guard it, for it is your life.\nDo not enter the path of the wicked or proceed along the way of evildoers.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-627c979e47d3f1c413": {
+    "source": "Proverbs 2:15–16",
+    "text": "whose roads are crooked and whose paths lead astray.\nThey will rescue you from a woman outside your covenant, from a stranger whose words are smooth,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6e1ad979e19bdbc58f": {
+    "source": "Proverbs 6:7–8",
+    "text": "She has no commander, overseer or ruler,\nyet she prepares her food in summer and gathers her provisions at harvest.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6ecf7330c2042a6959": {
+    "source": "Proverbs 4:11–12",
+    "text": "I have taught you the road of wisdom; I have guided you along upright paths.\nWhen you walk, your steps will not be cramped; when you run, you will not stumble.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7232cfdda8e3bd906a": {
+    "source": "Proverbs 1:3–4",
+    "text": "To receive instruction in good judgment, righteousness, justice, and fairness;\nTo give the inexperienced sound judgment, and the young knowledge and foresight.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-75a567042a52a8e356": {
+    "source": "Proverbs 4:27",
+    "text": "Do not turn to the right or left; keep your foot away from harm.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-765b1f933c9970efdd": {
+    "source": "Proverbs 1:5–6",
+    "text": "Let the wise listen and learn more; let those with understanding acquire good counsel.\nTo understand a proverb and its figurative language, the words of the wise and their riddles.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7b8fa1a9fb219e4cb2": {
+    "source": "Proverbs 3:21–22",
+    "text": "My child, never let sound judgment and foresight slip from your sight; keep them close.\nThey will be life for your nefesh and grace for your neck.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7c16cfc07b633dd5f1": {
+    "source": "Proverbs 3:33–34",
+    "text": "The curse of Adonai rests on the house of the wicked, but God blesses the home of the righteous.\nGod mocks the mockers but gives grace to the humble.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7cb3f8af1888d7003f": {
+    "source": "Proverbs 1:19–20",
+    "text": "Such are the paths of anyone who pursues dishonest gain: it takes the life of the person who possesses it.\nWisdom cries aloud in the streets; she raises her voice in the public squares.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7e2c0af6836c77570e": {
+    "source": "Proverbs 5:5–6",
+    "text": "Her feet descend toward death; her steps lead down to Sheol.\nShe does not weigh the path of life; her tracks wander and she does not know it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7fd8fd4ffc049fbc08": {
+    "source": "Proverbs 5:1–2",
+    "text": "My child, pay attention to my wisdom; incline your ear to my understanding,\nso that you may preserve foresight and your lips may guard knowledge.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8c148d2846298bc8d2": {
+    "source": "Proverbs 3:7–8",
+    "text": "Do not consider yourself wise in your own eyes. Hold Adonai in awe and turn away from harm.\nThis will bring healing to your body and nourishment to your bones.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8fa4e70bf6d4759a9f": {
+    "source": "Proverbs 3:15–16",
+    "text": "She is more precious than jewels; nothing you desire compares with her.\nLength of days is in her right hand; in her left are wealth and honor.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-90cdc59dc7f78c61f2": {
+    "source": "Proverbs 3:25–26",
+    "text": "Do not fear sudden terror or the devastation that comes upon the wicked.\nFor Adonai will be your confidence and will keep your foot from being caught.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-93bbd9388afd79771c": {
+    "source": "Proverbs 2:3–4",
+    "text": "if you call out for binah (understanding) and raise your voice for insight,\nif you seek her like silver and search for her like hidden treasure,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-99009a3d3f2ef3a4fa": {
+    "source": "Proverbs 6:29–30",
+    "text": "So it is with one who sleeps with a neighbor's wife; anyone who touches her will not escape consequences.\nPeople do not despise a thief who steals to satisfy their hunger.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9a3d3614d306b91974": {
+    "source": "Proverbs 6:11–12",
+    "text": "and poverty will come upon you like a prowler, and need like an armed intruder.\nA scoundrel, a person of wrongdoing, goes about speaking deceitfully,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9cbb67782543bb2a8b": {
+    "source": "Proverbs 3:19–20",
+    "text": "Adonai founded the earth through chochmah (wisdom) and established the heavens through understanding.\nBy God's knowledge the depths broke open, and the skies drip with dew.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9fd932473566ccbb59": {
+    "source": "Proverbs 5:3–4",
+    "text": "The lips of a woman outside your covenant drip honey, and her speech is smoother than oil.\nYet her end is bitter as wormwood, sharp as a double-edged sword.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a0cb1dd5a29a75f1f5": {
+    "source": "Proverbs 6:15–16",
+    "text": "Therefore calamity will come suddenly; in a moment they will break beyond healing.\nThere are six things Adonai hates, seven that God finds abhorrent:",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a4aae3a0efdc3a0223": {
+    "source": "Proverbs 5:15–16",
+    "text": "Drink water from your own cistern and flowing water from your own well.\nShould your springs scatter outside, your streams of water through the streets?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a54f416eb1e3f19fc0": {
+    "source": "Proverbs 1:7–8",
+    "text": "Yirat Adonai (awe of the Divine) is the beginning of knowledge; fools despise wisdom and discipline.\nListen, my child, to your father's instruction, and do not abandon your mother's Torah (teaching).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b00fb394f2a39ced80": {
+    "source": "Proverbs 6:5–6",
+    "text": "Free yourself like a gazelle from a grasp, like a bird from the hand of a trapper.\nGo to the ant, you who are idle; observe her ways and learn wisdom.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b38d32756d245efd08": {
+    "source": "Proverbs 2:13–14",
+    "text": "who leave upright paths to walk along roads of darkness,\nwho delight in causing harm and rejoice in twisted wrongdoing,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b6b8221a8a20718a5a": {
+    "source": "Proverbs 4:19–20",
+    "text": "The way of the wicked is like deep darkness; they do not know what makes them stumble.\nMy child, pay attention to my words; incline your ear to my sayings.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b8ea360e281372076e": {
+    "source": "Proverbs 6:3–4",
+    "text": "Then do this, my child, and free yourself, for you have fallen into your neighbor's hands: go, humble yourself, and urgently appeal to your neighbor.\nGive no sleep to your eyes and no slumber to your eyelids.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b9136b1f0342a1d155": {
+    "source": "Proverbs 1:1–2",
+    "text": "The proverbs of Solomon, son of David, king of Israel:\nTo know chochmah (wisdom) and musar (ethical discipline), to understand words of insight;",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b97567306cfa9e431d": {
+    "source": "Proverbs 3:31–32",
+    "text": "Do not envy a violent person or choose any of their ways.\nFor Adonai abhors crookedness; God's intimate counsel is with the upright.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b997067f42830de79a": {
+    "source": "Proverbs 6:25–26",
+    "text": "Do not covet her beauty in your heart or let her capture you with her eyes.\nFor the price of a sex worker is a loaf of bread, but another person's wife may hunt for a precious life.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bb3f31f62bce064ce2": {
+    "source": "Proverbs 4:5–6",
+    "text": "Acquire chochmah (wisdom); acquire binah (understanding). Do not forget or turn aside from the words of my mouth.\nDo not abandon her and she will guard you; love her and she will protect you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bc89c94a21a913db8c": {
+    "source": "Proverbs 6:13–14",
+    "text": "winking with the eyes, signaling with the feet, pointing with the fingers,\nwith perversity in the heart, plotting harm at all times and sowing discord.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c0b54632494ac41b8b": {
+    "source": "Proverbs 2:11–12",
+    "text": "Foresight will watch over you; understanding will protect you.\nThey will rescue you from harmful ways and from people who speak deceitfully,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c3ecad5e088441de49": {
+    "source": "Proverbs 3:11–12",
+    "text": "My child, do not reject the musar (guidance) of Adonai or grow weary of God's correction.\nFor Adonai corrects those whom God loves, as a father corrects the child in whom he delights.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c50a399bfb4b18f603": {
+    "source": "Proverbs 6:33–34",
+    "text": "They will encounter injury and disgrace, and their dishonor will not be erased.\nFor jealousy fills a man with rage, and he will show no mercy on the day of revenge.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c685796fa04feedffb": {
+    "source": "Proverbs 3:23–24",
+    "text": "Then you will walk your way safely and your foot will not stumble.\nWhen you lie down, you will not be afraid; you will rest and your sleep will be sweet.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c8ff7ed6403e7c2dec": {
+    "source": "Proverbs 1:25–26",
+    "text": "You ignored all my counsel and wanted none of my correction.\nSo I too will laugh at your calamity and mock when terror comes upon you,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cab1d6be116f28c650": {
+    "source": "Proverbs 3:27–28",
+    "text": "Do not withhold good from those to whom it is due when it is within your power to act.\nDo not tell your neighbor, “Go away and come back; tomorrow I will give it,” when you have it with you now.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cb89ff14966a90fc4b": {
+    "source": "Proverbs 5:9–10",
+    "text": "Otherwise you will give your honor to others and your years to someone cruel.\nStrangers will be filled with the fruits of your strength, and your hard work will enrich another household.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cb9022f4f51ab590e9": {
+    "source": "Proverbs 1:13–14",
+    "text": "We'll find every kind of precious wealth and fill our houses with stolen goods.\nCast your lot in with us; we'll all share one purse.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d427bb48018eeb3963": {
+    "source": "Proverbs 4:17–18",
+    "text": "They eat the bread of wickedness and drink the wine of violence.\nThe path of the righteous is like the glow of dawn, growing brighter and brighter until full daylight.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d965c5527b02790417": {
+    "source": "Proverbs 4:23–24",
+    "text": "Above everything you guard, guard your heart, for the springs of life flow from it.\nPut away twisted speech and keep deceitful lips far from you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-de72ee7bbdd639238a": {
+    "source": "Proverbs 1:23–24",
+    "text": "Turn toward my correction. Look, I will pour out my ruach (spirit) to you and make my words known to you.\nI called and you refused. I stretched out my hand, but no one paid attention.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e02a37e91951aa0912": {
+    "source": "Proverbs 1:27–28",
+    "text": "when your terror comes like a catastrophe and your disaster sweeps in like a storm, when distress and anguish surround you.\nThen they will call to me and I will not answer; they will search for me and will not find me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e355bab43d1e19902b": {
+    "source": "Proverbs 5:7–8",
+    "text": "Now, children, listen to me; do not turn aside from the words of my mouth.\nKeep your way far from her and do not approach the entrance of her house.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e4f63ce5524aff0ff6": {
+    "source": "Proverbs 3:13–14",
+    "text": "Happy are those who find wisdom and those who gain understanding.\nHer yield is better than the profit of silver, and her return better than gold.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e648e5893e1c50bb61": {
+    "source": "Proverbs 1:29–30",
+    "text": "Because they hated knowledge and did not choose awe of Adonai,\nthey rejected my advice and spurned every correction.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e9c4df0eef212edb36": {
+    "source": "Proverbs 1:9–10",
+    "text": "They are a graceful wreath for your head and necklaces for your throat.\nMy child, if wrongdoers entice you, do not consent.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ec3cbd05089a950a87": {
+    "source": "Proverbs 5:21–22",
+    "text": "For every person's ways are before the eyes of Adonai; God weighs all their paths.\nThe wrongdoer's own iniquities entrap them; they are caught in the cords of their own wrongdoing.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f132da500692ad7a7a": {
+    "source": "Proverbs 1:11–12",
+    "text": "If they say, “Come with us; let's lie in wait to shed blood and ambush innocent people for no reason.\nLet's swallow them alive like Sheol, whole like those who descend into the pit.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f424ce712630171dee": {
+    "source": "Proverbs 1:31–32",
+    "text": "They will eat the fruit of their own ways and be filled with the consequences of their schemes.\nFor the waywardness of the inexperienced will kill them; the complacency of fools will destroy them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f46b948d63dc02167e": {
+    "source": "Proverbs 2:7–8",
+    "text": "God stores up sound judgment for upright people and shields those who walk with integrity,\nguarding the paths of justice and protecting the way of those who live with devotion.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f4bb4a649ad147b6ef": {
+    "source": "Proverbs 3:35",
+    "text": "The wise will inherit honor; fools carry away disgrace.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f55405dde7b66daf97": {
+    "source": "Proverbs 2:1–2",
+    "text": "My child, if you receive my words and treasure my mitzvot (instructions) within you,\nturning your ear toward wisdom and inclining your heart toward understanding,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f7daf312cdf2730798": {
+    "source": "Proverbs 4:21–22",
+    "text": "Do not let them slip from your sight; keep them within your heart.\nFor they are life to those who find them, and healing to the whole body.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f9072894e3d304837f": {
+    "source": "Proverbs 6:35",
+    "text": "He will accept no compensation and will refuse even a great payment.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fefe838b26895028ea": {
+    "source": "Proverbs 4:9–10",
+    "text": "She will place a graceful wreath on your head and bestow on you a crown of splendor.”\nListen, my child, and receive my words, and the years of your life will increase.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ff21542c256d7e9802": {
+    "source": "Proverbs 5:11–12",
+    "text": "At your end you will groan when your flesh and body are consumed.\nYou will say, “How I hated correction and how my heart despised rebuke!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
