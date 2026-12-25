@@ -2755,6 +2755,261 @@
     "source": "Psalms 97:5–8",
     "text": "Mountains melt like wax before the Eternal, before the Sovereign of all the earth.\nThe heavens proclaim God's justice, and all the peoples see God's glory.\nLet all who serve carved images, who boast in idols, be ashamed. Bow before God, all you gods.\nZion hears and rejoices; the daughters of Judah are glad because of your judgments, Eternal One.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-00c27d82ceb235f2db": {
+    "source": "Psalms 106:9–12",
+    "text": "God rebuked the Sea of Reeds, and it dried up; God led them through the depths as through a wilderness.\nGod saved them from those who hated them and redeemed them from the grip of enemies.\nThe waters covered their adversaries; none of them remained.\nThen they trusted God's words and sang God's praise.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0c13bf9dde0d91810d": {
+    "source": "Psalms 106:5–8",
+    "text": "Let me see the flourishing of those you have chosen, rejoice in your people's joy, and celebrate with your inheritance.\nWe have sinned along with our ancestors; we have acted wrongly and done harm.\nOur ancestors in Egypt did not understand your wonders or remember your abundant chesed; they rebelled at the sea, at Yam Suf, the Sea of Reeds.\nYet God rescued them for the sake of the sacred name, to make divine strength known.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-11566764dde47900b3": {
+    "source": "Psalms 108:9–12",
+    "text": "Gilead is mine and Manasseh is mine; Ephraim is the protection of my head, Judah my ruling staff.\nMoab is my washbasin; over Edom I cast my sandal; over Philistia I shout in triumph.”\nWho will bring me to the fortified city? Who will lead me to Edom?\nHave you not rejected us, God? You no longer go out with our armies.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-21138dfd6f1f45e863": {
+    "source": "Psalms 109:21–24",
+    "text": "But you, YHWH, my Sovereign, act on my behalf for the sake of your name; rescue me, for your chesed is good.\nFor I am poor and needy, and my heart is wounded within me.\nI am fading like a lengthening shadow, shaken off like a locust.\nMy knees give way from fasting; my flesh has lost its fat.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-27dd543e9a51cfc6eb": {
+    "source": "Psalms 106:41–44",
+    "text": "God handed them over to the nations, and those who hated them ruled them.\nTheir enemies oppressed them, and they were subdued under their power.\nMany times God rescued them, yet they rebelled in their own schemes and sank under their wrongdoing.\nGod saw their distress upon hearing their cry.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-29a9795f938cd0191d": {
+    "source": "Psalms 111:1–4",
+    "text": "Hallelu-Yah! I will thank YHWH with my whole heart, among the upright in their circle and in the congregation.\nGreat are the deeds of YHWH, worthy of study by all who delight in them.\nSplendor and majesty mark God's work, and divine righteousness endures forever.\nGod made the wonders memorable; YHWH is gracious and compassionate.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2c85b9b36352acc67e": {
+    "source": "Psalms 106:17–20",
+    "text": "The earth opened and swallowed Dathan, covering Abiram's assembly.\nFire burned among their company; flames consumed those who did wrong.\nThey made a calf at Horeb and bowed to a cast image.\nThey traded their glory for the likeness of an ox eating grass.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3f712e19f520707636": {
+    "source": "Psalms 106:1–4",
+    "text": "Hallelu-Yah! Give thanks to YHWH, for God is good; God's chesed, steadfast love, endures forever.\nWho can describe YHWH's acts of strength or voice all God's praise?\nHappy are those who uphold justice, who practice tzedakah, righteousness, at all times.\nRemember me, YHWH, when you show favor to your people; come to me with your deliverance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-423e70fbf8fe9f6886": {
+    "source": "Psalms 105:45",
+    "text": "So that they would keep God's statutes and safeguard God's teachings. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-433f00e8745c74140f": {
+    "source": "Psalms 109:17–20",
+    "text": "He loved cursing, so let the curse come upon him; he took no pleasure in blessing, so let it stay far from him.\nHe clothed himself in cursing like a garment; it entered his body like water and his bones like oil.\nMay it be the garment he wraps around himself, the belt he wears continually.\nMay this be the recompense from YHWH for my accusers and those who speak evil against my life.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-46907fdb38d4bb2b8a": {
+    "source": "Psalms 110:1–4",
+    "text": "A psalm of David. YHWH declares to my ruler: “Sit at my right hand until I make your enemies a footstool for your feet.”\nYHWH will extend your staff of strength from Zion: rule in the midst of your enemies.\nYour people offer themselves freely on the day of your power, in sacred splendor; from the womb of dawn comes to you the dew of your youth.\nYHWH has sworn and will not relent: “You are a kohen, a priest, forever, according to the order of Melchizedek.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4a6949830ceb42bac3": {
+    "source": "Psalms 107:13–16",
+    "text": "They cried out to YHWH in their distress, and God saved them from their troubles.\nGod brought them out of darkness and deepest shadow and snapped their chains.\nLet them thank YHWH for steadfast love and for wonders done for humanity.\nFor God broke bronze doors and cut through iron bars.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4a80d738d7e29f0915": {
+    "source": "Psalms 109:9–12",
+    "text": "May his children become orphans and his wife a widow.\nMay his children wander and beg, seeking sustenance far from their ruined homes.\nMay a creditor seize everything he owns, and strangers plunder the fruit of his labor.\nMay no one extend him kindness or show mercy to his orphans.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5247d7d0d90dd338e2": {
+    "source": "Psalms 105:33–36",
+    "text": "God struck their vines and fig trees and shattered the trees of their territory.\nGod spoke, and locusts came, young locusts beyond counting.\nThey devoured every plant in the land and the produce of the soil.\nGod struck every firstborn in their land, the first fruit of all their strength.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5325d7e3bdfb7bd5bc": {
+    "source": "Psalms 106:37–40",
+    "text": "They sacrificed their sons and daughters to demons.\nThey shed innocent blood, the blood of their sons and daughters, whom they offered to the idols of Canaan, and the land was polluted by bloodshed.\nThey defiled themselves through their deeds and were unfaithful through their actions.\nYHWH's anger flared against the people, and God recoiled from God's own inheritance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-591d0d1887dc6232e5": {
+    "source": "Psalms 109:5–8",
+    "text": "They repay me with harm for good, and hatred for my love.\nAppoint a wicked person over him; let an accuser stand at his right hand.\nWhen he is judged, may he be found guilty, and may his prayer count as wrongdoing.\nMay his days be few; may someone else take his office.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5dcf82b009540ee22a": {
+    "source": "Psalms 108:1–4",
+    "text": "A song, a psalm of David.\nMy heart is steady, God; I will sing and make music with my whole being.\nAwake, harp and lyre! I will awaken the dawn.\nI will thank you among the peoples, YHWH, and sing your praise among the nations.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6c26841e97b7e65521": {
+    "source": "Psalms 105:1–4",
+    "text": "Give thanks to YHWH; call on the sacred name. Tell the peoples what God has done.\nSing to God, make music, and speak of all the wonders.\nCelebrate the holy name; may the hearts of those who seek YHWH rejoice.\nSeek YHWH and divine strength; seek God's presence continually.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7432046bac19b3ebec": {
+    "source": "Psalms 106:13–16",
+    "text": "They quickly forgot what God had done and did not wait for divine guidance.\nThey gave in to craving in the wilderness and tested God in the desert.\nGod gave them what they asked for, yet sent wasting sickness into their beings.\nIn the camp they grew jealous of Moses and of Aaron, consecrated to YHWH.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7e5f548afa843e333e": {
+    "source": "Psalms 105:25–28",
+    "text": "God turned their enemies' hearts to hate the people and scheme against God's servants.\nGod sent Moses, a servant, and Aaron, whom God had chosen.\nThey performed divine signs among them and wonders in the land of Ham.\nGod sent darkness, and darkness fell; they did not defy God's word.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-809f1f0b3db6806c2a": {
+    "source": "Psalms 105:17–20",
+    "text": "God sent a man ahead of them: Joseph, sold into slavery.\nHis feet were hurt by chains; his nefesh, his very life, was held in iron.\nUntil the time his prediction came true, the word of YHWH tested him.\nThe king sent for him and released him; the ruler of peoples set him free.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-847cf1c074b2563094": {
+    "source": "Psalms 106:45–48",
+    "text": "God remembered the covenant with them and relented out of abundant chesed, steadfast love.\nGod moved all their captors to show them compassion.\nRescue us, YHWH our God, and gather us from the nations, so we can thank your holy name and celebrate your praise.\nBlessed is YHWH, God of Israel, from eternity to eternity; let all the people say Amen. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8d567b866523582c61": {
+    "source": "Psalms 106:33–36",
+    "text": "For they embittered his ruach, his spirit, and he spoke rashly.\nThey did not destroy the peoples whom YHWH had told them to destroy.\nThey mingled among the nations and learned their practices.\nThey served their idols, which became a trap for them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-95b019c24144d40dda": {
+    "source": "Psalms 107:37–40",
+    "text": "They sow fields, plant vineyards, and gather the produce of their harvest.\nGod blesses them, and they increase greatly; their livestock does not diminish.\nThen their numbers dwindle and they are brought low by oppression, suffering, and grief.\nGod pours contempt on nobles and makes them wander through a trackless waste.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-96204e467037990c67": {
+    "source": "Psalms 109:25–28",
+    "text": "I have become an object of scorn to them; they see me and shake their heads.\nHelp me, YHWH my God; rescue me in keeping with your steadfast love.\nLet them know this is your hand, that you, YHWH, have done it.\nLet them curse, but you bless; may they rise only to be put to shame, while your servant rejoices.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-97a67df9b8d709b8e5": {
+    "source": "Psalms 107:41–43",
+    "text": "But God lifts the needy out of poverty and makes their families flourish like flocks.\nThe upright see this and rejoice; injustice closes its mouth.\nLet whoever is wise attend to these things and contemplate the acts of chesed of YHWH.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9899c509e81ff78a66": {
+    "source": "Psalms 105:29–32",
+    "text": "God turned their waters into blood and killed their fish.\nTheir land swarmed with frogs, even in the rooms of their kings.\nGod spoke, and swarms came, with lice throughout their territory.\nGod sent hail for their rain, and flaming fire across their land.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9d3fa8be9c34d9bbdd": {
+    "source": "Psalms 105:9–12",
+    "text": "The covenant made with Abraham and the oath sworn to Isaac.\nGod established it as a law for Jacob, an enduring covenant for Israel.\nSaying, “I will give you the land of Canaan, the territory of your inheritance.”\nWhen they were few in number, a small group living there as foreigners,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a2415992fa1d4af55c": {
+    "source": "Psalms 110:5–7",
+    "text": "The Divine is at your right hand and shatters kings on the day of anger.\nGod judges among the nations, filling the land with bodies, crushing heads across a vast land.\nHe drinks from the stream along the road; therefore he lifts his head.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a3fd3105e8289d5560": {
+    "source": "Psalms 106:21–24",
+    "text": "They forgot God, their deliverer, who had done great things in Egypt,\nWonders in the land of Ham and awe-inspiring deeds at the Sea of Reeds.\nGod spoke of destroying them, had not Moses, the chosen one, stood in the breach before God to turn destructive anger away.\nThey rejected the desirable land; they did not trust God's promise.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a71078ebf9ca5ef30d": {
+    "source": "Psalms 108:5–8",
+    "text": "For your chesed, steadfast love, rises above the heavens, and your faithfulness reaches the skies.\nRise high above the heavens, God; let your glory fill the entire earth.\nSo that your beloved ones may be rescued, save with your right hand and answer me.\nGod has spoken in holiness: “I will rejoice, divide Shechem, and measure out the valley of Sukkot.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a88c9471d0c8d4ab2d": {
+    "source": "Psalms 107:17–20",
+    "text": "Some brought suffering upon themselves through their foolish, rebellious ways and wrongdoing.\nThey recoiled from all food and came close to the gates of death.\nThey cried out to YHWH in their distress, and God saved them from their troubles.\nGod sent a word that healed them and delivered them from destruction.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a916f81d3ec6b6780b": {
+    "source": "Psalms 107:29–32",
+    "text": "God stilled the storm, and the waves fell silent.\nThey rejoiced at the quiet, and God guided them to their desired harbor.\nLet them thank YHWH for steadfast love and for wonders done for humanity.\nLet them exalt God in the assembly of the people and offer praise among the elders.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b0a584923cff8f53ea": {
+    "source": "Psalms 105:37–40",
+    "text": "God brought the people out with silver and gold; no one in their tribes stumbled.\nEgypt was glad when they left, for dread of them had fallen upon the Egyptians.\nGod spread a cloud as a covering and fire to light the night.\nThey asked, and God brought quail and satisfied them with bread from heaven.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b303df7a3e89ba1149": {
+    "source": "Psalms 109:29–31",
+    "text": "May my accusers be clothed in disgrace and wrapped in their shame like a cloak.\nI will thank YHWH aloud with great gratitude and offer praise in the midst of many.\nFor God stands at the right hand of the needy to rescue them from those who condemn their lives.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b333014eda253dd56d": {
+    "source": "Psalms 105:21–24",
+    "text": "He appointed him master of his household and overseer of all his possessions,\nTo bind his officials at will and teach his elders wisdom.\nThen Israel came to Egypt; Jacob lived as a foreigner in the land of Ham.\nGod made the people thrive and become stronger than their enemies.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bb0bcbc9cb8fca6b2b": {
+    "source": "Psalms 107:21–24",
+    "text": "Let them thank YHWH for steadfast love and for wonders done for humanity.\nLet them offer sacrifices of gratitude and tell of God's deeds with joyful song.\nThose who went down to the sea in ships, doing their work on vast waters,\nSaw YHWH's deeds and divine wonders in the depths.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bcc87040adc73b3df5": {
+    "source": "Psalms 109:13–16",
+    "text": "May his descendants be cut off; may their name be erased in the next generation.\nMay the wrongdoing of his ancestors be remembered before YHWH, and his mother's sin never be erased.\nMay these be continually before YHWH, until their memory is cut off from the earth.\nFor he did not remember to act with chesed, but pursued the poor, the needy, and the brokenhearted to death.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bd4c29446f9ab3a06e": {
+    "source": "Psalms 107:33–36",
+    "text": "God turns rivers into wilderness and springs into thirsty ground,\nA fruitful land into salt flats because of the wrongdoing of its inhabitants.\nGod turns wilderness into pools of water and dry land into springs.\nGod settles hungry people there, and they establish a city to live in.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bda4a5dd6f1a3a2838": {
+    "source": "Psalms 105:5–8",
+    "text": "Remember the wonders God performed, the signs and the judgments spoken.\nYou descendants of Abraham, God's servant, children of Jacob, whom God chose.\nYHWH is our God; God's judgments reach throughout the earth.\nGod remembers the brit, the covenant, forever, the promise given for a thousand generations.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bfbe6c284329c974fc": {
+    "source": "Psalms 111:9–10",
+    "text": "God sent redemption to the people and established the covenant forever; holy and awe-inspiring is God's name.\nThe beginning of chochmah, wisdom, is awe of YHWH; all who practice it gain good understanding. God's praise endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cb919fe30e31c97929": {
+    "source": "Psalms 106:25–28",
+    "text": "They grumbled in their tents and did not listen to YHWH's voice.\nGod raised a hand in an oath to bring them down in the wilderness,\nAnd to scatter their descendants among the nations, dispersing them through the lands.\nThey attached themselves to Baal Peor and ate sacrifices offered to the dead.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cdd5fab36c53f65231": {
+    "source": "Psalms 107:25–28",
+    "text": "God spoke and raised a storm wind that lifted the waves.\nThey rose toward the sky and plunged into the depths; their courage melted in danger.\nThey reeled and staggered like people drunk with wine; all their skill was swallowed up.\nThey cried out to YHWH in their distress, and God brought them out of their troubles.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d7b5f8b147896efbaf": {
+    "source": "Psalms 105:41–44",
+    "text": "God split a rock, and water flowed; it ran through the dry land like a river.\nFor God remembered the sacred promise to Abraham, God's servant.\nGod brought out the people with joy, the chosen ones with songs of rejoicing.\nGod gave them the lands of nations; they inherited the fruit of other peoples' labor.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d7c8a5808a8fe157ce": {
+    "source": "Psalms 106:29–32",
+    "text": "Their deeds provoked anger, and a plague broke out among them.\nThen Pinchas stood up and intervened, and the plague stopped.\nThis was counted as righteousness for him, from generation to generation, forever.\nThey provoked anger at the waters of Merivah, and Moses suffered because of them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e28d5de940c627da04": {
+    "source": "Psalms 109:1–4",
+    "text": "For the music director, a psalm of David. God of my praise, do not remain silent.\nFor wicked and deceitful mouths have opened against me; they speak to me with lying tongues.\nThey surround me with words of hatred and attack me without cause.\nIn return for my love they accuse me, while I give myself to tefillah, prayer.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e9e584ecc0dbde4272": {
+    "source": "Psalms 105:13–16",
+    "text": "They traveled from nation to nation, from one kingdom to another people.\nGod allowed no one to oppress them and rebuked kings on their behalf:\n“Do not touch my anointed ones; do no harm to my prophets.”\nGod summoned famine over the land and broke every support of bread.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f1721ebe6b4c246ac5": {
+    "source": "Psalms 107:5–8",
+    "text": "Hungry and thirsty, their nefesh, their very life, grew faint within them.\nThey cried out to YHWH in their distress, and God rescued them from their troubles.\nGod led them on a straight path toward a city where they could live.\nLet them thank YHWH for steadfast love and for wonders done for humanity.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f67daeda2835a4445a": {
+    "source": "Psalms 107:1–4",
+    "text": "Give thanks to YHWH, for God is good; God's chesed, steadfast love, endures forever.\nLet those redeemed by YHWH say so, those God rescued from an oppressor's grip,\nGathered from many lands, from east and west, from north and sea.\nThey wandered in the wilderness, on a desolate road, and found no inhabited city.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f8bd52d53240beaff9": {
+    "source": "Psalms 111:5–8",
+    "text": "God gives food to those who live in awe and remembers the brit, the covenant, forever.\nGod revealed the power of divine deeds to the people, giving them the inheritance of nations.\nThe works of God's hands are truth and justice; all God's instructions are trustworthy.\nThey are established forever and ever, carried out in truth and integrity.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fb561a0f997465a0c4": {
+    "source": "Psalms 107:9–12",
+    "text": "For God satisfied the longing nefesh and filled the hungry nefesh with good things.\nSome sat in darkness and deepest shadow, imprisoned in misery and iron.\nFor they had rebelled against God's words and spurned the counsel of the Most High.\nGod humbled their hearts through toil; they stumbled with no one to help.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
