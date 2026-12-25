@@ -434,9 +434,7 @@ function showResume(){
  const row=$('feedResume'), next=byId.get(resumeId);
  row.replaceChildren();row.hidden=group!=='All'||!!$('feedSearch').value.trim();$('todayGate').hidden=row.hidden;
  if(row.hidden)return;
- const daily=$('todayGate'), start=btn('Read today’s passage','small primary',()=>{if(today)showGateCard(today,'Today’s passage');});
- const now=new Date(), day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
- const candidates=gateCandidates();const today=candidates[day%candidates.length];
+ const daily=$('todayGate'), start=btn('Read today’s passage','small primary',()=>{const today=dailyPassage();if(today)showGateCard(today,'Today’s passage');});
  daily.replaceChildren(el('strong',null,'One quiet moment'),el('p',null,'A passage for today, or pick up where you left off.'),start);
 
  if(next)row.append(btn('Continue where you left off','small secondary',()=>{
@@ -541,8 +539,12 @@ function filtered(){
  lastFilter={base,group,q,result};return result;
 }
 function reconcileCatalog(){
+ const modalGate=$('modal').open&&$('dialogTitle').textContent==='Today’s passage'?$('dialogBody').querySelector('.random-gate .card'):null;
+ const oldDaily=modalGate?byId.get(modalGate.dataset.card):null;
  catalog=composeCatalog();
  for(const c of catalog)byId.set(c.id,c);
+ const newDaily=oldDaily?byId.get(oldDaily.id):null;
+ if(newDaily&&(newDaily.text!==oldDaily.text||newDaily.credit!==oldDaily.credit))showGateCard(newDaily,'Today’s passage');
  const root=$('feed'), q=activeCatalogQuery();
  const safeTop=tab==='feed'&&window.scrollY<=24&&!$('modal').open&&!document.activeElement?.closest('.card')&&!document.hidden;
  const prefix=!q&&!safeTop?[...root.children].map(n=>byId.get(n.dataset.card)).filter(Boolean):[];
@@ -703,6 +705,12 @@ function gateCandidates(){
    unique.add(key);return true;
  });
 }
+// Daily passages use current catalog records; untranslated JPS excerpts remain in the browse catalog.
+function dailyPassage(now=new Date()){
+ const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+ const pool=gateCandidates().map(c=>byId.get(c.id)||c).filter(c=>c.credit!=='JPS 1917 English translation');
+ return pool.length?pool[((day%pool.length)+pool.length)%pool.length]:null;
+}
 function drawGate(){
  const pool=gateCandidates();
  if(!pool.length)return;
@@ -715,6 +723,7 @@ function drawGate(){
 }
 function openRandomGate(){const c=drawGate();if(c)showGateCard(c,'A passage for this moment',true);}
 function showGateCard(c,title,another=false){
+ c=byId.get(c.id)||c;
  const part=el('div','random-gate');
  const passage=card(c,'gate');
  const next=btn('Open another gate','small secondary',openRandomGate);
