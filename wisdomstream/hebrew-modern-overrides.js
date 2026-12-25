@@ -1695,6 +1695,246 @@
     "source": "Psalms 45:17–18",
     "text": "Your children will take the place of your ancestors; you will appoint them as rulers throughout the land.\nI will make your name remembered for every generation, and peoples will thank you forever and ever.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0102a750b482a4f5d0": {
+    "source": "Psalms 61:1–4",
+    "text": "For the music leader, with stringed instruments. Of David.\nHear my cry, God; attend to my tefillah (prayer).\nFrom the end of the earth I call to You as my heart grows faint. Lead me to a rock that is higher than I am.\nFor You have been my refuge, a tower of strength against the enemy.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-03b5ba55c7e7906362": {
+    "source": "Psalms 64:9–11",
+    "text": "Their own tongues bring about their downfall; all who see them shake their heads.\nEveryone will stand in awe, declare the work of God, and reflect on what God has done.\nThe righteous will rejoice in the Eternal and take refuge in God, and all the upright in heart will glory.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-08de15cd4b46b444e4": {
+    "source": "Psalms 66:13–16",
+    "text": "I will come into Your house with burnt offerings; I will fulfill my vows to You,\nthose which my lips uttered, which my mouth spoke when I was in distress.\nI will offer You the burnt offerings of fattened animals, with the smoke of rams; I will offer cattle with goats. Selah.\nCome and listen, all who stand in awe of God, and let me tell what God has done for my nefesh (living self).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0967f06d87e18b2167": {
+    "source": "Psalms 67:5–8",
+    "text": "Let nations rejoice and sing for joy, for You judge peoples fairly and guide the nations upon earth. Selah.\nMay the peoples thank You, God; may all the peoples thank You.\nThe earth has given her harvest. May God, our God, bless us.\nMay God bless us, and may all the ends of the earth stand in awe of God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0c5f45b9b6cdf678ff": {
+    "source": "Psalms 63:1–4",
+    "text": "A psalm of David, when he was in the wilderness of Judah.\nGod, You are my God; I seek You at dawn. My nefesh (living self) thirsts for You, my flesh longs for You in a dry and exhausted land without water.\nSo I have beheld You in the sanctuary, seeing Your strength and Your kavod (glory).\nFor Your chesed (steadfast love) is better than life; my lips will praise You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-20fca1faa5926e972b": {
+    "source": "Psalms 63:9–12",
+    "text": "My nefesh (living self) clings to You; Your right hand sustains me.\nBut those who seek to destroy my life will go into the depths of the earth.\nThey will be given over to the sword; they will become food for jackals.\nThe king will rejoice in God, and all who swear by God will glory, for the mouths of those who speak falsehood will be stopped.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-27ca12964afc2898f7": {
+    "source": "Psalms 66:5–8",
+    "text": "Come and see the works of God, awe-inspiring in what God does among human beings.\nGod turned the sea into dry land; they crossed the river on foot. There we rejoiced in God.\nGod rules forever through gevurah (might), watching over the nations. Let the rebellious not exalt themselves. Selah.\nBless our God, you peoples, and let the sound of God's praise be heard.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3708ba1a684310ce6d": {
+    "source": "Psalms 66:1–4",
+    "text": "For the music leader. A song, a psalm. Shout for joy to God, all the earth!\nSing the kavod (glory) of God's name; make God's praise glorious.\nSay to God, “How awe-inspiring are Your works! Through the greatness of Your strength, Your enemies come cringing before You.”\nAll the earth bows before You and sings to You; they sing Your name. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3cdba168111853235b": {
+    "source": "Psalms 64:5–8",
+    "text": "to shoot from hiding at an innocent person; they shoot suddenly and without fear.\nThey encourage one another in their evil plans and discuss setting hidden traps. They say, “Who will see them?”\nThey search out injustices, saying, “We have devised a perfect scheme!” The depths of the human mind and heart are profound.\nBut God shoots an arrow at them; suddenly they are wounded.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3d20681a6c228707d6": {
+    "source": "Psalms 60:5–8",
+    "text": "You have made Your people see difficult things; You have given us wine that makes us stagger.\nYou gave those who stand in awe of You a banner to rally around for the sake of truth (the Hebrew is uncertain). Selah.\nSo that Your beloved ones may be rescued, save with Your right hand and answer me.\nGod has spoken in holiness: I will rejoice, divide Shechem, and measure out the Valley of Sukkot.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3e9fc7ec5f90e1e5e0": {
+    "source": "Psalms 68:21–24",
+    "text": "Our God is a God of deliverances; to the Eternal, Adonai, belong the ways of escape from death.\nYet God will crush the heads of the enemies, the hairy crowns of those who persist in their guilt.\nAdonai (Divine Sovereign) says: I will bring them back from Bashan; I will bring them back from the depths of the sea.\nSo that your foot may plunge into blood, and the tongues of your dogs may have their share from the enemies.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-41084600bb2e1ccc2b": {
+    "source": "Psalms 65:5–8",
+    "text": "Happy are those You choose and bring near to dwell in Your courts. May we be satisfied with the goodness of Your house, the holiness of Your sanctuary.\nWith awe-inspiring acts of tzedek (righteousness), You answer us, God of our deliverance, the hope of all the ends of the earth and the distant seas.\nYou establish the mountains with Your strength, girded with gevurah (might).\nYou quiet the roar of the seas, the roar of their waves, and the tumult of the peoples.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-42a9c42854f3e26f5f": {
+    "source": "Psalms 65:13–14",
+    "text": "The pastures of the wilderness overflow, and the hills wrap themselves in joy.\nThe meadows are clothed with flocks, the valleys covered with grain. They shout for joy and sing.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4c552bfc1ea99b2e1b": {
+    "source": "Psalms 68:5–8",
+    "text": "Sing to God, make music to God's name; prepare a way for the One who rides through the desert plains. Yah is the name; rejoice in the Divine presence.\nA Parent (avi, father) to orphans and a defender of widows is God in the holy dwelling.\nGod gives the lonely a home and leads prisoners out into well-being; the rebellious dwell in a parched land.\nGod, when You went out before Your people, when You marched through the wilderness. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5123fb6628a7f1ffc2": {
+    "source": "Psalms 62:9–12",
+    "text": "Trust in God at every moment, you people; pour out your hearts before the Divine. God is our refuge. Selah.\nPeople of low standing are hevel (vapor, fleeting breath), and those of high standing are an illusion. On the scales they rise, together lighter than a breath.\nDo not put your trust in oppression or set your hopes on robbery; even if wealth increases, do not set your heart on it.\nOnce God has spoken; twice I have heard this: strength belongs to God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-53d37340ed6ef8ad46": {
+    "source": "Psalms 57:1–4",
+    "text": "For the music leader, to the tune of Do Not Destroy. A mikhtam (inscribed song) of David, when he fled from Saul into the cave.\nShow me grace, God, show me grace, for my nefesh (living self) has taken refuge in You. I will shelter in the shadow of Your wings until the danger passes.\nI call to God Most High, to the God who brings things to completion for me.\nGod will reach from the heavens and save me, putting my pursuers to shame. Selah. God will send chesed (steadfast love) and truth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5a2bf96cca21cebb48": {
+    "source": "Psalms 63:5–8",
+    "text": "So I will bless You throughout my life; in Your name I will lift my hands.\nMy nefesh (living self) is satisfied as with rich food, and my mouth praises You with joyful lips.\nWhen I remember You on my bed, I reflect on You through the watches of the night.\nFor You have been my help; in the shadow of Your wings I sing for joy.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5bb971044eef1173f5": {
+    "source": "Psalms 66:9–12",
+    "text": "God has kept us among the living and has not let our feet slip.\nFor You have tested us, God; You have refined us as silver is refined.\nYou brought us into a trap and laid a heavy burden upon our backs.\nYou let people ride over our heads. We went through fire and water, and You brought us out into abundance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5d5fdd445c6303c44d": {
+    "source": "Psalms 66:17–20",
+    "text": "With my mouth I called to God, and praise was upon my tongue.\nIf I had cherished wrongdoing in my heart, Adonai (Divine Sovereign) would not have listened.\nBut God has heard; God has attended to the voice of my tefillah (prayer).\nBlessed is God, who has not turned away my prayer or withheld chesed (steadfast love) from me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-799436a393b0bb4ce7": {
+    "source": "Psalms 60:13–14",
+    "text": "Give us help against the adversary, for human deliverance is empty.\nWith God we will act courageously, and God will trample our adversaries.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-819d819f2972e439b1": {
+    "source": "Psalms 59:5–8",
+    "text": "Through no fault of mine, they rush to take their positions. Wake up, meet me, and see!\nYou, Eternal One, God of heavenly hosts, God of Israel, wake up to reckon with all the nations; show no grace to those who betray and do wrong. Selah.\nThey return at evening, growling like dogs and circling the city.\nLook, their mouths pour forth words; swords are on their lips. They ask, “Who hears us?”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-89446585d944c4e45c": {
+    "source": "Psalms 65:1–4",
+    "text": "For the music leader. A psalm of David, a song.\nTo You, God, silence is praise in Zion; to You vows will be fulfilled.\nYou who hear tefillah (prayer), all flesh will come to You.\nMy wrongs overwhelm me; our transgressions, You forgive.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8c0c96d6bce55c7029": {
+    "source": "Psalms 59:17–18",
+    "text": "But I will sing of Your strength, and in the morning I will cry out with joy about Your chesed (steadfast love), for You have been my stronghold and refuge on a day of distress.\nMy strength, I will sing to You, for God is my stronghold, the God of my chesed (steadfast love).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-926617e040bf295b3b": {
+    "source": "Psalms 68:13–16",
+    "text": "Kings of armies flee, they flee, and the woman at home divides the spoils.\nThough you lie between the sheepfolds, a dove's wings are covered with silver, and its feathers with shimmering gold.\nWhen Shaddai (the Almighty) scattered kings there, snow fell on Zalmon.\nA mountain of God is Mount Bashan; a mountain of many peaks is Mount Bashan.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-93d595d6333560fa64": {
+    "source": "Psalms 62:1–4",
+    "text": "For the music leader, according to Jeduthun. A psalm of David.\nOnly toward God is my nefesh (living self) silent; from God comes my deliverance.\nGod alone is my rock, my deliverance, my stronghold; I will not be greatly shaken.\nHow long will you all attack a person, battering them like a leaning wall, a tottering fence?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-95fe891624238af534": {
+    "source": "Psalms 59:13–16",
+    "text": "For the sin of their mouths, the words of their lips, may they be caught in their pride, in the curses and lies they speak.\nConsume them in anger, consume them until they are no more; let them know that God rules over Jacob to the ends of the earth. Selah.\nThey return at evening, growling like dogs and circling the city.\nThey roam in search of food; if they are not satisfied, they spend the night hungry.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9635a36e82068040ea": {
+    "source": "Psalms 58:9–12",
+    "text": "May they be like a snail that melts away as it moves, like a stillborn child who never saw the sun.\nBefore your pots can feel the heat of the thornbush, God will sweep it away, whether green or burning.\nThe righteous will rejoice when they see justice repaid; they will wash their feet in the blood of the wicked.\nPeople will say, “Surely there is a reward for the righteous; surely there is a God who judges on earth.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9ff150f3e82bd5f491": {
+    "source": "Psalms 61:9",
+    "text": "Then I will sing to Your name forever, fulfilling my vows day after day.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a453323c02719716ec": {
+    "source": "Psalms 68:33–36",
+    "text": "Kingdoms of the earth, sing to God; make music to Adonai (Divine Sovereign). Selah.\nTo the One who rides through the ancient highest heavens; listen, God sends forth a mighty voice.\nAscribe strength to God, whose majesty is over Israel and whose power is in the skies.\nAwe-inspiring are You, God, from Your sanctuaries. The God of Israel gives strength and power to the people. Blessed is God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-aa70c92d4bd8315ff0": {
+    "source": "Psalms 62:5–8",
+    "text": "They plan only to topple the person from their place of honor; they delight in falsehood. With their mouths they bless; within themselves they curse. Selah.\nFor God alone, be silent, my nefesh (living self), for my hope comes from God.\nGod alone is my rock, my deliverance, my stronghold. I will not be shaken.\nUpon God rests my deliverance and my honor; my strong rock and refuge are in God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b0db76fe2cba6a1ec7": {
+    "source": "Psalms 65:9–12",
+    "text": "Those who live at the farthest reaches stand in awe of Your signs; You make the places of morning and evening sing for joy.\nYou attend to the earth and water her, making her abundantly rich. God's stream is full of water; You prepare their grain, for so You prepare the earth.\nYou drench her furrows and level her ridges; You soften her with showers and bless her growth.\nYou crown the year with Your goodness, and Your tracks overflow with abundance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b244189abcaf90108e": {
+    "source": "Psalms 68:25–28",
+    "text": "They have seen Your processions, God, the processions of my God, my Sovereign, in the sanctuary.\nThe singers go first, the musicians follow, with young women playing tambourines among them.\nIn the assemblies bless God, the Eternal, from the fountain of Israel.\nThere is Benjamin, the youngest, leading them; the rulers of Judah in their company, the rulers of Zebulun, the rulers of Naphtali.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ba270f8135dd8d6132": {
+    "source": "Psalms 67:1–4",
+    "text": "For the music leader, with stringed instruments. A psalm, a song.\nMay God show us grace and bless us; may God's face shine upon us. Selah.\nSo that Your way may be known on earth, Your deliverance among all nations.\nMay the peoples thank You, God; may all the peoples thank You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bab87bd1a15ac312cd": {
+    "source": "Psalms 59:9–12",
+    "text": "But You, Eternal One, laugh at them; You mock all the nations.\nAgainst their strength I watch for You, for God is my stronghold.\nThe God of my chesed (steadfast love) will meet me; God will let me see the defeat of my adversaries.\nDo not kill them, lest my people forget. Scatter them by Your power and bring them low, Adonai (Divine Sovereign), our shield.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bf381fadc947ebc6dd": {
+    "source": "Psalms 64:1–4",
+    "text": "For the music leader. A psalm of David.\nHear my voice, God, as I express my distress; protect my life from the terror of the enemy.\nHide me from the schemes of those who do harm, from the tumult of those who act wrongfully.\nThey sharpen their tongues like swords and aim their arrows of bitter words,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c51ec240d2856f9d4a": {
+    "source": "Psalms 68:1–4",
+    "text": "For the music leader. A psalm of David, a song.\nMay God arise; may God's enemies scatter, and may those who hate God flee from the Divine presence.\nAs smoke is driven away, drive them away; as wax melts before the fire, let the wicked perish before God.\nBut let the righteous rejoice, let them exult before God and be glad with joy.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c7aaa8f132bd75e93e": {
+    "source": "Psalms 57:9–12",
+    "text": "Wake up, my kavod (glory)! Wake up, harp and lyre! I will awaken the dawn.\nI will thank You among the peoples, Adonai (Divine Sovereign); I will sing to You among the nations.\nFor Your chesed (steadfast love) is as great as the heavens, Your truth reaches the clouds.\nRise above the heavens, God; let Your kavod (glory) fill all the earth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c963a645a4313a6faa": {
+    "source": "Psalms 58:5–8",
+    "text": "Their venom is like snake venom, like a deaf cobra that stops up its ears\nso it will not hear the voice of charmers, even the most skillful charmer.\nGod, break the teeth in their mouths; smash the fangs of the young lions, Eternal One!\nMay they dissolve like water flowing away; when they draw their bows, may their arrows be blunted.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c980dcd6d5755defd7": {
+    "source": "Psalms 68:29–32",
+    "text": "Your God has commanded your strength. Show strength, God, in what You have done for us.\nBecause of Your sanctuary above Jerusalem, kings will bring You gifts.\nRebuke the beast of the reeds, the gathering of mighty bulls among the calves of the peoples, those who submit with pieces of silver. Scatter the peoples who delight in battles.\nNobles will come from Egypt; Cush will eagerly stretch out its hands to God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c9cdf08fc0c886c1a4": {
+    "source": "Psalms 58:1–4",
+    "text": "For the music leader, to the tune of Do Not Destroy. A mikhtam (inscribed song) of David.\nAre you really silent when it comes to tzedek (justice)? Do you judge people fairly?\nNo, in your hearts you practice injustice; on the earth you weigh out the violence of your hands.\nThe wicked are estranged from the womb; those who speak falsehood go astray from birth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d1684d8b36b4f44697": {
+    "source": "Psalms 60:9–12",
+    "text": "Gilead is mine, and Manasseh is mine; Ephraim is the protection of my head, Judah my scepter.\nMoab is my washbasin; over Edom I cast my sandal. Cry out over me, Philistia.\nWho will lead me to the fortified city? Who will guide me as far as Edom?\nHave You not rejected us, God? You no longer go out with our armies.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dc089fe2d8a86aa892": {
+    "source": "Psalms 60:1–4",
+    "text": "For the music leader, to the tune of Lily of Testimony. A mikhtam (inscribed song) of David, for teaching.\nWhile he fought Aram-Naharaim and Aram-Zobah, and Joab returned and struck down twelve thousand in Edom in the Valley of Salt.\nGod, You have rejected us and broken through our defenses; You were angry. Restore us!\nYou shook the earth and split it open; heal its fractures, for it is tottering.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ddd45c5a4c571a9db7": {
+    "source": "Psalms 61:5–8",
+    "text": "Let me dwell in Your tent forever, taking refuge in the shelter of Your wings. Selah.\nFor You, God, have heard my vows; You have given me the inheritance of those who stand in awe of Your name.\nAdd days to the king's days; may his years stretch through generation after generation.\nMay he sit forever in God's presence; appoint chesed (steadfast love) and truth to guard him.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-df60473c3c6c930796": {
+    "source": "Psalms 62:13",
+    "text": "And Yours, Adonai (Divine Sovereign), is chesed (steadfast love), for You repay each person according to their deeds.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e9e3e95b68cd17b3ef": {
+    "source": "Psalms 68:17–20",
+    "text": "Why do you gaze enviously, mountains of many peaks, at the mountain God desired as a dwelling? The Eternal will dwell there forever.\nThe chariots of God are myriads, thousands upon thousands; Adonai (Divine Sovereign) is among them, Sinai in holiness.\nYou ascended on high, took captives, and received gifts among people, even from the rebellious, so that Yah, God, might dwell there.\nBlessed is Adonai (Divine Sovereign), day after day, carrying our burden for us, the God of our deliverance. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ed84247d82dfa45b76": {
+    "source": "Psalms 57:5–8",
+    "text": "My life is among lions; I lie among those who burn with violence, people whose teeth are spears and arrows, whose tongues are sharp swords.\nRise above the heavens, God; let Your kavod (glory) fill all the earth.\nThey prepared a net for my steps, and my nefesh (living self) bowed down. They dug a pit before me and fell into it themselves. Selah.\nMy heart is steadfast, God, my heart is steadfast. I will sing and make music.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f02295f6884546a5ce": {
+    "source": "Psalms 68:9–12",
+    "text": "The earth shook, and the heavens poured down rain before God, the One of Sinai, before God, the God of Israel.\nYou sent showers of generosity, God; when Your inheritance was exhausted, You restored it.\nYour community settled there; in Your goodness, God, You made provision for the poor.\nAdonai (Divine Sovereign) gives the word; a great host of women proclaim the news.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fc91086f5613557f06": {
+    "source": "Psalms 59:1–4",
+    "text": "For the music leader, to the tune of Do Not Destroy. A mikhtam (inscribed song) of David, when Saul sent people to watch the house in order to kill him.\nRescue me from my enemies, my God; set me high above those who rise against me.\nRescue me from those who do harm; save me from people who shed blood.\nFor look, they lie in wait for my life; fierce people gather against me, though I have committed no transgression or sin, Eternal One.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
