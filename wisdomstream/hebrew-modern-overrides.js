@@ -1935,6 +1935,251 @@
     "source": "Psalms 59:1–4",
     "text": "For the music leader, to the tune of Do Not Destroy. A mikhtam (inscribed song) of David, when Saul sent people to watch the house in order to kill him.\nRescue me from my enemies, my God; set me high above those who rise against me.\nRescue me from those who do harm; save me from people who shed blood.\nFor look, they lie in wait for my life; fierce people gather against me, though I have committed no transgression or sin, Eternal One.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0228b858e8d3484b33": {
+    "source": "Psalms 73:13–16",
+    "text": "Surely I have kept my heart pure for nothing and washed my hands in innocence.\nI have been afflicted all day and rebuked every morning.\nHad I said, “I will speak this way,” I would have betrayed the generation of Your children.\nI pondered how to understand this, but it was a wearisome task in my eyes,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0b3149747cbecbc2fd": {
+    "source": "Psalms 69:37",
+    "text": "The descendants of God's servants will inherit her, and those who love God's name will dwell there.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1582cd05aa2b670b82": {
+    "source": "Psalms 71:9–12",
+    "text": "Do not cast me aside in old age; as my strength fails, do not abandon me.\nFor my enemies speak of me, and those who watch for my life conspire together,\nsaying, “God has abandoned this person. Pursue and seize them, for there is no one to rescue them.”\nGod, do not be far from me. My God, hurry to my help!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-15ab6bd9036e568677": {
+    "source": "Psalms 71:17–20",
+    "text": "God, You have taught me from my youth, and to this day I declare Your wonders.\nEven into old age and gray hairs, God, do not abandon me, until I have declared Your power to this generation, Your gevurah (might) to all who are yet to come.\nYour righteousness, God, reaches the heights. You have done great things; God, who is like You?\nYou have shown me many and bitter troubles. You will revive me again, and from the depths of the earth You will bring me up again.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-18c01c8e427328784a": {
+    "source": "Psalms 71:13–16",
+    "text": "May those who oppose my life be put to shame and perish; may those who seek my harm be clothed in reproach and humiliation.\nBut I will always keep hoping, and add to all Your praise.\nMy mouth will tell of Your righteousness, of Your deliverance all day long, for I cannot count Your deeds.\nI will come with the mighty acts of Adonai, the Eternal One; I will recall Your righteousness, Yours alone.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2434824efb0744c75a": {
+    "source": "Psalms 73:5–8",
+    "text": "They are not burdened with human troubles or afflicted like other people.\nSo pride is their necklace, and violence covers them like a garment.\nTheir eyes bulge with abundance; the imaginings of their hearts overflow.\nThey scoff and speak maliciously of oppression; they speak from on high.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2c6592b2550b6c6666": {
+    "source": "Psalms 74:5–8",
+    "text": "They seemed like people swinging axes above their heads in the thicket of a forest.\nAnd now they smash all the carved work with hatchets and hammers.\nThey set Your sanctuary on fire; they profaned the dwelling of Your name, bringing it to the ground.\nThey said in their hearts, “Let us destroy them altogether.” They burned all the meeting places of God in the land.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3d31b5dd6f5a6bfcce": {
+    "source": "Psalms 69:1–4",
+    "text": "For the music leader, to the tune of Lilies. Of David.\nSave me, God, for the waters have reached my throat.\nI have sunk into deep mud with no foothold; I have entered deep waters and the current has swept over me.\nI am exhausted from calling out; my throat is parched, my eyes fail as I wait for my God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-408329c10d6a37ff8e": {
+    "source": "Psalms 70:5–6",
+    "text": "May all who seek You rejoice and be glad in You. May those who love Your deliverance always say, “Great is God!”\nI am poor and needy. God, hurry to me! You are my help and my rescuer. Eternal One, do not delay.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-40ea382e8acfd5b47e": {
+    "source": "Psalms 73:21–24",
+    "text": "When my heart grew bitter and I was pierced within,\nI was ignorant and did not understand; I was like an animal before You.\nYet I am always with You; You have taken hold of my right hand.\nYou guide me with Your counsel, and afterward You will take me into kavod (glory).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-44314c87a28c8115f9": {
+    "source": "Psalms 69:5–8",
+    "text": "More than the hairs of my head are those who hate me without cause; strong are the enemies who falsely seek to destroy me. Must I return what I never stole?\nGod, You know my foolishness; my wrongdoing is not hidden from You.\nMay those who wait for You not be ashamed because of me, Adonai, Eternal of heavenly hosts. May those who seek You not be humiliated because of me, God of Israel.\nFor it is for Your sake that I have borne reproach, and shame has covered my face.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4afee68fe8f7936a57": {
+    "source": "Psalms 71:1–4",
+    "text": "In You, Eternal One, I have taken refuge; may I never be put to shame.\nIn Your righteousness, rescue me and bring me to safety; turn Your ear to me and save me.\nBe for me a rock of refuge to which I can always come. You have commanded my deliverance, for You are my rock and fortress.\nMy God, rescue me from the hand of the wicked, from the grasp of the unjust and ruthless.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-50967dfc133b52c353": {
+    "source": "Psalms 69:21–24",
+    "text": "Reproach has broken my heart, and I am in despair. I hoped for sympathy, but there was none; I sought comforters and found no one.\nThey put poison in my food, and for my thirst they gave me vinegar to drink.\nMay their table become a trap before them, and their security a snare.\nMay their eyes grow dark so they cannot see; make their loins continually tremble.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-516d51eb5a91919964": {
+    "source": "Psalms 69:33–36",
+    "text": "Let the humble see and rejoice! You who seek God, let your hearts come alive!\nFor the Eternal hears the needy and does not despise God's prisoners.\nLet the heavens and the earth praise God, the seas and all that moves within them.\nFor God will save Zion and rebuild the cities of Judah; people will inhabit them and possess her land.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-62e770af48c7308889": {
+    "source": "Psalms 77:21",
+    "text": "You led Your people like a flock, by the hand of Moses and Aaron.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-64308703cb321269ae": {
+    "source": "Psalms 72:1–4",
+    "text": "Of Solomon. God, give Your judgments to the king and Your righteousness to the king's son.\nMay he judge Your people with tzedek (justice) and Your poor with fairness.\nMay the mountains bring shalom (peace) to the people, and the hills, through righteousness.\nMay he defend the poor among the people, save the children of the needy, and crush the oppressor.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-64bd85de63fb2678f7": {
+    "source": "Psalms 72:5–8",
+    "text": "May they stand in awe of You as long as the sun endures and in the presence of the moon, generation after generation.\nMay he descend like rain on mown grass, like showers that water the earth.\nIn his days may the righteous flourish, and may shalom (peace) abound until the moon is no more.\nMay he rule from sea to sea, from the River to the ends of the earth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6662f1f59eabca098a": {
+    "source": "Psalms 77:5–8",
+    "text": "You held my eyelids open; I was so troubled I could not speak.\nI thought about days long ago, about the years of ages past.\nAt night I remember my song; I speak with my heart, and my ruach (spirit) searches.\nWill Adonai (Divine Sovereign) reject forever and never again show favor?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6bad0224f191ca8110": {
+    "source": "Psalms 77:1–4",
+    "text": "For the music leader, according to Jeduthun. A psalm of Asaph.\nMy voice rises to God, and I cry out; my voice rises to God, who listens to me.\nOn the day of my distress I sought Adonai (Divine Sovereign); through the night my hand was stretched out without tiring, and my nefesh (living self) refused to be comforted.\nI remember God and groan; I meditate, and my ruach (spirit) grows faint. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-722d20594d05cbd586": {
+    "source": "Psalms 69:13–16",
+    "text": "Those who sit at the city gate talk about me; I am the subject of songs sung by those who drink.\nBut my tefillah (prayer) is to You, Eternal One, at a time of favor. God, in Your abundant chesed (steadfast love), answer me with the truth of Your deliverance.\nRescue me from the mud; do not let me sink. Let me be rescued from those who hate me and from deep waters.\nDo not let the water's current sweep over me, or the depths swallow me; do not let the pit close its mouth over me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-786b2dba561f24a6bc": {
+    "source": "Psalms 77:9–12",
+    "text": "Has God's chesed (steadfast love) come to an end forever? Has the promise ceased for every generation?\nHas God forgotten to show grace, or in anger shut up rachamim (compassion)? Selah.\nAnd I said, “This is my sorrow: that the right hand of the Most High has changed” (the Hebrew is uncertain).\nI will remember the deeds of Yah; I will remember Your wonders from long ago.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7a856e403e590bd07a": {
+    "source": "Psalms 72:13–16",
+    "text": "He takes pity on the weak and the needy; he saves the lives of the needy.\nHe redeems their lives from oppression and violence, and their blood is precious in his eyes.\nMay he live, and may gold from Sheba be given to him. May people always pray for him and bless him throughout the day.\nMay grain abound in the land, even on mountain peaks. May its fruit rustle like Lebanon; may people flourish from the cities like the grass of the earth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7ac8a653680f98be5c": {
+    "source": "Psalms 71:5–8",
+    "text": "For You are my hope, Adonai, Eternal One, my trust since my youth.\nUpon You I have leaned from the womb; You brought me forth from my mother's body. My praise is always of You.\nI have become a wonder to many, but You are my strong refuge.\nMay my mouth be filled with Your praise, Your splendor all day long.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-809a848e30ba9c0c40": {
+    "source": "Psalms 76:9–12",
+    "text": "From the heavens You made judgment heard; the earth feared and grew still,\nwhen God rose to bring justice and save all the humble of the earth. Selah.\nFor human fury will give thanks to You; You will gird Yourself with the remnant of fury.\nMake vows to the Eternal your God and fulfill them; let everyone surrounding God bring a gift to the One who inspires awe.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8105b9a2950bc0df65": {
+    "source": "Psalms 74:9–12",
+    "text": "We no longer see our signs. There is no prophet left, and no one among us knows how long this will last.\nHow long, God, will the adversary taunt? Will the enemy revile Your name forever?\nWhy do You hold back Your hand, Your right hand? Take it from Your bosom and put an end to this!\nYet God is my Sovereign from ancient times, bringing deliverance in the midst of the earth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8228c27872e9150a5b": {
+    "source": "Psalms 74:1–4",
+    "text": "A maskil (reflective song) of Asaph. Why, God, have You rejected us forever? Why does Your anger smoke against the flock You tend?\nRemember Your congregation, which You acquired long ago, the tribe of Your inheritance that You redeemed; Mount Zion, where You have dwelt.\nLift Your steps toward the enduring ruins, toward all the harm the enemy has done in the sanctuary.\nYour adversaries roared in the midst of Your place of assembly; they planted their own signs as standards.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8514452d983bf0dc74": {
+    "source": "Psalms 71:21–24",
+    "text": "May You increase my greatness and turn to comfort me.\nI, too, will thank You with the harp for Your faithfulness, my God; I will sing to You with the lyre, Holy One of Israel.\nMy lips will rejoice when I sing to You, and my nefesh (living self), which You have redeemed.\nMy tongue, too, will speak of Your righteousness all day long, for those who sought my harm have been disgraced and put to shame.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-899e9c0bd1ff863986": {
+    "source": "Psalms 74:17–20",
+    "text": "You set all the boundaries of the earth; You formed summer and winter.\nRemember this: the enemy has reproached the Eternal, and a foolish people have reviled Your name.\nDo not hand the life of Your turtledove over to wild animals; do not forget forever the lives of Your afflicted ones.\nLook upon the brit (covenant), for the dark places of the earth are full of haunts of violence.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a75de067498ec68ed3": {
+    "source": "Psalms 76:5–8",
+    "text": "You are radiant, more majestic than mountains rich with prey.\nThe stouthearted were stripped of their spoils; they sank into sleep, and none of the warriors could find the strength of their hands.\nAt Your rebuke, God of Jacob, chariot and horse fell into a deep sleep.\nYou inspire awe, You alone. Who can stand before You when Your anger rises?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a79eca4fcd83208119": {
+    "source": "Psalms 69:25–28",
+    "text": "Pour out Your anger upon them; let Your burning fury overtake them.\nMay their encampment become desolate; let no one dwell in their tents.\nFor they persecute those You have struck, and they talk of the pain of those You have wounded.\nAdd wrongdoing to their wrongdoing; let them not enter into Your righteousness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a9b99b521f1ada850a": {
+    "source": "Psalms 72:9–12",
+    "text": "May desert dwellers bow before him, and his enemies lick the dust.\nMay the kings of Tarshish and the islands bring tribute, and the kings of Sheba and Seba offer gifts.\nMay all kings bow before him, and all nations serve him.\nFor he rescues the needy who cry out and the poor who have no one to help them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-abadea429da2efa78f": {
+    "source": "Psalms 69:29–32",
+    "text": "May they be erased from the book of life and not be inscribed with the righteous.\nBut I am poor and in pain; may Your deliverance, God, set me safely on high.\nI will praise God's name in song and magnify God with todah (thanksgiving).\nThis will be more pleasing to the Eternal than a bull, an ox with horns and hooves.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-abc26679051ca2f746": {
+    "source": "Psalms 73:1–4",
+    "text": "A psalm of Asaph. Truly God is good to Israel, to those who are pure of heart.\nAs for me, my feet had nearly slipped; my steps had almost given way.\nFor I envied the arrogant when I saw the shalom (prosperity) of the wicked.\nFor they face no pains as they die, and their bodies are strong.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-aeebb6977e6209d1ab": {
+    "source": "Psalms 76:13",
+    "text": "God cuts down the spirit of rulers, and inspires awe among the kings of the earth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b72ab1d246be4c07d7": {
+    "source": "Psalms 69:9–12",
+    "text": "I have become a stranger to my siblings, an outsider to my mother's children.\nFor zeal for Your house has consumed me, and the insults of those who insult You have fallen upon me.\nI wept and humbled my nefesh (living self) with fasting, and even that became a cause for reproach.\nI made sackcloth my clothing, and I became a byword to them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b9c88ca82900641aa9": {
+    "source": "Psalms 77:13–16",
+    "text": "I will meditate on all Your work and reflect on Your deeds.\nGod, Your way is in holiness. What god is great like God?\nYou are the God who does wonders; You have made Your strength known among the peoples.\nWith Your arm You redeemed Your people, the descendants of Jacob and Joseph. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c04ddf7c25d559bd3b": {
+    "source": "Psalms 69:17–20",
+    "text": "Answer me, Eternal One, for Your chesed (steadfast love) is good. In Your abundant rachamim (compassion), turn toward me.\nDo not hide Your face from Your servant, for I am in distress. Answer me quickly!\nDraw near to my nefesh (living self) and redeem it; ransom me because of my enemies.\nYou know my reproach, my shame and humiliation; all my adversaries are before You.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c5501b0c1bfd3f0b76": {
+    "source": "Psalms 73:25–28",
+    "text": "Whom have I in the heavens? With You, I desire nothing on earth.\nMy flesh and my heart may fail, but God is the rock of my heart and my portion forever.\nFor look, those who are far from You perish; You bring to an end all who are unfaithful to You.\nAs for me, nearness to God is good for me. I have made Adonai, the Eternal One, my refuge, so I can tell of all Your works.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d083fde32eda2c1869": {
+    "source": "Psalms 74:21–23",
+    "text": "Do not let the oppressed return in shame; let the poor and needy praise Your name.\nRise up, God, and plead Your own cause; remember the reproach fools heap upon You all day.\nDo not forget the voices of Your adversaries, the tumult of those who rise against You, mounting continually.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d95ddae430f6b0c15a": {
+    "source": "Psalms 73:17–20",
+    "text": "until I entered the sanctuaries of God and discerned their end.\nSurely You set them on slippery ground; You cast them down into ruin.\nHow suddenly they are devastated, swept away and consumed by terrors!\nLike a dream upon waking, Adonai (Divine Sovereign), when You awaken, You dismiss their image.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dbefb513898dc1592e": {
+    "source": "Psalms 72:17–20",
+    "text": "May his name endure forever; may his name flourish as long as the sun shines. May all nations bless themselves through him and call him happy.\nBlessed is the Eternal God, the God of Israel, who alone does wonders.\nBlessed is the name of God's kavod (glory) forever; may God's glory fill the entire earth. Amen and amen.\nThe prayers of David, son of Jesse, have ended.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dd8cb2aba8be207a03": {
+    "source": "Psalms 74:13–16",
+    "text": "With Your strength You broke apart the sea; You shattered the heads of the sea monsters upon the waters.\nYou crushed the heads of Leviathan; You gave it as food to the inhabitants of the wilderness.\nYou split open springs and torrents; You dried up mighty rivers.\nYours is the day, and Yours is the night; You established the luminaries and the sun.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e4719436ccb654c1f7": {
+    "source": "Psalms 76:1–4",
+    "text": "For the music leader, with stringed instruments. A psalm of Asaph, a song.\nGod is known in Judah; God's name is great in Israel.\nGod's sukkah (shelter) is in Salem, and God's dwelling place in Zion.\nThere God broke the flaming arrows of the bow, the shield, the sword, and the instruments of war. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ebb49b7957eda05131": {
+    "source": "Psalms 75:1–4",
+    "text": "For the music leader, to the tune of Do Not Destroy. A psalm of Asaph, a song.\nWe thank You, God, we thank You. Your name is near; people recount Your wonders.\nWhen I choose the appointed time, I will judge with fairness.\nThe earth and all its inhabitants melt away; I myself have established its pillars. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ec31e3849d1797c052": {
+    "source": "Psalms 70:1–4",
+    "text": "For the music leader. Of David, for remembrance.\nGod, rescue me; Eternal One, hurry to my help!\nMay those who seek my life be disgraced and put to shame; may those who desire my harm turn back in humiliation.\nMay those who say, “Aha, aha!” turn back because of their own shame.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-effafdfb5d356e13a9": {
+    "source": "Psalms 73:9–12",
+    "text": "They set their mouths against the heavens, while their tongues roam the earth.\nSo the people turn back to them and drink waters in abundance (the Hebrew is uncertain).\nThey say, “How can God know? Is there knowledge in the Most High?”\nLook, these are the wicked, always at ease, accumulating wealth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f0df206cb73e97d7f5": {
+    "source": "Psalms 77:17–20",
+    "text": "The waters saw You, God, the waters saw You and trembled; even the depths shook.\nThe clouds poured out water; the skies gave voice, and Your arrows flashed in all directions.\nThe sound of Your thunder was in the whirlwind; lightning lit up the world, and the earth trembled and shook.\nYour way was through the sea, Your path through mighty waters, and Your footsteps remained unknown.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f205a356d93b230a0e": {
+    "source": "Psalms 75:5–8",
+    "text": "I said to the arrogant, “Do not boast,” and to the wicked, “Do not lift up your horn (symbol of strength).”\nDo not lift your horn (symbol of strength) on high; do not speak with a stiff neck.\nFor exaltation comes neither from the east nor west, nor from the wilderness.\nFor God is the judge: God brings one down and lifts another up.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fa788047d8c42db3cd": {
+    "source": "Psalms 75:9–11",
+    "text": "For there is a cup in the hand of the Eternal, filled with foaming, spiced wine. God pours from it; all the wicked of the earth will drain its dregs and drink.\nAs for me, I will declare this forever; I will sing to the God of Jacob.\nI will cut off every horn of the wicked; the horns of the righteous will be lifted up.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
