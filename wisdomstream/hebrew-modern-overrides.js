@@ -3010,6 +3010,361 @@
     "source": "Psalms 107:9–12",
     "text": "For God satisfied the longing nefesh and filled the hungry nefesh with good things.\nSome sat in darkness and deepest shadow, imprisoned in misery and iron.\nFor they had rebelled against God's words and spurned the counsel of the Most High.\nGod humbled their hearts through toil; they stumbled with no one to help.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-01238e4dc116e1e5c3": {
+    "source": "Psalms 119:65–68",
+    "text": "You have treated your servant well, YHWH, according to your word.\nTeach me good discernment and knowledge, for I trust your mitzvot.\nBefore I suffered I wandered; now I keep your promise.\nYou are good and do good; teach me your statutes.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-06765266e817f27bd7": {
+    "source": "Psalms 118:25–28",
+    "text": "Please, YHWH, hoshia na, save us! Please, YHWH, grant us success!\nBlessed is the one who comes in YHWH's name; we bless you from the house of YHWH.\nYHWH is God and has given us light; bind the festival offering with cords, up to the horns of the altar.\nYou are my God, and I thank you; my God, I exalt you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-06cd3755a366778445": {
+    "source": "Psalms 113:1–4",
+    "text": "Hallelu-Yah! Praise, servants of YHWH; praise the sacred name.\nMay YHWH's name be blessed from this moment and forever.\nFrom sunrise to sunset, may the name of YHWH be praised.\nYHWH is high above all nations; God's glory reaches above the heavens.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-08576ff84861047d57": {
+    "source": "Psalms 116:9–12",
+    "text": "I will walk in the presence of YHWH in the lands of the living.\nI held on to trust even when I said, “I am suffering greatly.”\nIn my alarm I said, “All people are unreliable.”\nWhat can I give back to YHWH for all the goodness I have received?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-08a083720d1a7aa53f": {
+    "source": "Psalms 116:17–19",
+    "text": "I will offer you a sacrifice of gratitude and call on the name of YHWH.\nI will fulfill my vows to YHWH in the presence of all God's people.\nIn the courtyards of YHWH's house, in your midst, Jerusalem. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0ed2733129d3616b0e": {
+    "source": "Psalms 118:13–16",
+    "text": "You pushed me hard, aiming to make me fall, and YHWH helped me.\nYah is my strength and my song; God has become my deliverance.\nSounds of joy and deliverance fill the tents of the righteous: YHWH's right hand acts with strength.\nYHWH's right hand is raised high; YHWH's right hand acts with strength.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-111d1e151a139caadf": {
+    "source": "Psalms 119:49–52",
+    "text": "Remember the word you gave your servant, on which you have made me hope.\nThis is my consolation in suffering: your promise has given me life.\nThe arrogant mock me relentlessly; I have not turned away from your Torah.\nI remember your ancient judgments, YHWH, and find comfort.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1184654fa0f7766b9b": {
+    "source": "Psalms 119:81–84",
+    "text": "My nefesh languishes for your deliverance; I hope in your word.\nMy eyes grow weary watching for your promise, asking, “When will you comfort me?”\nThough I have become like a wineskin shriveled in smoke, I have not forgotten your statutes.\nHow many days are left to your servant? When will you bring my persecutors to justice?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-12617a9fdc7db928a4": {
+    "source": "Psalms 119:29–32",
+    "text": "Remove the path of falsehood from me, and graciously grant me your Torah.\nI have chosen the path of emunah, faithfulness; I have set your judgments before me.\nI cling to your testimonies; YHWH, do not let me be ashamed.\nI will run along the path of your mitzvot, for you expand my heart.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1436ca75fed80afc67": {
+    "source": "Psalms 116:5–8",
+    "text": "YHWH is gracious and just; our God is compassionate.\nYHWH protects the inexperienced; I was brought low, and God saved me.\nReturn to your rest, my nefesh, for YHWH has been good to you.\nYou rescued my life from death, my eyes from tears, and my feet from stumbling.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-146ed4e3513b750aab": {
+    "source": "Psalms 119:133–136",
+    "text": "Steady my steps according to your promise, and let no wrongdoing rule me.\nRedeem me from human oppression, so I can keep your precepts.\nLet your face shine upon your servant and teach me your statutes.\nStreams of water pour from my eyes because people have not kept your Torah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-168b8f3bd122f5ec57": {
+    "source": "Psalms 119:45–48",
+    "text": "I will walk in spaciousness, for I have sought your precepts.\nI will speak of your testimonies in the presence of kings without shame.\nI will delight in your mitzvot, which I love.\nI will lift my hands toward your beloved mitzvot and meditate on your statutes.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1702e2e2bd56aca238": {
+    "source": "Psalms 119:153–156",
+    "text": "See my suffering and rescue me, for I have not forgotten your Torah.\nTake up my cause and redeem me; give me life according to your promise.\nDeliverance is far from those who do harm, for they do not seek your statutes.\nYour compassion is abundant, YHWH; give me life according to your judgments.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2012cbf62b4ef9312a": {
+    "source": "Psalms 114:5–8",
+    "text": "What is happening, sea, that you flee? Jordan, that you turn backward?\nMountains, that you dance like rams; hills, like young sheep?\nTremble, earth, before the Sovereign, before the God of Jacob,\nWho turns rock into a pool of water, flint into a flowing spring.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-20d7e2691a2da34f5d": {
+    "source": "Psalms 112:1–4",
+    "text": "Hallelu-Yah! Happy is the person who lives in awe of YHWH and deeply delights in the mitzvot, God's commandments.\nTheir descendants will be strong in the land; the generation of the upright will be blessed.\nAbundance and wealth are in their home; their righteousness endures forever.\nLight rises in darkness for the upright, for those who are gracious, compassionate, and just.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-26273ea4e55b1eeea9": {
+    "source": "Psalms 119:169–172",
+    "text": "May my cry draw near to you, YHWH; give me understanding according to your word.\nMay my plea come before you; rescue me according to your promise.\nMay my lips pour forth praise, for you teach me your statutes.\nMay my tongue sing your promise, for all your mitzvot are just.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2f4317d816ad5fff4a": {
+    "source": "Psalms 119:93–96",
+    "text": "I will never forget your precepts, for through them you gave me life.\nI belong to you; rescue me, for I have sought your precepts.\nThe wicked lie in wait to destroy me; I contemplate your testimonies.\nI have seen a limit to every perfection; your mitzvah is vast beyond measure.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2f78689323e68f3f61": {
+    "source": "Psalms 119:149–152",
+    "text": "Hear my voice in keeping with your chesed; YHWH, give me life according to your judgment.\nThose who pursue wicked schemes draw near; they are far from your Torah.\nYou are near, YHWH, and all your mitzvot are truth.\nLong ago I learned from your testimonies that you established them forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-31500dc160a45f3f8c": {
+    "source": "Psalms 115:1–4",
+    "text": "No glory to us, YHWH, none to us; give honor to your name for your chesed, steadfast love, and your faithfulness.\nWhy should the nations say, “Where is their God?”\nOur God is in the heavens and acts according to divine desire.\nTheir idols are silver and gold, made by human hands.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-34ad9413a83d684710": {
+    "source": "Psalms 119:85–88",
+    "text": "The arrogant have dug pits for me, contrary to your Torah.\nAll your mitzvot are faithful; they persecute me falsely. Help me!\nThey nearly wiped me from the earth, yet I did not abandon your precepts.\nGive me life through your chesed, so I may keep the testimony spoken by you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3b32179926cf311d7c": {
+    "source": "Psalms 118:1–4",
+    "text": "Give thanks to YHWH, for God is good; God's chesed, steadfast love, endures forever.\nLet Israel say: God's steadfast love endures forever.\nLet the house of Aaron say: God's steadfast love endures forever.\nLet those who live in awe of YHWH say: God's steadfast love endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4209e9e554fbb63cc2": {
+    "source": "Psalms 119:1–4",
+    "text": "Happy are those whose path is whole, who walk in the Torah, the teaching of YHWH.\nHappy are those who safeguard God's testimonies and seek God with their whole heart.\nThey do no injustice; they walk in God's ways.\nYou have instructed us to keep your precepts diligently.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4280b1d6ebe75b8558": {
+    "source": "Psalms 115:9–12",
+    "text": "Israel, trust in YHWH; God is their help and their shield.\nHouse of Aaron, trust in YHWH; God is their help and their shield.\nYou who live in awe of YHWH, trust in YHWH; God is your help and shield.\nYHWH remembers us and will bless us; God will bless the house of Israel and the house of Aaron.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-47874f14b4dfd0e44f": {
+    "source": "Psalms 119:165–168",
+    "text": "Abundant shalom, peace, belongs to those who love your Torah; nothing makes them stumble.\nI hope for your deliverance, YHWH, and practice your mitzvot.\nMy nefesh keeps your testimonies, and I love them deeply.\nI keep your precepts and testimonies, for all my ways are before you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4b00aea6f46c2c99a4": {
+    "source": "Psalms 113:5–8",
+    "text": "Who is like YHWH our God, who dwells on high,\nYet stoops to see the heavens and the earth?\nGod raises the poor from the dust and lifts the needy from the refuse heap,\nTo seat them with nobles, with the honored ones of their people.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-52ef80bf5bef0db61e": {
+    "source": "Psalms 119:113–116",
+    "text": "I reject divided loyalties and love your Torah.\nYou are my shelter and my shield; I put my hope in your word.\nGo away from me, you who do harm, so I can safeguard the mitzvot of my God.\nSupport me according to your promise, so I may live; do not let my hope be put to shame.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-53d436233ed58dfacf": {
+    "source": "Psalms 119:157–160",
+    "text": "My persecutors and adversaries are many; I have not turned away from your testimonies.\nI saw the treacherous and felt revulsion, for they did not keep your promise.\nSee how I love your precepts, YHWH; give me life in keeping with your steadfast love.\nThe essence of your word is truth; every one of your just judgments endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-543485563d73dc5993": {
+    "source": "Psalms 119:109–112",
+    "text": "My life is always in my hands; I have not forgotten your Torah.\nThe wicked laid a trap for me; I have not wandered from your precepts.\nYour testimonies are my inheritance forever, for they are the joy of my heart.\nI have inclined my heart to practice your statutes always, to the end.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-57ddd58f35e67b9b98": {
+    "source": "Psalms 119:41–44",
+    "text": "May your chesed, steadfast love, reach me, YHWH, and your deliverance according to your promise.\nThen I will have an answer for anyone who mocks me, for I trust in your word.\nDo not completely take the word of truth from my mouth, for I wait with hope for your judgment.\nI will keep your Torah continually, forever and ever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5c2de9cf92ec7535b6": {
+    "source": "Psalms 119:101–104",
+    "text": "I have restrained my feet from every harmful path, so I can keep your word.\nI have not turned away from your judgments, for you have taught me.\nHow sweet your promise is to my palate, sweeter than honey to my mouth!\nFrom your precepts I gain understanding; therefore I reject every false path.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5c74a985222cd500fc": {
+    "source": "Psalms 112:5–8",
+    "text": "Good comes to the person who gives generously and lends, who conducts their affairs with justice.\nThey will never be shaken; the righteous will be remembered forever.\nThey will not fear bad news; their heart is steady, trusting in YHWH.\nTheir heart is firm and unafraid, until they look upon their adversaries.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-6d987a324bd444995b": {
+    "source": "Psalms 119:125–128",
+    "text": "I am your servant; give me understanding so I can know your testimonies.\nIt is time for YHWH to act; they have broken your Torah.\nTherefore I love your mitzvot more than gold, more than refined gold.\nTherefore I regard every one of your precepts as right, and reject every false path.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-70adaaeb82c67cb645": {
+    "source": "Psalms 119:37–40",
+    "text": "Turn my eyes away from empty things; give me life through your way.\nFulfill your promise to your servant, the promise that inspires awe of you.\nRemove the disgrace I dread, for your judgments are good.\nSee how I long for your precepts; give me life through your justice.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-736ea3a11e370b3ea4": {
+    "source": "Psalms 119:53–56",
+    "text": "Fierce anger grips me because of the wicked who abandon your Torah.\nYour statutes have become songs for me wherever I live as a stranger.\nI remember your name in the night, YHWH, and keep your Torah.\nThis has come to me because I have safeguarded your precepts.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-783037532503dda94e": {
+    "source": "Psalms 118:17–20",
+    "text": "I will live and recount the deeds of Yah; I will not die.\nYah has disciplined me severely and has not handed me over to death.\nOpen for me the gates of righteousness; I will enter and give thanks to Yah.\nThis is the gate of YHWH; those who act justly will enter through it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7933e6a4d2f1dea2da": {
+    "source": "Psalms 119:61–64",
+    "text": "The cords of the wicked have entangled me; I have not forgotten your Torah.\nAt midnight I rise to thank you for your just judgments.\nI am a companion to all who live in awe of you and keep your precepts.\nYour chesed, YHWH, fills the earth; teach me your statutes.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7f647af716deba10ea": {
+    "source": "Psalms 119:141–144",
+    "text": "I am young and held in contempt; I have not forgotten your precepts.\nYour justice is justice forever, and your Torah is truth.\nDistress and anguish have found me; your mitzvot are my delight.\nYour testimonies are just forever; give me understanding so I may live.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-80352347474d078322": {
+    "source": "Psalms 119:117–120",
+    "text": "Sustain me so I may be rescued, and I will continually attend to your statutes.\nYou reject all who stray from your statutes, for their deceit is falsehood.\nYou remove all the wicked of the earth like dross; therefore I love your testimonies.\nMy flesh trembles in dread of you, and I stand in awe of your judgments.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-837efd57bf5b69c226": {
+    "source": "Psalms 118:5–8",
+    "text": "From the narrow place I called to Yah; Yah answered me with spaciousness.\nYHWH is with me; I will not fear. What can a human being do to me?\nYHWH is with me among those who help me; I will look upon those who hate me.\nIt is better to take refuge in YHWH than to trust in human beings.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-84539df6cc7711452d": {
+    "source": "Psalms 119:17–20",
+    "text": "Be generous to your servant, so I can live and keep your word.\nUncover my eyes so I may see wonders in your Torah.\nI am a ger, a stranger on earth; do not hide your mitzvot from me.\nMy nefesh, my whole being, is worn out with constant longing for your judgments.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-84be50527707cfad8f": {
+    "source": "Psalms 119:137–140",
+    "text": "You are righteous, YHWH, and your judgments are upright.\nYou have established your testimonies in righteousness and deep faithfulness.\nMy zeal consumes me, for my adversaries have forgotten your words.\nYour promise is thoroughly refined, and your servant loves it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8c4fe86dd24badd2f5": {
+    "source": "Psalms 115:17–18",
+    "text": "The dead do not praise Yah, nor do those who descend into silence.\nWe will bless Yah from this moment and forever. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8f9893211813ce6038": {
+    "source": "Psalms 119:129–132",
+    "text": "Your testimonies are wonders; therefore my nefesh safeguards them.\nThe opening of your words gives light and brings understanding to the inexperienced.\nI opened my mouth and drew breath, for I longed for your mitzvot.\nTurn toward me and be gracious to me, as is right for those who love your name.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-916f67a2a50ae90ede": {
+    "source": "Psalms 114:1–4",
+    "text": "When Israel left Egypt, the house of Jacob left a people speaking a foreign language,\nJudah became God's sanctuary, Israel became God's domain.\nThe sea saw and fled; the Jordan turned backward.\nThe mountains danced like rams, the hills like young sheep.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9181807003845aa23a": {
+    "source": "Psalms 119:77–80",
+    "text": "May your compassion reach me so I can live, for your Torah is my delight.\nMay the arrogant be ashamed for wronging me with lies; I will meditate on your precepts.\nMay those who live in awe of you turn toward me, those who know your testimonies.\nMay my heart be whole in your statutes, so I will not be ashamed.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-944e2cf302c41d8981": {
+    "source": "Psalms 119:97–100",
+    "text": "How I love your Torah! All day it is my meditation.\nYour mitzvah makes me wiser than my enemies, for it is mine forever.\nI have gained more understanding than all my teachers, for your testimonies are my meditation.\nI gain more discernment than elders, for I safeguard your precepts.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9581d7c1b949eb48c6": {
+    "source": "Psalms 119:69–72",
+    "text": "The arrogant smear me with lies; with my whole heart I safeguard your precepts.\nTheir hearts are thick and insensitive; I delight in your Torah.\nIt was good for me to suffer, so I could learn your statutes.\nThe Torah spoken by you is worth more to me than thousands in gold and silver.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9752783fdeffaf5389": {
+    "source": "Psalms 117:1–2",
+    "text": "Praise YHWH, all nations; celebrate God, all peoples.\nFor God's chesed, steadfast love, is strong over us, and YHWH's faithfulness endures forever. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-976543e4dd4ec99357": {
+    "source": "Psalms 119:57–60",
+    "text": "YHWH is my portion; I have resolved to keep your words.\nWith my whole heart I seek your favor; be gracious to me according to your promise.\nI considered my ways and turned my feet back toward your testimonies.\nI hurried without delay to keep your mitzvot.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a0d0938df5efa989e7": {
+    "source": "Psalms 119:89–92",
+    "text": "Forever, YHWH, your word stands firm in the heavens.\nYour emunah, faithfulness, endures from generation to generation; you established the earth, and it stands.\nThey stand to this day according to your judgments, for everything serves you.\nHad your Torah not been my delight, I would have perished in my suffering.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a15c83220a14eb0a5e": {
+    "source": "Psalms 115:5–8",
+    "text": "They have mouths that cannot speak, eyes that cannot see.\nThey have ears that cannot hear, noses that cannot smell.\nTheir hands cannot touch; their feet cannot walk; their throats make no sound.\nMay their makers become like them, and all who place their trust in them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a2d790855de76ba9be": {
+    "source": "Psalms 119:13–16",
+    "text": "With my lips I have recounted all the judgments spoken by you.\nI have rejoiced in the path of your testimonies as in great wealth.\nI will meditate on your precepts and pay attention to your paths.\nI will delight in your statutes; I will remember your word.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a391855dceffd389a2": {
+    "source": "Psalms 118:9–12",
+    "text": "It is better to take refuge in YHWH than to trust in nobles.\nAll the nations surrounded me; in the name of YHWH I cut them off.\nThey surrounded me on every side; in the name of YHWH I cut them off.\nThey surrounded me like bees, but died out like a fire of thorns; in the name of YHWH I cut them off.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a7e968ddcefe2d33ee": {
+    "source": "Psalms 119:25–28",
+    "text": "My nefesh clings to the dust; revive me according to your word.\nI recounted my ways, and you answered me; teach me your statutes.\nHelp me understand the path of your precepts, so I may meditate on your wonders.\nMy nefesh melts with sorrow; sustain me according to your word.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a94b3f0233eab68446": {
+    "source": "Psalms 119:73–76",
+    "text": "Your hands made and established me; give me understanding so I can learn your mitzvot.\nMay those who live in awe of you see me and rejoice, for I place my hope in your word.\nI know, YHWH, that your judgments are just, and that in faithfulness you have humbled me.\nMay your chesed comfort me, in keeping with your promise to your servant.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ab3ec51a32276acefd": {
+    "source": "Psalms 119:121–124",
+    "text": "I have practiced justice and righteousness; do not abandon me to my oppressors.\nStand surety for your servant's welfare; do not let the arrogant oppress me.\nMy eyes wear out longing for your deliverance and the promise of your justice.\nAct toward your servant with chesed, and teach me your statutes.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-adaf6c9a6d312172ff": {
+    "source": "Psalms 119:145–148",
+    "text": "I call out with my whole heart; answer me, YHWH, and I will safeguard your statutes.\nI call to you: rescue me, and I will keep your testimonies.\nI rise before dawn and cry for help; I put my hope in your word.\nMy eyes are awake before the watches of the night, so I can meditate on your promise.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b59dcddc9b0314911b": {
+    "source": "Psalms 112:9–10",
+    "text": "They give freely to those in need; their righteousness endures forever, their strength rises in honor.\nThe wicked see this and grow angry; they grind their teeth and waste away. The desire of those who do harm comes to nothing.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b6364c3b2ea4e49198": {
+    "source": "Psalms 119:5–8",
+    "text": "If only my ways were steady in keeping your statutes!\nThen I would not feel ashamed as I look upon all your mitzvot, your commandments.\nI will thank you with an upright heart as I learn your just judgments.\nI will keep your statutes; do not abandon me entirely.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c4a82b911583ba76a6": {
+    "source": "Psalms 119:105–108",
+    "text": "Your word is a lamp for my feet and a light for my path.\nI have sworn and will fulfill my vow to keep your just judgments.\nI am deeply afflicted, YHWH; revive me according to your word.\nPlease accept the offerings of my lips, YHWH, and teach me your judgments.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ccda940758bd843702": {
+    "source": "Psalms 119:161–164",
+    "text": "Rulers persecute me without cause, yet my heart trembles before your word.\nI rejoice in your promise as one who finds a great treasure.\nI hate falsehood and find it repugnant; I love your Torah.\nSeven times a day I praise you for your just judgments.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d1e083534d00f5e9d1": {
+    "source": "Psalms 118:21–24",
+    "text": "I thank you for answering me and becoming my deliverance.\nThe stone the builders rejected has become the cornerstone.\nThis came from YHWH; it is wondrous in our eyes.\nThis is the day YHWH has made; let us delight and rejoice in it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d4931be5b3b0fe7f59": {
+    "source": "Psalms 116:13–16",
+    "text": "I will lift the cup of deliverance and call on the name of YHWH.\nI will fulfill my vows to YHWH in the presence of all God's people.\nPrecious in the eyes of YHWH is the death of those who live with devotion.\nPlease, YHWH, I am your servant, the child of your female servant; you have loosened my bonds.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d5640711627b48745d": {
+    "source": "Psalms 116:1–4",
+    "text": "I love YHWH, for God hears my voice, my pleas for mercy.\nGod has inclined an ear toward me; I will call out throughout my life.\nThe cords of death surrounded me; the constrictions of Sheol, the realm of the dead, caught me. I encountered distress and grief.\nI called on the name of YHWH: “Please, YHWH, rescue my nefesh, my life.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dc022219702aca6450": {
+    "source": "Psalms 119:173–176",
+    "text": "May your hand be ready to help me, for I have chosen your precepts.\nI long for your deliverance, YHWH, and your Torah is my delight.\nMay my nefesh live and praise you, and may your judgments help me.\nI have wandered like a lost sheep; seek your servant, for I have not forgotten your mitzvot.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e3ef4aff39db1d1687": {
+    "source": "Psalms 119:21–24",
+    "text": "You rebuke the arrogant, those under a curse who stray from your mitzvot.\nRoll away the mockery and contempt from me, for I have safeguarded your testimonies.\nEven while rulers sit and speak against me, your servant meditates on your statutes.\nYour testimonies are my delight and my counselors.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e712e14f491b96bb9f": {
+    "source": "Psalms 113:9",
+    "text": "God gives the woman without children a home as a joyful mother of children. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f08a10edc5003cddbf": {
+    "source": "Psalms 118:29",
+    "text": "Give thanks to YHWH, for God is good; God's chesed, steadfast love, endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f127aa0f68913be315": {
+    "source": "Psalms 119:9–12",
+    "text": "How can a young person keep their path pure? By guarding it according to your word.\nWith my whole heart I have sought you; do not let me stray from your mitzvot.\nI have hidden your promise in my heart, so I will not sin against you.\nBlessed are you, YHWH; teach me your statutes.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f277846e2556e02d7a": {
+    "source": "Psalms 115:13–16",
+    "text": "God will bless all who live in awe of YHWH, the small and the great alike.\nMay YHWH increase your numbers, yours and your children's.\nMay you be blessed by YHWH, maker of heaven and earth.\nThe heavens belong to YHWH; the earth God has given to humanity.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ff747ec583bd407312": {
+    "source": "Psalms 119:33–36",
+    "text": "Teach me, YHWH, the way of your statutes; I will safeguard it to the end.\nGive me understanding, so I can safeguard your Torah and keep it wholeheartedly.\nGuide me on the path of your mitzvot, for I delight in it.\nIncline my heart toward your testimonies and away from unjust gain.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
