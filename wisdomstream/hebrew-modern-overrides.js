@@ -2475,6 +2475,286 @@
     "source": "Psalms 78:49–52",
     "text": "God sent against them fierce anger, rage, wrath and distress, a company of messengers of calamity.\nGod made a path for anger, did not spare their lives from death, and gave them over to pestilence.\nGod struck every firstborn in Egypt, the first fruits of their strength in the tents of Ham.\nGod led the people out like sheep and guided them like a flock through the wilderness.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0232b42a771d57c160": {
+    "source": "Psalms 90:17",
+    "text": "May the graciousness of Adonai our God rest upon us. Establish the work of our hands for us; establish the work of our hands.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-06a5920d65931babb5": {
+    "source": "Psalms 94:13–16",
+    "text": "giving them relief from days of hardship until a pit is dug for the wicked.\nFor the Eternal will not cast off God's people or abandon God's heritage.\nJudgment will return to tzedek (justice), and all the upright of heart will follow it.\nWho will stand up for me against those who do evil? Who will take my side against those who cause harm?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-096b8acc8295f612e1": {
+    "source": "Psalms 94:21–23",
+    "text": "They band together against the life of a righteous person and condemn innocent blood.\nThe Eternal became my stronghold; my God became the rock of my refuge.\nGod will turn their wrongdoing back upon them and bring them to an end through their own evil; the Eternal our God will bring them to an end.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-197b7cf708112c38d5": {
+    "source": "Psalms 92:5–8",
+    "text": "You have made me glad, Eternal One, through your deeds; I sing for joy at the work of your hands.\nHow great your works are, Eternal One! How deep your thoughts!\nAn ignorant person does not know this; a fool cannot understand it.\nWhen the wicked sprout like grass and all who cause harm flourish, their end is lasting destruction.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1d21b3f4a72ba98d58": {
+    "source": "Psalms 100:5",
+    "text": "For the Eternal is good; God's chesed (steadfast love) lasts forever, God's faithfulness through every generation.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1e86ad8ff904098e67": {
+    "source": "Psalms 104:17–20",
+    "text": "There the birds nest; the stork makes its home in the cypresses.\nHigh mountains are for the wild goats; the rocks are refuges for the hyraxes.\nGod made the moon for appointed times; the sun knows when to set.\nYou set darkness in place and night comes, when all the animals of the forest stir.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-202e3bf71686a4643f": {
+    "source": "Psalms 90:13–16",
+    "text": "Return, Eternal One! How long? Have compassion for those who serve you.\nSatisfy us in the morning with your chesed (steadfast love), so that we can sing and rejoice all our days.\nGive us joy for as many days as you have afflicted us, for the years we have seen hardship.\nLet your work become visible to those who serve you, and your splendor to their children.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-23ee5a2c0259f548c2": {
+    "source": "Psalms 96:13",
+    "text": "before the Eternal, who is coming, coming to judge the earth. God will judge the world with tzedek (justice) and the peoples with faithfulness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3544569f288f5dbaf4": {
+    "source": "Psalms 95:5–8",
+    "text": "The sea belongs to God, who made it; God's hands formed the dry land.\nCome, let us bow and bend low, let us kneel before the Eternal who made us.\nFor the Eternal is our God, and we are the people of God's pasture, the flock under God's care. Today, if only you would listen to God's voice!\n“Do not harden your hearts as at Meribah, as on the day of Massah in the wilderness,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3598fd4cb5ce4339cc": {
+    "source": "Psalms 103:21–22",
+    "text": "Bless the Eternal, all God's hosts, servants carrying out God's will.\nBless the Eternal, all God's creations, in every place of God's dominion. Bless the Eternal, my soul!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-36f4958edbb5911802": {
+    "source": "Psalms 94:9–12",
+    "text": "Will the One who planted the ear not hear? Will the One who formed the eye not see?\nWill the One who instructs nations not correct them, the One who teaches human beings knowledge?\nThe Eternal knows the thoughts of mortals, that they are hevel (vapor, fleeting breath).\nHappy is the person you instruct, Yah, the one you teach from your Torah (teaching),",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3a91ca4c76eb6a6d8e": {
+    "source": "Psalms 92:9–12",
+    "text": "But you, Eternal One, are exalted forever.\nLook, your enemies, Eternal One, your enemies will perish; all who cause harm will scatter.\nYou have raised my horn like a wild ox’s; I have been anointed with fresh oil.\nMy eye has seen what became of those who watched me; my ears have heard what happened to those who rose against me with evil intent.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3c31a2d6844b06c5ee": {
+    "source": "Psalms 90:1–4",
+    "text": "A prayer of Moses, a man of God. Adonai, you have been our dwelling place through every generation.\nBefore the mountains were born, before you brought forth the earth and its world, from eternity to eternity you are God.\nYou return mortals to dust, saying, “Return, human beings.”\nA thousand years in your eyes are like yesterday when it passes, like a watch in the night.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-443ef8887a59bb6639": {
+    "source": "Psalms 90:5–8",
+    "text": "You sweep people away; they become a dream. In the morning they are like grass that comes up anew.\nIn the morning it flourishes and grows; by evening it withers and dries up.\nWe are consumed by your anger, terrified by your fury.\nYou have placed our wrongdoings before you, our hidden faults in the light of your face.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-45e484e3148127ccdb": {
+    "source": "Psalms 95:1–4",
+    "text": "Come, let us sing joyfully to the Eternal; let us shout to the rock of our deliverance.\nLet us come into God's presence with todah (gratitude), raising songs of praise.\nFor the Eternal is a great God, a great sovereign above all gods.\nThe depths of the earth are in God's hand, and the peaks of the mountains belong to God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-46ce00b4c48764efe1": {
+    "source": "Psalms 94:5–8",
+    "text": "They crush your people, Eternal One, and oppress your heritage.\nThey kill the widow and the resident stranger, and murder the orphaned.\nThey say, “Yah does not see; the God of Jacob does not notice.”\nUnderstand, unthinking ones among the people! You fools, when will you gain insight?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-480111957deb8c1c3d": {
+    "source": "Psalms 104:13–16",
+    "text": "You water the mountains from your upper chambers; the earth is satisfied with the fruit of your works.\nYou make grass grow for the animals and plants for human cultivation, bringing food forth from the earth:\nwine to gladden the human heart, oil to make the face shine, and bread to sustain the human heart.\nThe trees of the Eternal are watered to fullness, the cedars of Lebanon that God planted.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-48594f3cefc3de4dde": {
+    "source": "Psalms 103:5–8",
+    "text": "God satisfies your life with good things; your youth is renewed like an eagle's.\nThe Eternal brings about righteous deeds and justice for all who are oppressed.\nGod made the divine ways known to Moses and divine deeds to the children of Israel.\nThe Eternal is compassionate and gracious, slow to anger and abundant in chesed (steadfast love).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-51e08240dd93509c6d": {
+    "source": "Psalms 101:5–8",
+    "text": "Whoever secretly slanders a neighbor I will cut off; I cannot tolerate haughty eyes and an arrogant heart.\nMy eyes are on the faithful of the land, that they may dwell with me; whoever walks in integrity will serve me.\nNo one who practices deceit will dwell in my house; no one who speaks lies will stand before my eyes.\nMorning by morning I will put an end to all the wicked of the land, cutting off from the city of the Eternal all who cause harm.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-53e64a0e4b8e8abfc4": {
+    "source": "Psalms 98:9",
+    "text": "before the Eternal, who comes to judge the earth. God will judge the world with tzedek (justice) and the peoples with fairness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5b3b12e1d47f7d1455": {
+    "source": "Psalms 91:13–16",
+    "text": "You will tread upon lions and cobras, trample young lions and serpents.\n“Because this person is devoted to me, I will rescue them; I will protect them because they know my name.\nThey will call to me and I will answer; I will be with them in distress, deliver them and honor them.\nI will satisfy them with long life and let them see my deliverance.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5dd6c1e914b2c2f399": {
+    "source": "Psalms 98:1–4",
+    "text": "A psalm. Sing to the Eternal a new song, for God has done wonders; God's right hand and holy arm have won victory.\nThe Eternal has made deliverance known, revealing God's justice before the eyes of the nations.\nGod has remembered chesed (steadfast love) and faithfulness toward the house of Israel; all the ends of the earth have seen the deliverance of our God.\nShout joyfully to the Eternal, all the earth; burst into song, rejoice and make music.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-66fb0eb546064c1ee6": {
+    "source": "Psalms 104:1–4",
+    "text": "Bless the Eternal, my nefesh (soul)! Eternal One my God, you are very great; you are clothed in majesty and splendor.\nWrapped in light like a garment, you stretch out the heavens like a tent cloth.\nYou lay the beams of your upper chambers in the waters, make the clouds your chariot and move on the wings of the wind.\nYou make winds your messengers and flaming fire your servants.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-673bf9388a9330896a": {
+    "source": "Psalms 104:29–32",
+    "text": "You hide your face, they are terrified; you withdraw their ruach (breath), they die and return to their dust.\nYou send out your ruach (breath of life), they are created, and you renew the face of the earth.\nMay the glory of the Eternal last forever; may the Eternal rejoice in God's works.\nGod looks at the earth and it trembles; God touches the mountains and they smoke.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-764167264c75124abf": {
+    "source": "Psalms 103:17–20",
+    "text": "But the chesed (steadfast love) of the Eternal is from eternity to eternity for those who stand in awe of God, and God's justice extends to their children's children,\nto those who keep God's brit (covenant) and remember to practice God's precepts.\nThe Eternal has established a throne in the heavens, and God's sovereignty rules over everything.\nBless the Eternal, divine messengers, mighty in strength, carrying out God's word and listening for its voice.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7a370a72c704476955": {
+    "source": "Psalms 103:13–16",
+    "text": "As a parent has compassion for children, so the Eternal has compassion for those who stand in awe of God.\nFor God knows how we are formed, remembering that we are dust.\nA mortal's days are like grass; like a flower of the field, a person blossoms.\nA ruach (wind) passes over the flower, and it is gone; its place no longer recognizes it.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7cf04a8035a3da8774": {
+    "source": "Psalms 92:13–16",
+    "text": "A righteous person flourishes like a date palm, grows tall like a cedar in Lebanon.\nPlanted in the house of the Eternal, they blossom in the courtyards of our God.\nThey still bear fruit in old age, full of sap and fresh growth.\nThey proclaim that the Eternal is upright, my rock, in whom there is no injustice.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7d4252326fc0bf322e": {
+    "source": "Psalms 96:5–8",
+    "text": "For all the gods of the peoples are idols, while the Eternal made the heavens.\nSplendor and majesty are in God's presence; strength and beauty are in God's sanctuary.\nAscribe to the Eternal, families of peoples, ascribe to the Eternal glory and strength.\nAscribe to the Eternal the glory of God's name; carry an offering and enter God's courtyards.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7d6bb8ce267f2a11ca": {
+    "source": "Psalms 92:1–4",
+    "text": "A psalm, a song for Shabbat (the Sabbath).\nIt is good to thank the Eternal, to make music to your name, Most High.\nTo proclaim your chesed (steadfast love) in the morning and your faithfulness in the nights,\non the ten-stringed instrument and the harp, with the resonant sound of the lyre.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8c866e0c1bc4678b9a": {
+    "source": "Psalms 97:1–4",
+    "text": "The Eternal reigns! Let the earth rejoice; let the many islands be glad.\nCloud and thick darkness surround God; tzedek (justice) and right judgment are the foundation of God's throne.\nFire goes before God and burns up the surrounding enemies.\nGod's lightning lights up the world; the earth sees and trembles.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9316b2f8a77114ddc5": {
+    "source": "Psalms 99:1–4",
+    "text": "The Eternal reigns; let the peoples tremble! The One enthroned above the cherubim makes the earth shake.\nThe Eternal is great in Zion, exalted above all peoples.\nLet them praise your great, awe-inspiring name; holy is the Eternal.\nThe strength of the Sovereign loves justice. You have established fairness; you have brought right judgment and tzedakah (righteousness) to Jacob.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9d446d954cb8649e60": {
+    "source": "Psalms 96:1–4",
+    "text": "Sing to the Eternal a new song; sing to the Eternal, all the earth.\nSing to the Eternal, bless God's name; announce God's deliverance from day to day.\nTell of God's glory among the nations, of God's wonders among all peoples.\nThe Eternal is great and greatly praised, awe-inspiring beyond all gods.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-acd637ee93900c9e56": {
+    "source": "Psalms 91:1–4",
+    "text": "Whoever dwells in the shelter of the Most High will spend the night in the shadow of Shaddai (the Almighty).\nI say to the Eternal, “My refuge and fortress, my God in whom I trust.”\nGod will rescue you from the hunter’s snare, from a devastating plague.\nGod will cover you with feathers; beneath God's wings you can find refuge. God's faithfulness is shield and protection.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b02576c8851144024a": {
+    "source": "Psalms 94:1–4",
+    "text": "God of retribution, Eternal One, God of retribution, shine forth!\nRise up, Judge of the earth; return to the arrogant what they deserve.\nHow long will the wicked, Eternal One, how long will they exult?\nThey pour out insolent words; all who cause harm boast of themselves.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b0446afbf46a00e403": {
+    "source": "Psalms 96:9–12",
+    "text": "Bow before the Eternal in holy splendor; tremble in God's presence, all the earth.\nSay among the nations, “The Eternal reigns!” The world stands firm, unshaken. God will judge peoples with fairness.\nLet the heavens rejoice and the earth be glad; let the sea roar and all that fills it.\nLet the field exult and everything in it; then all the trees of the forest will sing for joy",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b0ffcc3be1fb99c1cb": {
+    "source": "Psalms 101:1–4",
+    "text": "A psalm of David. I will sing of chesed (steadfast love) and justice; to you, Eternal One, I will make music.\nI will pay attention to the path of integrity. When will you come to me? I will walk with an honest heart within my house.\nI will set no worthless thing before my eyes. I hate the actions of those who turn aside; they will not cling to me.\nA crooked heart will depart from me; I will have nothing to do with evil.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b12ca626d59258f126": {
+    "source": "Psalms 100:1–4",
+    "text": "A psalm of todah (thanksgiving). Shout joyfully to the Eternal, all the earth.\nServe the Eternal with joy; come into God's presence with singing.\nKnow that the Eternal is God. God made us, and we belong to God, God's people and the flock of God's pasture.\nEnter God's gates with thanksgiving, God's courtyards with praise; give thanks and bless God's name.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b421f50aa3fc7da953": {
+    "source": "Psalms 93:5",
+    "text": "Your testimonies are utterly trustworthy; holiness adorns your house, Eternal One, for all time.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b49aa2b4484cdf1349": {
+    "source": "Psalms 93:1–4",
+    "text": "The Eternal reigns, clothed in majesty; the Eternal is clothed in strength, girded with power. The world stands firm and cannot be shaken.\nYour throne has stood firm from long ago; you are from eternity.\nThe rivers have lifted up, Eternal One, the rivers have lifted their voices; the rivers lift their pounding waves.\nMightier than the roar of vast waters, mightier than the breakers of the sea, is the Eternal on high.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ba43ab9c2ce7e668df": {
+    "source": "Psalms 99:5–8",
+    "text": "Exalt the Eternal our God and bow at God's footstool; holy is the Eternal.\nMoses and Aaron were among God's priests, Samuel among those who called God's name. They called to the Eternal, who answered them.\nFrom a pillar of cloud God spoke to them; they kept the testimonies and the statute God gave them.\nEternal One our God, you answered them; you were a forgiving God to them, yet you held them accountable for their deeds.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bc96e6de72f505637e": {
+    "source": "Psalms 103:9–12",
+    "text": "God does not contend forever or hold on to anger endlessly.\nGod has not dealt with us according to our sins or repaid us according to our wrongdoings.\nAs high as the heavens are above the earth, so strong is God's chesed (steadfast love) toward those who stand in awe of God.\nAs far as east is from west, so far has God removed our transgressions from us.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-bd9083729400beaf78": {
+    "source": "Psalms 90:9–12",
+    "text": "All our days pass under your anger; our years end like a sigh.\nOur years number seventy, or eighty with strength; even their pride is toil and trouble. They pass quickly, and we fly away.\nWho knows the strength of your anger, or the measure of your fury in proportion to the awe you inspire?\nTeach us to count our days, so that we may acquire a heart of chokhmah (wisdom).",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c398b9f5652a856b12": {
+    "source": "Psalms 104:5–8",
+    "text": "You set the earth on its foundations so that it would never be shaken.\nYou covered it with the deep as with a garment; waters stood above the mountains.\nAt your rebuke they fled; at the sound of your thunder they hurried away.\nMountains rose and valleys sank, to the place you established for them.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cd3c5c583700504d48": {
+    "source": "Psalms 104:25–28",
+    "text": "There is the sea, vast and wide, teeming with countless creatures, small and great.\nThere the ships travel, and Leviathan, whom you formed to play in it.\nThey all look to you to give them food at the right time.\nYou give to them, they gather it; you open your hand, they are satisfied with good things.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cd8ce3e3efff1f8ecb": {
+    "source": "Psalms 99:9",
+    "text": "Exalt the Eternal our God and bow toward God's holy mountain, for the Eternal our God is holy.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d089bdeaeb53dcd45b": {
+    "source": "Psalms 97:9–12",
+    "text": "For you, Eternal One, are Most High over all the earth, raised far above all gods.\nYou who love the Eternal, hate evil! God guards the lives of the faithful and rescues them from the hand of the wicked.\nLight is sown for the righteous, and joy for the upright of heart.\nRejoice in the Eternal, righteous ones, and give thanks as you remember God's holiness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-da30ac26e92f9e562b": {
+    "source": "Psalms 103:1–4",
+    "text": "Of David. Bless the Eternal, my nefesh (soul), and all that is within me, bless God's holy name.\nBless the Eternal, my soul, and do not forget all God's kindnesses.\nGod forgives all your wrongdoings and heals all your illnesses,\nredeems your life from the pit and crowns you with chesed (steadfast love) and compassion.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dbe65e30929f12c435": {
+    "source": "Psalms 104:33–35",
+    "text": "I will sing to the Eternal as long as I live; I will make music to my God while I exist.\nMay my meditation be pleasing to God; I will rejoice in the Eternal.\nMay sinners disappear from the earth and the wicked be no more. Bless the Eternal, my soul! Halleluyah (praise Yah)!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dcb1528c90998eff3a": {
+    "source": "Psalms 104:9–12",
+    "text": "You set a boundary they could not cross, so they would not return to cover the earth.\nYou send springs flowing into streambeds; they run between the mountains.\nThey give drink to every creature of the field; wild donkeys quench their thirst.\nBeside them the birds of the heavens dwell; from among the branches they sing.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-de9117fe2ec588e9d2": {
+    "source": "Psalms 104:21–24",
+    "text": "Young lions roar for prey and seek their food from God.\nThe sun rises, they gather in and lie down in their dens.\nHuman beings go out to their work, to their labor until evening.\nHow numerous are your works, Eternal One! In chokhmah (wisdom) you have made them all; the earth is filled with your creatures.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e04de813e2d24efe16": {
+    "source": "Psalms 91:5–8",
+    "text": "You need not fear the terror of night or the arrow flying by day,\nthe plague that moves through darkness or the destruction that strikes at noon.\nA thousand may fall at your side, ten thousand at your right hand; it will not come near you.\nYou will only look on with your own eyes and see the consequences of the wrongdoers’ actions.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e542afb70f3da4d225": {
+    "source": "Psalms 98:5–8",
+    "text": "Make music to the Eternal with the lyre, with the lyre and the sound of singing.\nWith trumpets and the sound of the shofar (ram's horn), shout joyfully before the Sovereign, the Eternal.\nLet the sea roar and all that fills it, the world and those who dwell in it.\nLet the rivers clap their hands; let the mountains sing together for joy",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-eec37411dcf33f9ea3": {
+    "source": "Psalms 94:17–20",
+    "text": "Had the Eternal not helped me, my nefesh (living self) would soon have dwelt in silence.\nWhen I said, “My foot is slipping,” your chesed (steadfast love), Eternal One, supported me.\nWhen worries multiplied within me, your consolations delighted my soul.\nCan a throne of destruction be allied with you, one that creates misery through law?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-efd1419c56db42daac": {
+    "source": "Psalms 91:9–12",
+    "text": "For you have made the Eternal, my refuge, the Most High, your dwelling place.\nNo harm will befall you; no plague will draw near your tent.\nGod will command the messengers to guard you on all your paths.\nThey will carry you in their palms, so your foot does not strike a stone.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fafd3aa77c8c7657b5": {
+    "source": "Psalms 95:9–11",
+    "text": "when your ancestors tested me, putting me to the proof even though they had seen my work.\nFor forty years I was disgusted with that generation. I said, ‘They are a people whose hearts wander; they have not known my ways.’\nSo I swore in my anger: they would not enter my resting place.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fe5e39ee65ed665b64": {
+    "source": "Psalms 97:5–8",
+    "text": "Mountains melt like wax before the Eternal, before the Sovereign of all the earth.\nThe heavens proclaim God's justice, and all the peoples see God's glory.\nLet all who serve carved images, who boast in idols, be ashamed. Bow before God, all you gods.\nZion hears and rejoices; the daughters of Judah are glad because of your judgments, Eternal One.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
