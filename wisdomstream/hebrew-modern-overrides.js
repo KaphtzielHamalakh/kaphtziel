@@ -3365,6 +3365,471 @@
     "source": "Psalms 119:33–36",
     "text": "Teach me, YHWH, the way of your statutes; I will safeguard it to the end.\nGive me understanding, so I can safeguard your Torah and keep it wholeheartedly.\nGuide me on the path of your mitzvot, for I delight in it.\nIncline my heart toward your testimonies and away from unjust gain.",
     "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-062b5ee0e004143283": {
+    "source": "Psalms 147:5–8",
+    "text": "Great is our sovereign, abundant in strength; God's understanding is beyond number.\nYHWH lifts up the humble and brings the wicked down to the ground.\nSing to YHWH with gratitude; make music to our God on the lyre.\nWho covers the heavens with clouds, prepares rain for the earth, and makes grass grow on the mountains.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-076ef3fb96a1be21ff": {
+    "source": "Psalms 141:9–10",
+    "text": "Protect me from the trap they have set for me, from the snares of those who do harm.\nLet the wicked fall together into their own nets, while I pass safely by.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-08d21fcd629a6c100a": {
+    "source": "Psalms 130:5–8",
+    "text": "I wait for YHWH; my nefesh waits, and I hope in God's word.\nMy soul waits for Adonai more than watchkeepers wait for morning, more than watchkeepers wait for morning.\nIsrael, hope in YHWH, for with YHWH is chesed, lovingkindness, and abundant redemption.\nGod will redeem Israel from all its wrongdoing.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0a34c6aeee1dfc9ee3": {
+    "source": "Psalms 121:1–4",
+    "text": "A song for the ascents. I lift my eyes toward the mountains. Where will my help come from?\nMy help comes from YHWH, maker of heaven and earth.\nMay God keep your foot from slipping; may your guardian never doze.\nThe guardian of Israel neither dozes nor sleeps.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0d88fbeef30d27037e": {
+    "source": "Psalms 145:13–16",
+    "text": "Your malchut endures through all ages; your dominion through every generation.\nYHWH supports everyone who falls and lifts up all who are bent down.\nThe eyes of all look to you in hope, and you give them their food in its time.\nYou open your hand and satisfy the needs of every living being.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0e14e6bef6833b8b9d": {
+    "source": "Psalms 139:5–8",
+    "text": "Behind and before me you surround me, laying your hand upon me.\nSuch knowledge is too wonderful for me, too high for me to reach.\nWhere could I go from your ruach, your spirit? Where could I flee from your presence?\nIf I ascend to heaven, you are there; if I make my bed in Sheol, the realm of the dead, you are there too.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-0fca5a3a3361f4f469": {
+    "source": "Psalms 144:1–4",
+    "text": "Of David. Blessed is YHWH, my rock, who trains my hands for battle and my fingers for war.\nMy lovingkindness and fortress, my stronghold and rescuer, my shield and my refuge, who subdues my people beneath me.\nYHWH, what is a human being that you take notice, a mortal that you give thought to them?\nA human being is like hevel, a fleeting breath; their days are like a passing shadow.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-152721d5aab7cd4655": {
+    "source": "Psalms 145:21",
+    "text": "My mouth will speak YHWH's praise; may every living being bless God's holy name forever and ever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-16429773ce76671272": {
+    "source": "Psalms 136:17–20",
+    "text": "Who struck great kings; God's chesed endures forever.\nAnd killed powerful kings; God's chesed endures forever.\nSihon, king of the Amorites; God's chesed endures forever.\nAnd Og, king of Bashan; God's chesed endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-17a67e8e888fb0fab4": {
+    "source": "Psalms 135:21",
+    "text": "Blessed is YHWH from Zion, the one who dwells in Jerusalem. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1cdca346467e5f9892": {
+    "source": "Psalms 144:5–8",
+    "text": "YHWH, bend your heavens and descend; touch the mountains so that they smoke.\nFlash lightning and scatter them; send your arrows and throw them into confusion.\nReach your hands down from above; free me and rescue me from mighty waters, from the hands of foreigners\nWhose mouths utter falsehood and whose right hands swear falsely.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-1e1078e522b246c093": {
+    "source": "Psalms 136:21–24",
+    "text": "And gave their land as an inheritance; God's chesed endures forever.\nAn inheritance for Israel, God's servant; God's chesed endures forever.\nWho remembered us when we were brought low; God's chesed endures forever.\nAnd freed us from our enemies; God's chesed endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-283e727520fc3edf84": {
+    "source": "Psalms 146:9–10",
+    "text": "YHWH guards the strangers, supports the orphan and widow, and frustrates the path of the wicked.\nYHWH will reign forever, your God, Zion, from generation to generation. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-287ce25f9134f27129": {
+    "source": "Psalms 143:1–4",
+    "text": "A psalm of David. YHWH, hear my prayer; listen to my appeals. Answer me in your faithfulness and your justice.\nDo not enter into judgment with your servant, for no living being is righteous before you.\nAn enemy has pursued my life, crushed me to the ground, made me dwell in darkness like those long dead.\nMy ruach grows faint within me; my heart is desolate.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-29d11e51cff51d71ca": {
+    "source": "Psalms 120:1–4",
+    "text": "A song of ascents. In my distress I called to YHWH, and God answered me.\nYHWH, rescue my nefesh, my life, from lying lips and a deceitful tongue.\nWhat will you receive, deceitful tongue? What more will be given to you?\nA warrior’s sharpened arrows, with glowing coals of broomwood.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2b86707a8366ecd7f6": {
+    "source": "Psalms 124:1–4",
+    "text": "A song of ascents, of David. If YHWH had not been on our side, let Israel say,\nIf YHWH had not been on our side when people rose against us,\nThey would have swallowed us alive when their anger flared against us.\nThe waters would have swept us away; the torrent would have passed over our lives.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-2dcf01b9aa296781bd": {
+    "source": "Psalms 150:5–6",
+    "text": "Praise God with resounding cymbals; praise God with crashing cymbals.\nLet every neshamah, every breathing soul, praise Yah. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-379afe01b87aa260f3": {
+    "source": "Psalms 143:9–12",
+    "text": "Save me from my enemies, YHWH; with you I seek shelter.\nTeach me to do your will, for you are my God; may your good ruach, your spirit, guide me across level ground.\nFor the sake of your name, YHWH, renew my life; in your righteousness bring my soul out of distress.\nIn your chesed, put an end to my enemies and destroy all who oppress my life, for I am your servant.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-38ce6cbbf031530331": {
+    "source": "Psalms 142:1–4",
+    "text": "A contemplative psalm of David, when he was in the cave; a prayer.\nI cry aloud to YHWH; aloud I plead with YHWH for grace.\nI pour out my complaint before God; I tell God of my distress.\nWhen my ruach, my spirit, grows faint within me, you know my path; along the path I walk they have hidden a trap for me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-39b539289968b12cfc": {
+    "source": "Psalms 147:17–20",
+    "text": "God throws down ice like crumbs; who can stand before such cold?\nGod sends a word and melts them, sends the wind blowing and the waters flow.\nGod declares God's words to Jacob, statutes and judgments to Israel.\nGod has not done so for another nation; they do not know these ordinances. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3b0b9348e9f390bfe3": {
+    "source": "Psalms 147:1–4",
+    "text": "Hallelu-Yah! How good it is to make music to our God; praise is pleasant and beautiful.\nYHWH rebuilds Jerusalem and gathers Israel’s scattered people.\nGod heals the brokenhearted and binds their wounds.\nGod counts the stars, calling each of them by name.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3b2dce6afa3124dd1b": {
+    "source": "Psalms 122:5–8",
+    "text": "There stand the seats of justice, the thrones of David’s house.\nAsk for the shalom of Jerusalem; may those who love you live in security.\nMay peace be within your ramparts, tranquility within your palaces.\nFor the sake of my kin and friends, let me say: “Peace within you.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3d49c32de0f64a0973": {
+    "source": "Psalms 141:5–8",
+    "text": "Let a righteous person strike me in chesed, lovingkindness, and correct me; my head will not refuse such anointing oil, for my prayer still stands against their evil deeds.\nWhen their judges are cast down from the cliff, they will hear my words, for they are pleasant.\nOur bones are scattered at the mouth of Sheol, like earth broken open by a plow.\nMy eyes are turned toward you, YHWH Adonai; in you I take refuge. Do not pour out my life.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-3f603d06d2264f56a9": {
+    "source": "Psalms 126:5–6",
+    "text": "Those who sow in tears will harvest with joyful song.\nSomeone goes out weeping, carrying the seed to sow, and returns singing, carrying the gathered sheaves.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-410da9556b73bfe5ac": {
+    "source": "Psalms 136:25–26",
+    "text": "Who gives food to all living beings; God's chesed endures forever.\nGive thanks to the God of heaven; God's chesed endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-42e0f340507bd88ece": {
+    "source": "Psalms 148:13–14",
+    "text": "Let them praise YHWH's name, for God's name alone is exalted; God's splendor is above earth and heaven.\nGod has lifted up the horn of strength for God's people, a praise for all the faithful, for the people of Israel, a people close to God. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-44b61eba1e2c36c9ce": {
+    "source": "Psalms 149:1–4",
+    "text": "Hallelu-Yah! Sing a new song to YHWH, God's praise in the gathering of the faithful.\nLet Israel rejoice in its maker; let the children of Zion delight in their sovereign.\nLet them praise God's name in dance, making music with drum and lyre.\nFor YHWH delights in God's people and adorns the humble with deliverance.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-4e533d1faa3de66edb": {
+    "source": "Psalms 133:1–3",
+    "text": "A song of ascents, of David. How good and how lovely it is when kindred live together in unity.\nIt is like fine oil poured upon the head, flowing down the beard, the beard of Aaron, flowing onto the collar of his robes.\nIt is like the dew of Hermon falling on the mountains of Zion; there YHWH commanded the blessing: life forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5217fd337f2ad82ff3": {
+    "source": "Psalms 149:5–8",
+    "text": "Let the faithful exult in honor, singing for joy upon their beds.\nLet exaltations of God be in their throats and a double-edged sword in their hands,\nTo exact vengeance upon nations, punishment upon peoples,\nTo bind their kings with chains and their nobles with iron shackles,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-528c641b3fe209b944": {
+    "source": "Psalms 135:9–12",
+    "text": "God sent signs and wonders within you, Egypt, against Pharaoh and all his servants.\nGod struck many nations and killed powerful kings,\nSihon, king of the Amorites, Og, king of Bashan, and all the kingdoms of Canaan.\nGod gave their land as an inheritance, an inheritance to God's people Israel.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5304e5b71873ff9dd8": {
+    "source": "Psalms 139:17–20",
+    "text": "How precious to me are your thoughts, God; how vast their sum!\nIf I count them, they outnumber the sand. When I wake, I am still with you.\nIf only you would put an end to the wicked, God! Get away from me, those who shed blood.\nThey speak of you with malicious intent; your adversaries invoke your name falsely.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-564d0935506842d878": {
+    "source": "Psalms 137:1–4",
+    "text": "By the rivers of Babylon we sat and wept when we remembered Zion.\nOn the willows there we hung our lyres.\nOur captors asked us for songs, our tormentors for joy: “Sing us one of Zion’s songs!”\nHow can we sing YHWH’s song on foreign soil?",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-56c19ebc49837de734": {
+    "source": "Psalms 129:1–4",
+    "text": "A song of ascents. They have oppressed me greatly since my youth, let Israel say.\nThey have oppressed me greatly since my youth, yet they could not overcome me.\nPlowmen plowed across my back; they made long furrows.\nYHWH is just and has cut apart the cords of the wicked.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5a90416cb2e4857d71": {
+    "source": "Psalms 136:5–8",
+    "text": "Who made the heavens with understanding; God's chesed endures forever.\nWho spread the earth over the waters; God's chesed endures forever.\nWho made great lights; God's chesed endures forever.\nThe sun to govern the day; God's chesed endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5bb0fb1b130064cf79": {
+    "source": "Psalms 139:21–24",
+    "text": "Do I not hate those who hate you, YHWH? Do I not recoil from those who rise against you?\nI hate them with utter hatred; they have become my enemies.\nSearch me, God, and know my heart; examine me and know my troubled thoughts.\nSee whether there is a harmful way within me, and guide me on the enduring path.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5bfdd92332bcc905ea": {
+    "source": "Psalms 123:1–4",
+    "text": "A song of ascents. I lift my eyes to you, who dwell in the heavens.\nAs servants look to their masters’ hands, as a servant woman looks to her mistress’s hand, our eyes look to YHWH our God until God shows us grace.\nBe gracious to us, YHWH, be gracious; we have had our fill of contempt.\nOur souls have had enough of the mockery of the complacent, the contempt of the arrogant.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5c59a76d361b425a56": {
+    "source": "Psalms 137:5–8",
+    "text": "If I forget you, Jerusalem, may my right hand forget its skill.\nMay my tongue cling to the roof of my mouth if I do not remember you, if I do not set Jerusalem above my greatest joy.\nRemember against the people of Edom, YHWH, the day of Jerusalem, when they said, “Tear it down, tear it down to its foundations!”\nDaughter Babylon, destined for devastation, happy is the one who repays you for what you did to us.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-5c5f8937334f33c3d2": {
+    "source": "Psalms 132:5–8",
+    "text": "Until I find a place for YHWH, a dwelling for the Mighty One of Jacob.”\nWe heard of it in Ephrathah; we found it in the fields of Yaar.\nLet us enter God's dwelling places; let us bow at God's footstool.\nRise, YHWH, to your resting place, you and the ark of your strength.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-62db10d2c12cfa195c": {
+    "source": "Psalms 145:9–12",
+    "text": "YHWH is good to all, and God's compassion extends to all that God has made.\nAll your works will thank you, YHWH, and your faithful ones will bless you.\nThey will speak of the glory of your malchut, your sovereignty, and tell of your strength.\nTo make known to all humanity God's mighty deeds and the splendid glory of God's sovereignty.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-65d25a72698164668a": {
+    "source": "Psalms 127:5",
+    "text": "Happy is the person who fills their quiver with them; they will not be ashamed when they confront opponents at the city gate.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-67512281ebab9933a4": {
+    "source": "Psalms 137:9",
+    "text": "Happy is the one who seizes your little children and dashes them against the rock.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-70b5530b3034ed2fc0": {
+    "source": "Psalms 144:13–15",
+    "text": "May our storehouses be filled with every kind of produce; may our flocks multiply by thousands, by tens of thousands in our fields.\nMay our cattle be well laden; may there be no breach, no exile, and no cry of distress in our streets.\nHappy are the people for whom this is so; happy are the people whose God is YHWH.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-70d92557e6a98d87b7": {
+    "source": "Psalms 150:1–4",
+    "text": "Hallelu-Yah! Praise God in God's sanctuary; praise God in the vast expanse of divine strength.\nPraise God for mighty deeds; praise God for boundless greatness.\nPraise God with the blast of the shofar; praise God with harp and lyre.\nPraise God with drum and dance; praise God with strings and flute.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-70e64a65d2d82b23d4": {
+    "source": "Psalms 136:1–4",
+    "text": "Give thanks to YHWH, for God is good; God's chesed, lovingkindness, endures forever.\nGive thanks to God above all gods; God's chesed endures forever.\nGive thanks to the sovereign above all rulers; God's chesed endures forever.\nTo the one who alone works great wonders; God's chesed endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7d37f837574a967d67": {
+    "source": "Psalms 148:9–12",
+    "text": "Mountains and all hills, fruit trees and all cedars,\nWild animals and all livestock, crawling creatures and winged birds,\nKings of the earth and all peoples, leaders and all judges of the earth,\nYoung men and young women, elders together with children.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-7e0ff0fefd20a29ec2": {
+    "source": "Psalms 143:5–8",
+    "text": "I remember days long past; I meditate on all you have done, reflecting on the work of your hands.\nI spread my hands toward you; my soul thirsts for you like parched land. Selah.\nAnswer me quickly, YHWH; my spirit is spent. Do not hide your face from me, or I will resemble those who descend into the pit.\nLet me hear your chesed in the morning, for I trust in you. Show me the path I should walk, for I lift my nefesh toward you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8307e709e1774f0f03": {
+    "source": "Psalms 145:17–20",
+    "text": "YHWH is just in all God's ways and loving in all God's deeds.\nYHWH is near to all who call, to everyone who calls out in truth.\nGod fulfills the desires of those who live in awe, hears their cry and saves them.\nYHWH guards all who love God, and will bring all the wicked to an end.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-84a94e73bdfc73f053": {
+    "source": "Psalms 125:1–4",
+    "text": "A song of ascents. Those who trust in YHWH are like Mount Zion, unshaken, enduring forever.\nMountains surround Jerusalem, and YHWH surrounds God's people, from now and forever.\nThe rod of wickedness will not remain over the land allotted to the righteous, lest the righteous themselves reach out to do wrong.\nDo good, YHWH, to the good and to those whose hearts are upright.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-853d43ee204f1da515": {
+    "source": "Psalms 132:13–16",
+    "text": "YHWH has chosen Zion, desired it as a dwelling place:\n“This is my resting place forever; here I will dwell, for I have desired it.\nI will bless its provisions abundantly; I will satisfy its poor with bread.\nI will clothe its priests in salvation; its faithful ones will sing for joy.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-87a47095e8d20bc8f3": {
+    "source": "Psalms 141:1–4",
+    "text": "A psalm of David. YHWH, I call to you; hurry to help me. Listen to my voice when I call.\nLet my tefillah, my prayer, rise before you as incense; let the lifting of my hands be an evening offering.\nSet a guard over my mouth, YHWH; keep watch at the door of my lips.\nDo not let my heart incline toward evil, to join in wrongdoing with those who cause harm; may I never feast on their delicacies.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-8f374297a6aae5175c": {
+    "source": "Psalms 140:9–12",
+    "text": "Do not grant the desires of the wicked, YHWH; do not let their plans succeed, lest they exalt themselves. Selah.\nAs for the heads of those who surround me, may the harm their lips utter cover them.\nMay burning coals fall on them; may they be cast into fire, into pits from which they cannot rise.\nMay slanderers find no footing in the land; may disaster hunt down violent people and drive them away.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-915b73b9703b93b866": {
+    "source": "Psalms 130:1–4",
+    "text": "A song of ascents. From the depths I call to you, YHWH.\nAdonai, hear my voice. Let your ears be attentive to my pleas for mercy.\nIf you kept a record of wrongdoing, Yah, Adonai, who could stand?\nWith you is forgiveness, so that we may stand in awe of you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-957be6d0f302b93659": {
+    "source": "Psalms 135:1–4",
+    "text": "Hallelu-Yah! Praise the name of YHWH; praise, servants of YHWH!\nYou who stand in YHWH’s house, in the courtyards of our God’s house.\nHallelu-Yah, for YHWH is good; make music to God's name, for it is lovely.\nYah chose Jacob, Israel as a treasured possession.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9890bc44b319ae34ef": {
+    "source": "Psalms 127:1–4",
+    "text": "A song of ascents, of Solomon. Unless YHWH builds the house, its builders labor in vain; unless YHWH guards the city, the watch stays awake in vain.\nIt is useless to rise early, sit up late, and eat the bread of anxious toil; God gives sleep to those God loves.\nChildren are an inheritance from YHWH; the fruit of the womb is a gift.\nChildren born in one's youth are like arrows in a warrior’s hand.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-99b1d9adc45735bb1c": {
+    "source": "Psalms 129:5–8",
+    "text": "May all who hate Zion be ashamed and turn back.\nMay they be like grass on rooftops, which dries before it can be pulled up.\nIt never fills a reaper's hand or the arms of someone gathering sheaves.\nPassersby do not say, “YHWH's blessing upon you; we bless you in YHWH's name.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9b8a92090ab1d2f934": {
+    "source": "Psalms 139:9–12",
+    "text": "If I lift up the wings of dawn and settle beyond the farthest sea,\nEven there your hand will guide me, your right hand will hold me.\nIf I say, “Surely darkness will cover me, and the light around me will turn to night,”\nEven darkness is not dark to you; night shines like day, darkness and light are alike to you.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9d8b05498f9dbc9f06": {
+    "source": "Psalms 132:9–12",
+    "text": "May your priests wear righteousness, and may your faithful ones sing with joy.\nFor the sake of your servant David, do not turn away your anointed one.\nYHWH swore to David a true oath that will not be revoked: “From your own descendants I will place someone on your throne.\nIf your children keep my brit, covenant, and my testimony that I will teach them, their children too will sit on your throne forever.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9df1821dff6e763061": {
+    "source": "Psalms 134:1–3",
+    "text": "A song of ascents. Bless YHWH, all you servants of YHWH who stand in God's house through the nights.\nRaise your hands toward the sanctuary and bless YHWH.\nMay YHWH, maker of heaven and earth, bless you from Zion.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9e0c03ba46ff1f2c19": {
+    "source": "Psalms 135:5–8",
+    "text": "I know that YHWH is great, our sovereign above all gods.\nEverything YHWH desires, God does, in the heavens and on earth, in the seas and all the depths.\nGod raises clouds from the ends of the earth, makes lightning for the rain, and brings wind from the storehouses.\nGod struck Egypt’s firstborn, both human and animal.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-9e8a64808ddb526e4a": {
+    "source": "Psalms 122:9",
+    "text": "For the sake of the house of YHWH our God, I will seek your welfare.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a42d5fab1cb0a109f2": {
+    "source": "Psalms 122:1–4",
+    "text": "A song of ascents, of David. I rejoiced when people said to me, “Let’s go to YHWH’s house.”\nOur feet stood within your gates, Jerusalem.\nJerusalem, built as a city joined together as one.\nThere the tribes go up, the tribes of Yah, as a testimony for Israel, to give thanks to YHWH’s name.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a52d3e39625f6d88f7": {
+    "source": "Psalms 136:9–12",
+    "text": "The moon and stars to govern the night; God's chesed endures forever.\nWho struck Egypt’s firstborn; God's chesed endures forever.\nAnd brought Israel out from among them; God's chesed endures forever.\nWith a strong hand and an outstretched arm; God's chesed endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a6a94048d64b74c8b5": {
+    "source": "Psalms 140:1–4",
+    "text": "For the leader, a psalm of David.\nRescue me, YHWH, from cruel people; guard me from those who act violently.\nThey devise harm in their hearts and stir up conflict all day long.\nThey sharpen their tongues like snakes; viper venom is beneath their lips. Selah.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a8aa4b3b7f1c04a454": {
+    "source": "Psalms 138:1–4",
+    "text": "Of David. I thank you with my whole heart; before the divine beings I sing to you.\nI bow toward your holy sanctuary and thank your name for your chesed, lovingkindness, and your faithfulness, for you have magnified your name and your word above all.\nOn the day I called, you answered me; you emboldened my nefesh with strength.\nAll the kings of the earth will thank you, YHWH, for they have heard the words of your mouth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-a93f2e36668f0e19c2": {
+    "source": "Psalms 147:13–16",
+    "text": "God has strengthened the bars of your gates and blessed your children within you.\nGod brings shalom to your borders and satisfies you with the finest wheat.\nGod sends a command to the earth; God's word runs swiftly.\nGod gives snow like wool and scatters frost like ashes.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-b7db1a2eb69c29e3e4": {
+    "source": "Psalms 140:13–14",
+    "text": "I know YHWH will uphold the cause of the poor and justice for the needy.\nThe righteous will indeed thank your name; the upright will dwell in your presence.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c00269db8ed0de7a9d": {
+    "source": "Psalms 121:5–8",
+    "text": "YHWH is your guardian; YHWH is the shade beside your right hand.\nThe sun will not strike you by day, nor the moon by night.\nYHWH will guard you from all harm, will guard your nefesh, your very life.\nYHWH will guard your going out and your coming in, from now and forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c071c43ebfa227cd2e": {
+    "source": "Psalms 128:5–6",
+    "text": "May YHWH bless you from Zion; may you see Jerusalem flourish all the days of your life.\nMay you see your children’s children. Shalom upon Israel.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-c66909281fa4f5a928": {
+    "source": "Psalms 147:9–12",
+    "text": "Who gives animals their food and feeds the young ravens when they cry.\nGod takes no delight in the strength of a horse or pleasure in a person’s powerful legs.\nYHWH delights in those who live in awe, in those who hope for God's chesed, lovingkindness.\nJerusalem, celebrate YHWH; Zion, praise your God.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ccb0825b351c25cd06": {
+    "source": "Psalms 132:1–4",
+    "text": "A song of ascents. YHWH, remember David and all his hardships.\nHow he swore to YHWH, made a vow to the Mighty One of Jacob:\n“I will not enter the tent of my home or climb into my bed,\nI will not allow sleep to my eyes or drowsiness to my eyelids,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cd17b6b44954f1dc5d": {
+    "source": "Psalms 120:5–7",
+    "text": "How painful that I live as a stranger in Meshech, that I dwell among the tents of Kedar!\nI have lived too long among people who hate shalom, peace.\nI am for peace; when I speak, they are for war.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-cf7ec8b91955613249": {
+    "source": "Psalms 148:1–4",
+    "text": "Hallelu-Yah! Praise YHWH from the heavens; praise God in the heights!\nPraise God, all the angels; praise God, all the heavenly hosts.\nPraise God, sun and moon; praise God, all shining stars.\nPraise God, highest heavens, and waters above the heavens.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d0da017b5d74cd23e9": {
+    "source": "Psalms 145:5–8",
+    "text": "I will reflect on the magnificent splendor of your glory and on your wondrous deeds.\nThey will speak of the power of your awesome acts; I will tell of your greatness.\nThey will pour forth the memory of your abundant goodness and sing of your righteousness.\nYHWH is gracious and compassionate, slow to anger and abundant in chesed, lovingkindness.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-d1600ee1dda93bdbda": {
+    "source": "Psalms 124:5–8",
+    "text": "Then the raging waters would have overwhelmed us.\nBlessed is YHWH, who did not give us as prey to their teeth.\nOur nefesh escaped like a bird from the hunters’ trap; the trap broke, and we escaped.\nOur help is in YHWH’s name, maker of heaven and earth.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-da6760ed841d8875cd": {
+    "source": "Psalms 146:5–8",
+    "text": "Happy is the one whose help is the God of Jacob, whose hope is in YHWH their God.\nMaker of heaven and earth, the sea and all that is in them, who keeps faith forever.\nWho brings justice to the oppressed, gives food to the hungry; YHWH frees the imprisoned.\nYHWH opens the eyes of the blind; YHWH lifts up those who are bent down; YHWH loves the righteous.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-dcf3ec861afa615614": {
+    "source": "Psalms 145:1–4",
+    "text": "A song of praise by David. I will exalt you, my God, my sovereign, and bless your name forever and ever.\nEvery day I will bless you and praise your name forever and ever.\nGreat is YHWH, worthy of abundant praise; God's greatness is beyond searching out.\nGeneration after generation will celebrate your works and tell of your mighty deeds.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ddee79a37e920c4fe3": {
+    "source": "Psalms 125:5",
+    "text": "As for those who turn aside onto crooked paths, YHWH will lead them away with those who cause harm. Shalom upon Israel.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-de0151a2f7cb9c1c5d": {
+    "source": "Psalms 128:1–4",
+    "text": "A song of ascents. Happy is everyone who lives in awe of YHWH and walks in God's ways.\nWhen you eat from the labor of your own hands, you will be happy, and things will be good for you.\nYour wife will be like a fruitful vine within your home, your children like olive saplings around your table.\nThis is how a person who reveres YHWH will be blessed.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e136982f83caaf9f88": {
+    "source": "Psalms 139:1–4",
+    "text": "For the leader, a psalm of David. YHWH, you have searched me and you know me.\nYou know when I sit and when I rise; from far away you understand my thoughts.\nYou sift through my journey and my resting place; you are familiar with all my ways.\nBefore a word is even on my tongue, YHWH, you know it completely.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e1b5238bd34f8e8dce": {
+    "source": "Psalms 135:17–20",
+    "text": "They have ears but cannot hear; there is no ruach, breath, in their mouths.\nTheir makers will become like them, as will all who trust in them.\nHouse of Israel, bless YHWH; house of Aaron, bless YHWH.\nHouse of Levi, bless YHWH; all who revere YHWH, bless YHWH.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e6138f0336c4b92a7c": {
+    "source": "Psalms 149:9",
+    "text": "To carry out upon them the judgment written; this is an honor for all God's faithful ones. Hallelu-Yah!",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e687d744ebe05022f5": {
+    "source": "Psalms 126:1–4",
+    "text": "A song of ascents. When YHWH restored Zion’s fortunes, we were like people dreaming.\nOur mouths filled with laughter, our tongues with joyful song. Then the nations said, “YHWH has done great things for these people.”\nYHWH has done great things for us; we rejoiced.\nRestore our fortunes, YHWH, like streams filling the dry channels of the Negev.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-e8dd971c86802371f3": {
+    "source": "Psalms 146:1–4",
+    "text": "Hallelu-Yah! Praise YHWH, my nefesh, my soul.\nI will praise YHWH throughout my life; I will sing to my God as long as I live.\nDo not put your trust in powerful people, in mortals who cannot save.\nTheir ruach, breath, departs; they return to the soil, and on that day their plans perish.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-ea92fee467119884ec": {
+    "source": "Psalms 139:13–16",
+    "text": "For you formed my innermost organs; you knit me together in my mother’s womb.\nI thank you because I am made with awe and wonder; your works are wonderful, and my nefesh knows it well.\nMy frame was not hidden from you when I was made in secret, woven in the depths of the earth.\nYour eyes saw my golem, my unformed body; in your book all my days were written, formed before any of them had come to be.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-eaf28e5b78bcf8988f": {
+    "source": "Psalms 131:1–3",
+    "text": "A song of ascents, of David. YHWH, my heart is not proud, my eyes are not raised in arrogance; I do not involve myself in things too great or wonderful for me.\nI have settled and quieted my nefesh like a weaned child resting against its mother; my soul within me is like a weaned child.\nIsrael, hope in YHWH, from now and forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-eea60f5c188c1d7c34": {
+    "source": "Psalms 135:13–16",
+    "text": "YHWH, your name endures forever; YHWH, your remembrance from generation to generation.\nYHWH will vindicate God's people and have compassion on God's servants.\nThe nations' idols are silver and gold, crafted by human hands.\nThey have mouths but cannot speak, eyes but cannot see.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f48f2bea5d3bf653f5": {
+    "source": "Psalms 140:5–8",
+    "text": "Guard me, YHWH, from the hands of the wicked; protect me from violent people who plan to trip me up.\nThe arrogant hide a trap for me; they spread out ropes and nets along the path, placing snares for me. Selah.\nI said to YHWH, “You are my God; listen, YHWH, to my pleas.”\nYHWH Adonai, strength of my salvation, you sheltered my head on the day of battle.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f4fb9090ab22c33dd9": {
+    "source": "Psalms 142:5–8",
+    "text": "Look to my right and see: no one recognizes me. My refuge is gone; no one cares for my life.\nI cry to you, YHWH, saying, “You are my refuge, my portion in the land of the living.”\nListen to my cry, for I have been brought very low; save me from my pursuers, for they are stronger than I am.\nBring my nefesh out of confinement so I can thank your name; the righteous will gather around me, for you will deal generously with me.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f601d0e6da9dae9337": {
+    "source": "Psalms 132:17–18",
+    "text": "There I will make David’s horn of strength grow; I have prepared a lamp for my anointed.\nI will clothe his enemies in shame, while his crown flourishes upon him.”",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f87b3fb641ac59c3ea": {
+    "source": "Psalms 138:5–8",
+    "text": "They will sing of YHWH’s ways, for great is YHWH’s glory.\nThough YHWH is exalted, God sees the lowly and recognizes the proud from far away.\nIf I walk amid distress, you preserve my life; you stretch out your hand against the anger of my enemies, and your right hand saves me.\nYHWH will fulfill what concerns me. YHWH, your chesed endures forever; do not abandon the work of your hands.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-f937e3e415beefa664": {
+    "source": "Psalms 136:13–16",
+    "text": "Who divided Yam Suf, the Sea of Reeds, into parts; God's chesed endures forever.\nAnd led Israel through its midst; God's chesed endures forever.\nAnd swept Pharaoh and his army into Yam Suf; God's chesed endures forever.\nWho led God's people through the wilderness; God's chesed endures forever.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fbf7c734f3b4df997f": {
+    "source": "Psalms 148:5–8",
+    "text": "Let them praise the name of YHWH, for God commanded and they were created.\nGod established them forever, gave them a law that will not pass away.\nPraise YHWH from the earth, sea creatures and all depths,\nFire and hail, snow and mist, stormy winds carrying out God's word,",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
+  },
+  "ws-fc8a6d3945a96113d8": {
+    "source": "Psalms 144:9–12",
+    "text": "God, I will sing a new song to you; I will make music for you on a ten-stringed harp.\nYou grant deliverance to kings and rescue your servant David from the deadly sword.\nFree me and rescue me from the hands of foreigners whose mouths utter falsehood and whose right hands swear falsely.\nMay our sons be like flourishing plants in their youth, our daughters like beautifully carved pillars for a palace.",
+    "credit": "WisdomStream contemporary rendering from the Hebrew"
   }
 };
   if (!Array.isArray(window.STILL_CARDS)) return;
