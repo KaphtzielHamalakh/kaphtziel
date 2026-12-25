@@ -227,6 +227,19 @@ input[type=checkbox]:checked:before{left:21px}
 
 .pin.npc-pin:before{display:none}.pin.npc-pin{border-radius:14px;padding:7px 11px;box-shadow:0 2px 10px #26353847}.pin.npc-pin:after{width:10px;height:10px;bottom:-5px;left:calc(50% - 5px)}
 </style>
+<style>
+/* Contextual ruby readings and optional romanization in folklore stories. */
+.lore-reading .lore-sentence{font-size:clamp(17px,4.9vw,21px);line-height:2.15;overflow-wrap:normal;word-break:normal;margin:0 0 .3rem;letter-spacing:.015em;font-weight:600}
+.lore-reading ruby{ruby-position:over}
+.lore-reading ruby rt{font-size:.53em;line-height:1.2;letter-spacing:0;font-weight:500;color:inherit}
+.lore-reading .lore-reading-aids{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 .55rem}
+.lore-reading .lore-romaji-toggle{appearance:none;color:#335941;background:#f3f0df;border:1px solid #b3b79d;border-radius:16px;min-height:44px;padding:4px 11px;font-size:13px;font-weight:700;line-height:1.15;box-shadow:none;flex:none}
+.lore-reading .lore-romaji-toggle[aria-pressed="true"]{background:#dce9d4;border-color:#7a976d;color:#244936}
+.lore-reading .lore-romaji-toggle:focus-visible{outline:2px solid #244936;outline-offset:2px}
+.lore-reading .lore-romaji{flex:1;min-width:10rem;font-size:clamp(13px,3.6vw,15px);line-height:1.4;font-style:italic;overflow-wrap:break-word;color:#4a5543}
+.lore-reading .lore-romaji[hidden]{display:none!important}
+
+</style>
 </head>
 <body>
 <main id="game" aria-label="Kitsune Trail">
@@ -255,7 +268,7 @@ input[type=checkbox]:checked:before{left:21px}
 <script src="./assets/world-4.js"></script>
 <script src="./assets/world-5.js"></script>
 <script src="./assets/grammar-templates.js"></script>
-<script src="./assets/game.js?v=20261225-animated-npcs5"></script>
+<script src="./assets/game.js?v=20261225-reading-aids6"></script>
 <!--
 The MIT License
 
