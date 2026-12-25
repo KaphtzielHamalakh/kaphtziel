@@ -146,6 +146,11 @@
     "source": "Psalms 78:53–56",
     "text": "God led them in safety so they did not fear; the sea covered their enemies.\nGod brought them to the sacred territory, to the mountain God's right hand had acquired.\nGod drove nations out before them, allotted them land by measuring line as an inheritance, and settled the tribes of Israel in their tents.\nYet they tested and rebelled against God Most High and did not keep God's testimonies."
   },
+  "ws-07c980ecdc879a23b3": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:11–12",
+    "text": "A person's insight makes them slow to anger; their glory is in overlooking an offense.\nA king's anger is a young lion's roar; his favor is dew on the grass."
+  },
   "ws-08576ff84861047d57": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 116:9–12",
@@ -245,6 +250,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 15:1–2",
     "text": "A gentle response turns anger aside; a hurtful word stirs it up.\nThe speech of the wise makes knowledge appealing; the mouths of fools pour out folly."
+  },
+  "ws-0bab479fd01acd29a2": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:17–18",
+    "text": "A friend loves at all times; a sibling is born for times of hardship.\nA person without discernment shakes hands to become a guarantor on behalf of a neighbor."
   },
   "ws-0bb4d33d444bcf5db4": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -395,6 +405,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 119:133–136",
     "text": "Steady my steps according to your promise, and let no wrongdoing rule me.\nRedeem me from human oppression, so I can keep your precepts.\nLet your face shine upon your servant and teach me your statutes.\nStreams of water pour from my eyes because people have not kept your Torah."
+  },
+  "ws-14ce8552f180e42e30": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:19–20",
+    "text": "Those who love wrongdoing love strife; those who raise their doorway high invite ruin.\nA twisted heart finds no good; a deceptive tongue falls into trouble."
   },
   "ws-152721d5aab7cd4655": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -635,6 +650,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 18:25–28",
     "text": "The Eternal repaid me according to my righteousness, according to the cleanness of my hands in God's sight.\nWith the faithful You show faithfulness; with those of integrity You act with integrity.\nWith the pure You show purity; with the crooked You deal shrewdly.\nFor You save an afflicted people and bring down proud eyes."
+  },
+  "ws-22b93a6762111e88a4": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:7–8",
+    "text": "Fine speech is ill suited to a fool; how much more are false words ill suited to a noble person.\nA bribe looks like a magic charm to the one who holds it; wherever they turn, they succeed."
   },
   "ws-22cfe56e5317b0eda3": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -1116,6 +1136,11 @@
     "source": "Proverbs 3:5–6",
     "text": "Trust in Adonai with your whole heart; do not rely only on your own understanding.\nKnow God in all your ways, and God will straighten your paths."
   },
+  "ws-3ae2f5c3c0a0e1e869": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:15–16",
+    "text": "Acquitting the wicked and condemning the innocent are both abhorrent to Adonai.\nWhy does a fool have money to buy wisdom when they lack a discerning heart?"
+  },
   "ws-3af900fe0069d8e8ac": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 102:17–20",
@@ -1200,6 +1225,16 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Ecclesiastes 11:4–6",
     "text": "Those who watch the wind will never sow; those who gaze at the clouds will never reap.\nJust as you do not know the path of the ruach (breath, wind, spirit), or how bones form in a pregnant womb, you cannot know the work of God, who makes everything.\nSow your seed in the morning, and in the evening do not let your hands rest. You do not know which will succeed, this one or that one, or whether both alike will be good."
+  },
+  "ws-3fc43e3aa6a4a7de88": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:11–12",
+    "text": "An evildoer seeks only rebellion; a cruel messenger will be sent against them.\nBetter to encounter a bear deprived of her cubs than a fool caught up in foolishness."
+  },
+  "ws-40238d7d1a6c059436": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:5–6",
+    "text": "Mocking a poor person insults their Maker; those who rejoice in disaster will not go unpunished.\nGrandchildren are the crown of elders; parents are the glory of their children."
   },
   "ws-407c4dd007253f1fff": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -1315,6 +1350,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 109:17–20",
     "text": "He loved cursing, so let the curse come upon him; he took no pleasure in blessing, so let it stay far from him.\nHe clothed himself in cursing like a garment; it entered his body like water and his bones like oil.\nMay it be the garment he wraps around himself, the belt he wears continually.\nMay this be the recompense from YHWH for my accusers and those who speak evil against my life."
+  },
+  "ws-434cd08bf6f13e57df": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:5–6",
+    "text": "An arrogant heart is abhorrent to Adonai; be assured that it will not go unpunished.\nThrough chesed (lovingkindness) and emet (truth), wrongdoing is atoned for; through awe of Adonai, one turns away from harm."
   },
   "ws-441e3857c4fc0c563f": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -1480,6 +1520,16 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 68:5–8",
     "text": "Sing to God, make music to God's name; prepare a way for the One who rides through the desert plains. Yah is the name; rejoice in the Divine presence.\nA Parent (avi, father) to orphans and a defender of widows is God in the holy dwelling.\nGod gives the lonely a home and leads prisoners out into well-being; the rebellious dwell in a parched land.\nGod, when You went out before Your people, when You marched through the wilderness. Selah."
+  },
+  "ws-4c6cb3058f36ab25d9": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:29",
+    "text": "Penalties are prepared for scoffers, and blows for the backs of fools."
+  },
+  "ws-4ca3fd2f0dca77f23e": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:15–16",
+    "text": "Laziness brings deep sleep; an idle nefesh (person) will go hungry.\nThose who safeguard a mitzvah (instruction) safeguard their life; those who disregard their ways will die."
   },
   "ws-4cfeb82a0829bafc88": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -1671,6 +1721,11 @@
     "source": "Psalms 119:109–112",
     "text": "My life is always in my hands; I have not forgotten your Torah.\nThe wicked laid a trap for me; I have not wandered from your precepts.\nYour testimonies are my inheritance forever, for they are the joy of my heart.\nI have inclined my heart to practice your statutes always, to the end."
   },
+  "ws-5449f3da12eebcc3b9": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:15–16",
+    "text": "Life is found in the light of a king's face; his favor is a cloud bringing spring rain.\nAcquiring Chochmah (wisdom) is better than gold; acquiring Binah (understanding) is preferable to silver."
+  },
   "ws-54ad708fabab8b4649": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 78:45–48",
@@ -1751,6 +1806,11 @@
     "source": "Psalms 38:17–20",
     "text": "For I said, “Do not let them rejoice over me or boast against me when my foot slips.”\nFor I am on the verge of falling, and my pain is always before me.\nI acknowledge my wrongdoing; I am troubled by my sin.\nMy enemies are vigorous and strong, and those who hate me without cause are many."
   },
+  "ws-58aa154eb7b4570767": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:25–26",
+    "text": "Strike a scoffer and the inexperienced will learn caution; correct a discerning person and they will gain knowledge.\nA son who mistreats his father and drives away his mother brings shame and disgrace."
+  },
   "ws-58bfb0e2a52419da3b": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 7:1–4",
@@ -1760,6 +1820,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 109:5–8",
     "text": "They repay me with harm for good, and hatred for my love.\nAppoint a wicked person over him; let an accuser stand at his right hand.\nWhen he is judged, may he be found guilty, and may his prayer count as wrongdoing.\nMay his days be few; may someone else take his office."
+  },
+  "ws-5923f4de0e33e177fc": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:5–6",
+    "text": "It is wrong to favor a wicked person and deny a righteous person justice.\nA fool's lips bring them into conflict; their mouth calls for blows."
   },
   "ws-5a2bf96cca21cebb48": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -1896,6 +1961,11 @@
     "source": "Psalms 36:9–12",
     "text": "They drink their fill from the abundance of Your house, and You give them water from the stream of Your delights.\nFor with You is the source of life; in Your light we see light.\nExtend Your chesed (steadfast love) to those who know You, Your righteousness to the upright in heart.\nDo not let the foot of arrogance come against me or the hand of the wicked drive me away."
   },
+  "ws-5e7edba999a0390b95": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:3–4",
+    "text": "Entrust your actions to Adonai, and your plans will take shape.\nAdonai has made everything for its purpose, even the wicked for a day of trouble."
+  },
   "ws-5eda5ae9bd488b50ef": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Ecclesiastes 9:1–3",
@@ -1941,6 +2011,11 @@
     "source": "Psalms 77:21",
     "text": "You led Your people like a flock, by the hand of Moses and Aaron."
   },
+  "ws-631fe48752592e0e25": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:11–12",
+    "text": "Honest scales and balances belong to Adonai; all the weights in the bag are God's work.\nDoing wrong is abhorrent to kings, for a throne is established through righteousness."
+  },
   "ws-6369d461cf1a493de6": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Ecclesiastes 3:13–15",
@@ -1965,6 +2040,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 72:5–8",
     "text": "May they stand in awe of You as long as the sun endures and in the presence of the moon, generation after generation.\nMay he descend like rain on mown grass, like showers that water the earth.\nIn his days may the righteous flourish, and may shalom (peace) abound until the moon is no more.\nMay he rule from sea to sea, from the River to the ends of the earth."
+  },
+  "ws-64ec894dc578b073b4": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:27–28",
+    "text": "A person of malice digs up trouble, and their lips are a scorching fire.\nA deceitful person spreads conflict; gossip separates close friends."
   },
   "ws-65033d58aa2ab6f31e": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -2005,6 +2085,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 77:5–8",
     "text": "You held my eyelids open; I was so troubled I could not speak.\nI thought about days long ago, about the years of ages past.\nAt night I remember my song; I speak with my heart, and my ruach (spirit) searches.\nWill Adonai (Divine Sovereign) reject forever and never again show favor?"
+  },
+  "ws-66b3b08907683eb5f2": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:31–32",
+    "text": "Gray hair is a crown of tiferet (beauty and dignity), found along the path of righteousness.\nPatience is better than might; governing one's own ruach (spirit) is better than conquering a city."
   },
   "ws-66b829a86a7d996dbb": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -2055,6 +2140,16 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 15:17–18",
     "text": "Better a meal of vegetables where there is love than a fattened ox where there is hatred.\nA hot-tempered person stirs conflict; a patient person quiets a quarrel."
+  },
+  "ws-6a3ab8789f9de04099": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:9–10",
+    "text": "Those who overlook an offense seek love; those who keep repeating a grievance divide close friends.\nA rebuke penetrates a discerning person more deeply than a hundred blows to a fool."
+  },
+  "ws-6a44312e0a936b0cea": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:7–8",
+    "text": "When someone's ways please Adonai, even their enemies are brought to peace with them.\nBetter a little with tzedakah (righteousness) than abundant earnings without justice."
   },
   "ws-6bad0224f191ca8110": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -2136,6 +2231,11 @@
     "source": "Psalms 38:21–23",
     "text": "Those who repay good with evil oppose me because I pursue what is good.\nDo not abandon me, Eternal One, my God; do not be far from me.\nHurry to my help, Adonai, my deliverance."
   },
+  "ws-6f8116d78de83123c8": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:25–26",
+    "text": "A path may seem right to someone, yet in the end it leads toward death.\nA worker's appetite works for them; their hunger urges them on."
+  },
   "ws-6fa9cf583c9ba38c79": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 11:21–22",
@@ -2210,6 +2310,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Ecclesiastes 3:4–6",
     "text": "A time to weep and a time to laugh; a time to mourn and a time to dance.\nA time to scatter stones and a time to gather stones; a time to embrace and a time to refrain from embracing.\nA time to seek and a time to lose; a time to keep and a time to throw away."
+  },
+  "ws-73fbabdbf9996d687e": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:7–8",
+    "text": "A fool's mouth is their ruin; their lips are a trap for their nefesh (life).\nA gossip's words are delicious morsels that descend into the innermost parts of the body."
   },
   "ws-7432046bac19b3ebec": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -2330,6 +2435,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 10:9–10",
     "text": "Whoever walks with integrity walks securely; whoever distorts their path will be found out.\nA wink of the eye causes grief; a fool's chatter ends in ruin."
+  },
+  "ws-7a0e85e5c13ad3391f": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:1–2",
+    "text": "Those who isolate themselves pursue their own desires and rail against sound judgment.\nFools take no pleasure in understanding; they delight in revealing their own thoughts."
   },
   "ws-7a1b52e6ca65147693": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -2626,6 +2736,11 @@
     "source": "Psalms 33:9–12",
     "text": "For God spoke and it came into being; God commanded and it stood.\nThe Eternal overturns the plans of nations and frustrates the intentions of peoples.\nThe counsel of the Eternal stands forever; the intentions of the divine heart endure from generation to generation.\nHappy is the nation whose God is the Eternal, the people chosen as God's own inheritance."
   },
+  "ws-8880a6c31025b5bb24": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:23–24",
+    "text": "Yirat Adonai (awe of the Divine) leads to life; one rests satisfied, undisturbed by harm.\nA lazy person buries a hand in the bowl and will not even bring it back to the mouth."
+  },
   "ws-890dd0e128cc01560f": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 8:11–12",
@@ -2816,6 +2931,11 @@
     "source": "Psalms 6:9–11",
     "text": "Go away from me, all who cause harm, for the Eternal One has heard the sound of my weeping.\nThe Eternal One has heard my plea; the Eternal One receives my prayer.\nAll my enemies will be ashamed and deeply shaken; they will turn back, suddenly disgraced."
   },
+  "ws-92d1817ca5d748ebe1": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:23–24",
+    "text": "A wise heart guides the mouth and deepens the learning expressed on its lips.\nGracious words are honey from the comb, sweet to the nefesh (self) and healing to the bones."
+  },
   "ws-92d885ba0c3af6b06e": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 78:37–40",
@@ -2911,6 +3031,11 @@
     "source": "Ecclesiastes 6:4–6",
     "text": "For it comes as hevel (vapor, fleeting breath) and departs in darkness; its name is covered in darkness.\nIt neither sees the sun nor knows anything, yet it has more rest than the other.\nEven if a person lived a thousand years twice over without experiencing goodness, does everyone not go to the same place?"
   },
+  "ws-961a3844bf2eb6dd68": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:1–2",
+    "text": "Better a poor person who walks with integrity than someone whose speech is crooked and who is foolish.\nDesire without knowledge is not good; rushing ahead leads one astray."
+  },
   "ws-961be381908d2f04e5": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 49:1–4",
@@ -2930,6 +3055,16 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Ecclesiastes 10:19–20",
     "text": "Bread is made for laughter, wine gladdens life, and money answers everything.\nDo not curse the king even in your thoughts, or curse the rich in your bedroom. A bird of the sky may carry your voice, and a winged creature may repeat the words."
+  },
+  "ws-96bbd3b4b9fe2e21d8": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:17–18",
+    "text": "Those who show compassion to the poor lend to Adonai, who will repay their good deed.\nDiscipline your child while there is hope, yet do not set your heart on their death."
+  },
+  "ws-96f69362db05b92e60": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:17–18",
+    "text": "The first to state a case seems right, until the other party comes and examines it.\nCasting lots can end disputes and separate powerful opponents."
   },
   "ws-973111ec1f6e250cf4": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -3001,6 +3136,11 @@
     "source": "Psalms 129:5–8",
     "text": "May all who hate Zion be ashamed and turn back.\nMay they be like grass on rooftops, which dries before it can be pulled up.\nIt never fills a reaper's hand or the arms of someone gathering sheaves.\nPassersby do not say, “YHWH's blessing upon you; we bless you in YHWH's name.”"
   },
+  "ws-99b5ab4fc6337c938f": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:13–14",
+    "text": "A foolish son brings calamity to his father, and a wife's quarrels are an incessant drip.\nA house and wealth are a family inheritance; a discerning wife comes from Adonai."
+  },
   "ws-9a34c8185a0422d866": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 81:9–12",
@@ -3061,6 +3201,11 @@
     "source": "Psalms 139:9–12",
     "text": "If I lift up the wings of dawn and settle beyond the farthest sea,\nEven there your hand will guide me, your right hand will hold me.\nIf I say, “Surely darkness will cover me, and the light around me will turn to night,”\nEven darkness is not dark to you; night shines like day, darkness and light are alike to you."
   },
+  "ws-9c6dd621e37d26f675": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:19–20",
+    "text": "A hot-tempered person pays the penalty; if you rescue them, you will have to do so again.\nListen to advice and accept musar (ethical discipline), so you may become wise in the years ahead."
+  },
   "ws-9c83ca694acb362a59": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 35:21–24",
@@ -3086,6 +3231,11 @@
     "source": "Psalms 132:9–12",
     "text": "May your priests wear righteousness, and may your faithful ones sing with joy.\nFor the sake of your servant David, do not turn away your anointed one.\nYHWH swore to David a true oath that will not be revoked: “From your own descendants I will place someone on your throne.\nIf your children keep my brit, covenant, and my testimony that I will teach them, their children too will sit on your throne forever.”"
   },
+  "ws-9dd9e522a8e510b3b8": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:1–2",
+    "text": "People arrange their thoughts in their hearts; the answer of the tongue comes from Adonai.\nAll their ways seem pure in people's own eyes, yet Adonai weighs their inner spirits."
+  },
   "ws-9df1821dff6e763061": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 134:1–3",
@@ -3101,6 +3251,11 @@
     "source": "Psalms 122:9",
     "text": "For the sake of the house of YHWH our God, I will seek your welfare."
   },
+  "ws-9ebf7c0cb8a8f6bac2": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:21–22",
+    "text": "Many are the plans in the human heart; the counsel of Adonai endures.\nA person's appeal lies in their chesed (faithful kindness); better a poor person than a liar."
+  },
   "ws-9ebfa69d29401f8061": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 12:21–22",
@@ -3110,6 +3265,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 44:25–27",
     "text": "Why do You hide Your face and forget our suffering and oppression?\nFor our nefesh (living self) sinks to the dust; our bodies cling to the ground.\nRise to our aid and redeem us for the sake of Your chesed (steadfast love)."
+  },
+  "ws-9f5e9bb246cd53e6f6": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:13–14",
+    "text": "Answering before listening is foolish and brings shame.\nA person's ruach (spirit) can sustain them through illness; who can carry a crushed spirit?"
   },
   "ws-9fd932473566ccbb59": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -3165,6 +3325,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 110:5–7",
     "text": "The Divine is at your right hand and shatters kings on the day of anger.\nGod judges among the nations, filling the land with bodies, crushing heads across a vast land.\nHe drinks from the stream along the road; therefore he lifts his head."
+  },
+  "ws-a24d862fc587cf67ec": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:3–4",
+    "text": "A person's own folly distorts their path, yet their heart rages against Adonai.\nWealth brings many friends; a poor person is separated from their companion."
   },
   "ws-a2d790855de76ba9be": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -3225,6 +3390,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 89:21–24",
     "text": "I have found David, my servant; with my holy oil I have anointed him.\nMy hand will remain firmly with him; my arm will strengthen him.\nNo enemy will outwit him, nor will a wrongdoer oppress him.\nI will crush his adversaries before him and strike those who hate him."
+  },
+  "ws-a4fe038fcfd71df32f": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:23–24",
+    "text": "A poor person speaks with pleading; a rich person answers harshly.\nA crowd of companions can lead to ruin; there is a friend who clings more closely than a sibling."
   },
   "ws-a52d3e39625f6d88f7": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -3316,6 +3486,11 @@
     "source": "Ecclesiastes 2:25–26",
     "text": "For who can eat and who can find enjoyment apart from me?\nGod gives wisdom, knowledge, and joy to the person who is pleasing in God's sight. To the one who goes astray, God gives the task of gathering and accumulating things to hand over to the one who is pleasing in God's sight. This, too, is hevel (vapor, fleeting breath), a pursuit of the wind."
   },
+  "ws-a8db067796731174b6": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:19–20",
+    "text": "Better a humble spirit among the humble and poor than sharing spoils with the proud.\nThose who consider a matter wisely find good; blessed are those who trust in Adonai."
+  },
   "ws-a8dc95f382a4da8da4": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 20:1–4",
@@ -3361,6 +3536,11 @@
     "source": "Psalms 46:5–8",
     "text": "There is a river whose streams bring joy to the city of God, the holy dwelling place of the Most High.\nGod is in her midst; she will not be shaken. God will help her at the break of dawn.\nThe nations roar, kingdoms totter; God sounds a voice, and the earth melts.\nThe Eternal of heavenly hosts is with us; the God of Jacob is our stronghold. Selah."
   },
+  "ws-ab38d8711855a35eb1": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:25–26",
+    "text": "A foolish child angers their father and brings bitterness to their mother.\nIt is wrong to fine the righteous or strike noble people for acting honestly."
+  },
   "ws-ab3ec51a32276acefd": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 119:121–124",
@@ -3400,6 +3580,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 91:1–4",
     "text": "Whoever dwells in the shelter of the Most High will spend the night in the shadow of Shaddai (the Almighty).\nI say to the Eternal, “My refuge and fortress, my God in whom I trust.”\nGod will rescue you from the hunter’s snare, from a devastating plague.\nGod will cover you with feathers; beneath God's wings you can find refuge. God's faithfulness is shield and protection."
+  },
+  "ws-ad19bbb5f3ca1b73ae": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:9–10",
+    "text": "The human heart plans its path; Adonai establishes each step.\nAn oracle rests on the king's lips; in judgment his speech must not betray justice."
   },
   "ws-adaf6c9a6d312172ff": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -3501,6 +3686,16 @@
     "source": "Psalms 68:25–28",
     "text": "They have seen Your processions, God, the processions of my God, my Sovereign, in the sanctuary.\nThe singers go first, the musicians follow, with young women playing tambourines among them.\nIn the assemblies bless God, the Eternal, from the fountain of Israel.\nThere is Benjamin, the youngest, leading them; the rulers of Judah in their company, the rulers of Zebulun, the rulers of Naphtali."
   },
+  "ws-b25500cbe73ef5a0b5": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:27–28",
+    "text": "Those who restrain their words know knowledge; people of understanding keep a calm spirit.\nEven fools who keep silent may be thought wise; those who close their lips are considered discerning."
+  },
+  "ws-b28b73425014fad2be": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:7–8",
+    "text": "Even the siblings of a poor person shun them; how much more do friends keep their distance. They pursue them with words, yet they are gone.\nThose who acquire a discerning heart love their own nefesh (self); those who safeguard understanding find good."
+  },
   "ws-b303df7a3e89ba1149": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 109:29–31",
@@ -3525,6 +3720,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 2:13–14",
     "text": "who leave upright paths to walk along roads of darkness,\nwho delight in causing harm and rejoice in twisted wrongdoing,"
+  },
+  "ws-b406ef8169acaa0933": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:3–4",
+    "text": "A crucible refines silver and a furnace refines gold; Adonai examines hearts.\nAn evildoer listens to harmful speech; a liar attends to a destructive tongue."
   },
   "ws-b421f50aa3fc7da953": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -3566,6 +3766,11 @@
     "source": "Psalms 119:5–8",
     "text": "If only my ways were steady in keeping your statutes!\nThen I would not feel ashamed as I look upon all your mitzvot, your commandments.\nI will thank you with an upright heart as I learn your just judgments.\nI will keep your statutes; do not abandon me entirely."
   },
+  "ws-b648e454ab13a43a43": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:17–18",
+    "text": "The highway of the upright turns away from harm; whoever watches their path guards their nefesh (life).\nPride comes before a collapse; an arrogant ruach (spirit) comes before a fall."
+  },
   "ws-b6b8221a8a20718a5a": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 4:19–20",
@@ -3591,15 +3796,30 @@
     "source": "Psalms 13:1–4",
     "text": "For the leader. A psalm of David.\nHow long, Eternal One? Will You forget me forever? How long will You hide Your face from me?\nHow long must I wrestle with plans within myself, carrying sorrow in my heart all day? How long will my enemy triumph over me?\nLook at me, answer me, Eternal One, my God. Give light to my eyes, lest I sleep the sleep of death."
   },
+  "ws-b75d24b19bcb5567f0": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:21–22",
+    "text": "A wise-hearted person is called discerning; gracious speech deepens learning.\nGood judgment is a spring of life to those who possess it; folly is the discipline of fools."
+  },
   "ws-b7db1a2eb69c29e3e4": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 140:13–14",
     "text": "I know YHWH will uphold the cause of the poor and justice for the needy.\nThe righteous will indeed thank your name; the upright will dwell in your presence."
   },
+  "ws-b839f786cc3f1ea850": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:21–22",
+    "text": "Having a foolish child brings grief; the father of a fool finds no joy.\nA joyful heart brings healing; a crushed ruach (spirit) dries up the bones."
+  },
   "ws-b842363711c6185b49": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 25:21–22",
     "text": "May integrity and uprightness protect me, for I hope in you.\nRedeem Israel, God, from all its troubles."
+  },
+  "ws-b881858d8da2af885e": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:23–24",
+    "text": "A wicked person takes a secret bribe to distort the paths of justice.\nWisdom is right before a discerning person; a fool's eyes wander to the ends of the earth."
   },
   "ws-b8ea360e281372076e": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -3741,6 +3961,11 @@
     "source": "Psalms 78:69–72",
     "text": "God built the sanctuary like the heights, like the earth established forever.\nGod chose David, God's servant, and took him from the sheepfolds.\nFrom tending nursing ewes, God brought him to shepherd Jacob, God's people, and Israel, God's inheritance.\nHe tended them with integrity of heart and guided them with skillful hands."
   },
+  "ws-bfbc17e19cafd9589d": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:9–10",
+    "text": "A false witness will not go unpunished; those who breathe lies will perish.\nLuxury is ill suited to a fool; how much more is it for a servant to rule over officials."
+  },
   "ws-bfbe6c284329c974fc": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 111:9–10",
@@ -3766,10 +3991,20 @@
     "source": "Psalms 55:17–20",
     "text": "But I will call to God, and the Eternal will save me.\nEvening, morning, and noon I will speak my anguish and groan, and God will hear my voice.\nGod redeems my nefesh (living self) in shalom (peace) from the battle against me, for many are arrayed against me.\nGod will hear and humble them, the One enthroned from ancient times. Selah. For they do not change and have no awe of God."
   },
+  "ws-c0a9d6fc3ae0054f5f": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:5–6",
+    "text": "A false witness will not go unpunished; those who breathe lies will not escape.\nMany seek the favor of generous people; everyone is a friend to the person who gives gifts."
+  },
   "ws-c0b54632494ac41b8b": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 2:11–12",
     "text": "Foresight will watch over you; understanding will protect you.\nThey will rescue you from harmful ways and from people who speak deceitfully,"
+  },
+  "ws-c0bce22b94281aa711": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:3–4",
+    "text": "With wrongdoing comes contempt, and with disgrace comes insult.\nThe words of a person's mouth are deep waters; the spring of Chochmah (wisdom) is a flowing stream."
   },
   "ws-c1387bee2fe7792462": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -3795,6 +4030,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 104:5–8",
     "text": "You set the earth on its foundations so that it would never be shaken.\nYou covered it with the deep as with a garment; waters stood above the mountains.\nAt your rebuke they fled; at the sound of your thunder they hurried away.\nMountains rose and valleys sank, to the place you established for them."
+  },
+  "ws-c3c680865ece46463f": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:29–30",
+    "text": "Violent people entice their neighbors and lead them down harmful paths.\nA person narrowing their eyes to plot deception, pursing their lips, brings harm to fruition."
   },
   "ws-c3ecad5e088441de49": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -3951,6 +4191,11 @@
     "source": "Ecclesiastes 7:19–21",
     "text": "Wisdom gives the wise more strength than ten rulers in a city.\nThere is no righteous person on earth who does good and never goes astray.\nDo not take to heart everything people say, lest you hear your servant curse you."
   },
+  "ws-caf98fe097d0515d19": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:11–12",
+    "text": "The wealth of the rich is their fortified city, a high wall in their imagination.\nBefore a collapse the human heart becomes proud; before honor comes humility."
+  },
   "ws-cb89ff14966a90fc4b": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 5:9–10",
@@ -3965,6 +4210,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 106:25–28",
     "text": "They grumbled in their tents and did not listen to YHWH's voice.\nGod raised a hand in an oath to bring them down in the wilderness,\nAnd to scatter their descendants among the nations, dispersing them through the lands.\nThey attached themselves to Baal Peor and ate sacrifices offered to the dead."
+  },
+  "ws-cbd72a673d6ab80fce": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:13–14",
+    "text": "Kings favor just speech and love those who speak honestly.\nA king's wrath is a messenger of death; a wise person can appease it."
   },
   "ws-ccb0825b351c25cd06": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -4076,6 +4326,11 @@
     "source": "Psalms 124:5–8",
     "text": "Then the raging waters would have overwhelmed us.\nBlessed is YHWH, who did not give us as prey to their teeth.\nOur nefesh escaped like a bird from the hunters’ trap; the trap broke, and we escaped.\nOur help is in YHWH’s name, maker of heaven and earth."
   },
+  "ws-d1645945de0419995b": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 19:27–28",
+    "text": "My child, stop listening to discipline and you will stray from words of knowledge.\nA malicious witness mocks justice; the mouths of wrongdoers swallow iniquity."
+  },
   "ws-d1684d8b36b4f44697": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 60:9–12",
@@ -4155,6 +4410,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 14:17–18",
     "text": "A quick temper brings foolish actions; those who plot harm are hated.\nThe inexperienced inherit folly; the perceptive are crowned with knowledge."
+  },
+  "ws-d6f44517564cf24416": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:9–10",
+    "text": "Those who slacken in their work are akin to those who destroy.\nThe name of Adonai is a strong tower; the righteous run to it and find safety."
   },
   "ws-d7830aff3ccd7453fc": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -4260,6 +4520,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 74:13–16",
     "text": "With Your strength You broke apart the sea; You shattered the heads of the sea monsters upon the waters.\nYou crushed the heads of Leviathan; You gave it as food to the inhabitants of the wilderness.\nYou split open springs and torrents; You dried up mighty rivers.\nYours is the day, and Yours is the night; You established the luminaries and the sun."
+  },
+  "ws-dda03b5f8a9a2c7d4b": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:15–16",
+    "text": "A discerning heart acquires knowledge; the ear of the wise seeks knowledge.\nA person's gift opens a way for them and brings them before influential people."
   },
   "ws-ddd45c5a4c571a9db7": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -4511,6 +4776,11 @@
     "source": "Psalms 41:9–12",
     "text": "“Something deadly has taken hold of this person, and now that they lie down, they will never rise again.”\nEven my close friend, whom I trusted and who ate my bread, has raised their heel against me.\nBut You, Eternal One, show me grace and raise me up, and I will repay them.\nBy this I know that You delight in me: my enemy does not shout in triumph over me."
   },
+  "ws-e8a1f2646c7ce5bec3": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:19–20",
+    "text": "An offended sibling is harder to approach than a fortified city; disputes are like the bars of a palace.\nThe fruit of a person's words fills their stomach; the harvest of their speech satisfies them."
+  },
   "ws-e8c465aac7b862ee1d": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 36:1–4",
@@ -4615,6 +4885,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Psalms 83:5–8",
     "text": "They say, “Come, let us wipe them out as a nation, so the name of Israel will no longer be remembered.”\nFor with one heart they conspire together; they make a brit (covenant) against You:\nthe tents of Edom and the Ishmaelites, Moab and the Hagrites,\nGebal, Ammon and Amalek, Philistia with the inhabitants of Tyre."
+  },
+  "ws-ecc60ba4385ce3871b": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:13–14",
+    "text": "Trouble will not depart from the house of those who repay good with harm.\nThe beginning of a quarrel is water bursting through a dam; leave it before the dispute breaks loose."
   },
   "ws-ed84247d82dfa45b76": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -4736,6 +5011,11 @@
     "source": "Proverbs 1:31–32",
     "text": "They will eat the fruit of their own ways and be filled with the consequences of their schemes.\nFor the waywardness of the inexperienced will kill them; the complacency of fools will destroy them."
   },
+  "ws-f44e118c4a0f494d3e": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 18:21–22",
+    "text": "Life and death are in the power of the tongue; those who love its use will eat its fruit.\nOne who finds a wife finds something good and gains favor from Adonai."
+  },
   "ws-f46b948d63dc02167e": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 2:7–8",
@@ -4765,6 +5045,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Proverbs 2:1–2",
     "text": "My child, if you receive my words and treasure my mitzvot (instructions) within you,\nturning your ear toward wisdom and inclining your heart toward understanding,"
+  },
+  "ws-f599e2f881d4e4378f": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 16:33",
+    "text": "The lot is cast into the lap; its every decision comes from Adonai."
   },
   "ws-f601d0e6da9dae9337": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
@@ -4840,6 +5125,11 @@
     "credit": "WisdomStream contemporary rendering from the Hebrew",
     "source": "Ecclesiastes 7:13–15",
     "text": "Look at the work of God: who can straighten what God has bent?\nIn a good day, enjoy the good; on a difficult day, consider this: God made the one alongside the other so that people cannot know anything of what will follow.\nI have seen everything in the days of my fleeting life: righteous people perish despite their righteousness, and wicked people prolong their lives despite their wickedness."
+  },
+  "ws-fa25ae52cde191cdab": {
+    "credit": "WisdomStream contemporary rendering from the Hebrew",
+    "source": "Proverbs 17:1–2",
+    "text": "Better a dry morsel with tranquility than a house full of feasts and quarrels.\nA wise servant will rule over a son who brings shame and share an inheritance among the brothers."
   },
   "ws-fa788047d8c42db3cd": {
     "credit": "WisdomStream contemporary rendering from the Hebrew",
