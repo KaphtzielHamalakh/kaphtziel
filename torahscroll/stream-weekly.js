@@ -205,6 +205,23 @@ function weave(main){
  const shelves=[...distinct.values()];
  const result=[];
  if(torah.length)result.push(torah.shift());
+ // Reorder only video slots. Keep each teacher's original recording order and give unheard voices priority.
+ const videos=media.filter(row=>row[1]==='Video'), teachers=new Map();
+ const videoTeacher=row=>{
+  const label=row[7]?.teacher||row[7]?.attribution||row[4]||row[0];
+  return label.split(/\s*[·|]\s*/)[0].normalize('NFKD').replace(/\p{M}/gu,'').trim().toLowerCase().replace(/^(?:rabbi|rav|reb|r\.)\s+/,'')||row[0];
+ };
+ let videoTurn=0;
+ for(let i=0;i<media.length;i++){
+  if(media[i][1]!=='Video')continue;
+  let best=0,bestSeen=teachers.get(videoTeacher(videos[0]))??-1;
+  for(let j=1;j<videos.length&&bestSeen!==-1;j++){
+   const seen=teachers.get(videoTeacher(videos[j]))??-1;
+   if(seen<bestSeen){best=j;bestSeen=seen;}
+  }
+  const chosen=videos.splice(best,1)[0];media[i]=chosen;
+  teachers.set(videoTeacher(chosen),videoTurn++);
+ }
  let turn=0, quota=0, medium=0;
  while(shelves.some(q=>q.length)||torah.length||reflections.length||media.length){
   const q=shelves.length?shelves[turn++%shelves.length]:null;
