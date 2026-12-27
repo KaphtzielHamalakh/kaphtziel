@@ -802,7 +802,7 @@ function initGfx(){
 }
 function buildWorld(){
  theme=themes[wi];seed=238+wi*14;dockGatewayModel=null;
- if(world){scene.remove(world);world.traverse(n=>{if(n.isInstancedMesh)n.dispose()});[...newGeo,...newMats,...newTex].forEach(a=>a.dispose());newGeo.length=newMats.length=newTex.length=0}
+ if(world){scene.remove(world);world.traverse(n=>{if(n.isInstancedMesh)n.dispose();if(n.isSkinnedMesh)n.skeleton.dispose()});[...newGeo,...newMats,...newTex].forEach(a=>a.dispose());newGeo.length=newMats.length=newTex.length=0}
  world=new T.Group();scene.add(world);world.add(new T.HemisphereLight(theme.sky,wi>=3?'#b09dc9':'#edc4b4',theme.light));
  sun.color.set(theme.tint);sun.intensity=theme.sun;
  if(wi>=2)sun.position.set(-15,13,-3);else sun.position.set(-10,18,5);
@@ -2208,7 +2208,84 @@ function loadNPCImage(id,ok,failed){
  }
  decode(first,first!==fallback);
 }
+function loadVolumetricNPC(o,h,kind) {
+ const id=o.row[0], d=window.KITSUNE_MESHES?.[id]; if(!d)return false;
+ const floats=(raw,ArrayType)=>{let s=atob(raw),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new ArrayType(a.buffer)};
+ const g=new T.BufferGeometry();
+ g.setAttribute('position',new T.BufferAttribute(floats(d.positions,Float32Array),3));
+ g.setAttribute('normal',new T.BufferAttribute(floats(d.normals,Int16Array),3,true));
+ g.setAttribute('color',new T.BufferAttribute(floats(d.colors,Uint8Array),3,true));
+ g.setIndex(new T.BufferAttribute(floats(d.triangles,Uint16Array),1));g.computeBoundingBox();
+ g.setAttribute('frontUV',new T.BufferAttribute(floats(d.frontUV,Float32Array),2));
+ g.setAttribute('frontWeight',new T.BufferAttribute(floats(d.frontWeight,Uint8Array),1,true));
+ const profile=({momotaro:{mode:'raised',hip:.44,neck:.74},yamato:{mode:'offered',hip:.44,neck:.77},sparrow:{mode:'wing',hip:.22,neck:.56},hare:{mode:'ear',hip:.24,neck:.47},badger:{mode:'tail',hip:.32,neck:.60}})[id]||{mode:'bow',hip:.40,neck:.78};
+ const pos=g.attributes.position,indices=new Uint16Array(pos.count*4),weights=new Float32Array(pos.count*4);
+ const smooth=(x,a,b)=>{let t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+ for(let i=0;i<pos.count;i++){
+  let x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+  let top=smooth(y,profile.neck-.07,profile.neck+.08),torso=smooth(y,profile.hip-.10,profile.hip+.14);
+  let arm=0,fore=0;
+  if(profile.mode==='raised'){arm=smooth(-x,.065,.155)*smooth(y,.39,.48)*(1-smooth(y,.70,.755));fore=smooth(y,.50,.63)*smooth(z,.005,.115)}
+  if(profile.mode==='offered'){arm=smooth(-x,.09,.21)*smooth(y,.44,.52)*(1-smooth(y,.65,.75));fore=smooth(-x,.18,.27)}
+  if(profile.mode==='wing'){arm=smooth(-x,.045,.15)*smooth(y,.16,.28)*(1-smooth(y,.50,.59));fore=smooth(-x,.17,.26)}
+  if(profile.mode==='tail'){arm=smooth(-x,.10,.28)*smooth(y,.12,.23)*(1-smooth(y,.59,.68));fore=smooth(-x,.24,.36)}
+  if(profile.mode==='ear'){arm=smooth(y,.70,.81);fore=smooth(x,-.035,.035)}
+  let influences=[[0,(1-torso)*(1-arm)],[1,torso*(1-top)*(1-arm)],[2,torso*top*(1-arm)],[3,arm*(1-fore)],[4,arm*fore]];
+  influences.sort((a,b)=>b[1]-a[1]);influences=influences.slice(0,4);
+  let sum=influences.reduce((a,b)=>a+b[1],0);
+  for(let j=0;j<4;j++){indices[i*4+j]=influences[j][0];weights[i*4+j]=influences[j][1]/sum}
+ }
+ g.setAttribute('skinIndex',new T.Uint16BufferAttribute(indices,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));
+ let mat=new T.MeshLambertMaterial({vertexColors:true});
+ const frontal=new T.Texture();newTex.push(frontal);
+ const im=new Image();im.onload=()=>{if(!newMats.includes(mat))return;frontal.image=im;frontal.colorSpace=T.SRGBColorSpace;frontal.needsUpdate=true};im.src=d.frontTexture;
+ mat.onBeforeCompile=shader=>{
+ shader.uniforms.uFront={value:frontal};
+ shader.vertexShader='attribute vec2 frontUV; attribute float frontWeight; varying vec2 vFrontUV; varying float vFrontWeight;\n'+shader.vertexShader;
+ shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFrontUV=frontUV;vFrontWeight=frontWeight;');
+ shader.fragmentShader='uniform sampler2D uFront; varying vec2 vFrontUV; varying float vFrontWeight;\n'+shader.fragmentShader;
+ shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec4 sampleFront=texture2D(uFront,vFrontUV);float amount=smoothstep(0.15,0.82,vFrontWeight)*sampleFront.a;diffuseColor.rgb=mix(diffuseColor.rgb,sampleFront.rgb,amount);');
+ };
+ const mesh=new T.SkinnedMesh(g,mat),rootBone=new T.Bone(),torsoBone=new T.Bone(),headBone=new T.Bone(),shoulderBone=new T.Bone(),elbowBone=new T.Bone();
+ rootBone.name='grounded-body';rootBone.position.y=0;
+ torsoBone.name='torso';torsoBone.position.y=profile.hip;rootBone.add(torsoBone);
+ headBone.name='head';headBone.position.y=profile.neck-profile.hip;torsoBone.add(headBone);
+ shoulderBone.name='gesture-base';elbowBone.name='gesture-tip';
+ if(profile.mode==='raised'){shoulderBone.name='raised-right-shoulder';elbowBone.name='raised-right-elbow';shoulderBone.position.set(-.09,.15,.045);elbowBone.position.set(-.09,-.065,.065);torsoBone.add(shoulderBone);shoulderBone.add(elbowBone)}
+ else if(profile.mode==='offered'){shoulderBone.name='offered-arm-shoulder';elbowBone.name='offered-arm-elbow';shoulderBone.position.set(-.09,.15,0);elbowBone.position.set(-.12,0,.025);torsoBone.add(shoulderBone);shoulderBone.add(elbowBone)}
+ else if(profile.mode==='wing'){shoulderBone.name='wing-base';elbowBone.name='wing-tip';shoulderBone.position.set(-.10,.22,0);elbowBone.position.set(-.12,-.06,0);torsoBone.add(shoulderBone);shoulderBone.add(elbowBone)}
+ else if(profile.mode==='tail'){shoulderBone.name='tail-base';elbowBone.name='tail-tip';shoulderBone.position.set(-.12,.07,-.025);elbowBone.position.set(-.17,.02,-.03);torsoBone.add(shoulderBone);shoulderBone.add(elbowBone)}
+ else if(profile.mode==='ear'){shoulderBone.name='left-ear';elbowBone.name='right-ear';shoulderBone.position.set(-.075,.24,0);elbowBone.position.set(.075,.24,0);headBone.add(shoulderBone);headBone.add(elbowBone)}
+ else{torsoBone.add(shoulderBone);shoulderBone.add(elbowBone)}
+ mesh.add(rootBone);mesh.bind(new T.Skeleton([rootBone,torsoBone,headBone,shoulderBone,elbowBone]));
+ mesh.name='NPC '+id+' (volumetric reconstruction)';mesh.position.set(o.x,.045,o.z);mesh.scale.setScalar(h);
+ mesh.rotation.y=0;mesh.frustumCulled=false;mesh.castShadow=true;
+ newGeo.push(g);newMats.push(mat);world.add(mesh);
+ exploreActors.push({id,mesh,geometry:g,material:mat,kind,x:o.x,z:o.z,phase:o.index*1.81+o.x*.16,ready:true,greeted:false,greetAt:-100,volumetric:true,rootBone,torsoBone,headBone,shoulderBone,elbowBone,profile});
+ put('tube','#baa575',o.x,.02,o.z,1.36,.075,1.36);lamp(o.x-1.45,o.z-.85,.64);
+ return true;
+}
+function animateVolumetricNPC(actor,t,motion){
+ const dist=hypot(player.x-actor.x,player.z-actor.z);
+ if(dist<3.6&&!actor.greeted){actor.greeted=true;actor.greetAt=t}else if(dist>5.0)actor.greeted=false;
+ const age=t-actor.greetAt,hello=motion&&age>=0&&age<1.45?Math.sin(Math.PI*age/1.45):0;
+ actor.torsoBone.rotation.z=motion?Math.sin(t*1.8+actor.phase)*.018:0;
+ actor.torsoBone.rotation.x=hello*.075;
+ actor.headBone.rotation.x=hello*.12+(motion?Math.sin(t*1.3+actor.phase)*.016:0);
+ actor.headBone.rotation.y=motion&&dist<4.5?Math.max(-.32,Math.min(.32, Math.atan2(player.x-actor.x,player.z-actor.z))):0;
+ const mode=actor.profile.mode,idle=motion?Math.sin(t*1.6+actor.phase):0;
+ actor.shoulderBone.rotation.set(0,0,0);actor.elbowBone.rotation.set(0,0,0);
+ if(mode==='raised'){actor.shoulderBone.rotation.z=-.105*hello;actor.elbowBone.rotation.x=.16*hello;actor.elbowBone.rotation.z=-.075*hello}
+ if(mode==='offered'){actor.shoulderBone.rotation.z=-.08*hello;actor.elbowBone.rotation.x=.11*hello}
+ if(mode==='wing'){actor.shoulderBone.rotation.y=.07*hello+.015*idle;actor.elbowBone.rotation.z=.11*hello}
+ if(mode==='tail'){actor.shoulderBone.rotation.y=.08*idle+.08*hello;actor.elbowBone.rotation.z=.045*idle}
+ if(mode==='ear'){actor.shoulderBone.rotation.z=.035*idle+.10*hello;actor.elbowBone.rotation.x=.045*idle+.08*hello}
+
+}
+
+
 function npcMotion(actor,t,motion){
+ if(actor.volumetric){animateVolumetricNPC(actor,t,motion);return;}
  const {mesh,geometry,rest,kind,phase}=actor;
  mesh.rotation.y=Math.atan2(cam.position.x-actor.x,cam.position.z-actor.z);
  if(!actor.ready)return;
@@ -2249,6 +2326,7 @@ function updateExploreActors(t,motion){
 function exploreNPC(o){
  const [id,name]=o.row,{x,z}=o;
  const h=npcHeight[id]||2.4,kind=npcKinds[id]||'youth';
+ if(loadVolumetricNPC(o,h,kind))return;
  const material=new T.MeshBasicMaterial({transparent:true,depthWrite:true,alphaTest:.075,side:T.DoubleSide});
  newMats.push(material);
  const geometry=new T.PlaneGeometry(1,1,16,22);geometry.translate(0,.5,0);
