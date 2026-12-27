@@ -193,6 +193,13 @@ function interleave(primary,secondary,preferredSpacing){
  }
  return out.concat(secondary.slice(j));
 }
+// Explicit reviewed holds and unmistakably unfinished sentence endings are excluded from automatic selection only.
+// Source search and saved notebook records retain original IDs and content.
+function completeReadingBoundary(c){
+ return !c||Boolean(c.art)||Boolean(c.video)||typeof c.text!=='string'||!/[,;:]\s*[-–—]*\s*[”’"')\]]*\s*$/.test(c.text.trim());
+}
+function eligibleForDiscovery(c){return !!c&&c.discoveryEligible!==false&&completeReadingBoundary(c);}
+function eligibleForReflection(c){return eligibleForDiscovery(c)&&c.reflectionEligible!==false;}
 function mixForDiscovery(pool,recent,scoped=false){
  const rank=new Map(), textRank=new Map();
  let n=0;
@@ -205,6 +212,7 @@ function mixForDiscovery(pool,recent,scoped=false){
  const ids=new Set(), fingerprints=new Set(), fresh=[], familiar=[];
  // Keep one stable representative of identical reading text, even when it has multiple IDs.
  for(const c of pool){
+  if(!eligibleForDiscovery(c))continue;
   const fingerprint=readingFingerprint(c);
   if(ids.has(c.id)||fingerprints.has(fingerprint))continue;
   ids.add(c.id);fingerprints.add(fingerprint);
@@ -428,7 +436,7 @@ let C=freshOrder(previous);
 rememberOrder(C);
 function restoreOrder(ids){
  const known=new Set(ids);
- return [...ids.map(id=>byId.get(id)),...C.filter(c=>!known.has(c.id))];
+ return [...ids.map(id=>byId.get(id)).filter(eligibleForDiscovery),...C.filter(c=>eligibleForDiscovery(c)&&!known.has(c.id))];
 }
 function showResume(){
  const row=$('feedResume'), next=byId.get(resumeId);
@@ -437,7 +445,7 @@ function showResume(){
  const daily=$('todayGate'), start=btn('Read today’s passage','small primary',()=>{const today=dailyPassage();if(today)showGateCard(today,'Today’s passage');});
  daily.replaceChildren(el('strong',null,'One quiet moment'),el('p',null,'A passage for today, or pick up where you left off.'),start);
 
- if(next)row.append(btn('Continue where you left off','small secondary',()=>{
+ if(eligibleForDiscovery(next))row.append(btn('Continue where you left off','small secondary',()=>{
    if(resumeOrder.length)C=restoreOrder(resumeOrder);
    const i=C.findIndex(c=>c.id===resumeId);
    if(i>=batch)C=[...C.slice(i),...C.slice(0,i)];
@@ -544,10 +552,12 @@ function reconcileCatalog(){
  catalog=composeCatalog();
  for(const c of catalog)byId.set(c.id,c);
  const newDaily=oldDaily?byId.get(oldDaily.id):null;
- if(newDaily&&(newDaily.text!==oldDaily.text||newDaily.credit!==oldDaily.credit))showGateCard(newDaily,'Today’s passage');
+ if(newDaily&&!eligibleForReflection(newDaily)){const replacement=dailyPassage();if(replacement)showGateCard(replacement,'Today’s passage');else $('modal').close();}
+ else if(newDaily&&(newDaily.text!==oldDaily.text||newDaily.credit!==oldDaily.credit))showGateCard(newDaily,'Today’s passage');
  const root=$('feed'), q=activeCatalogQuery();
  const safeTop=tab==='feed'&&window.scrollY<=24&&!$('modal').open&&!document.activeElement?.closest('.card')&&!document.hidden;
- const prefix=!q&&!safeTop?[...root.children].map(n=>byId.get(n.dataset.card)).filter(Boolean):[];
+ if(!q)for(const node of [...root.children]){const current=byId.get(node.dataset.card);if(current&&!eligibleForDiscovery(current))node.remove();}
+ const prefix=!q&&!safeTop?[...root.children].map(n=>byId.get(n.dataset.card)).filter(eligibleForDiscovery):[];
  const scope=group==='All'?catalog:catalog.filter(c=>c.group===group);
  const shownIds=new Set(prefix.map(c=>c.id)), shownText=new Set(prefix.map(readingFingerprint));
  const tail=mixForDiscovery(scope.filter(c=>!shownIds.has(c.id)&&!shownText.has(readingFingerprint(c))),new Set(discoveryHistory),group!=='All');
@@ -584,9 +594,9 @@ function card(c,mode='feed'){
  const share=btn('Share','action',()=>shareCard(c),'share');
  if(mode==='notes'){const pinned=shelf[c.id]?.pin;const pin=btn(pinned?'Pinned':'Pin','action'+(pinned?' pin':''),()=>change(()=>shelf[c.id].pin=!pinned,pinned?'Unpinned':'Pinned to the top'),'pin');pin.setAttribute('aria-pressed',String(!!pinned));actions.append(btn('Reflection','action',()=>editNote(c),'pen'),pin,share,save);}
  else actions.append(btn('Reflect','action',()=>inlineReflect(c,n),'pen'),share,save);
- if(mode!=='related'&&!c.video)actions.append(btn('Sit with this','action',()=>sitWith(c),'spark'),btn('Follow the thread','action',()=>followThread(c)));
+ if(mode!=='related'&&!c.video&&eligibleForReflection(c))actions.append(btn('Sit with this','action',()=>sitWith(c),'spark'),btn('Follow the thread','action',()=>followThread(c)));
  inner.append(actions);
- const a=el('p','attribution');a.append(el('span','context',c.source));if(c.credit)a.append(el('span','context credit',c.credit));inner.append(a);
+ const a=el('p','attribution');a.append(el('span','context',c.source));if(c.credit)a.append(el('span','context credit',c.credit));if(c.coherenceStatus==='archival-context-hold')a.append(el('span','context credit','Archived for source study; excluded from automatic passages.'));inner.append(a);
  if(c.url){
    const anchor=el('a','source-link');anchor.href=c.url;anchor.target='_blank';anchor.rel='noopener noreferrer';
    anchor.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 14 4-4m-7 2-2 2a3.5 3.5 0 0 0 5 5l3-3m-2-8 3-3a3.5 3.5 0 0 1 5 5l-2 2"/></svg>';
@@ -699,7 +709,7 @@ function gateCandidates(){
  gateSource=catalog;
  const unique=new Set();
  return gatePool=catalog.filter(c=>{
-   if(c.art||c.video||typeof c.text!=='string')return false;
+   if(c.art||c.video||typeof c.text!=='string'||!eligibleForReflection(c))return false;
    const key=c.text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
    if(!key||unique.has(key))return false;
    unique.add(key);return true;
@@ -780,7 +790,7 @@ async function importBackup(){
  try{if(f.size>1000000)throw 0;const obj=JSON.parse(await f.text());if(obj?.app!=='Stillwater'||obj?.version!==1||!obj.entries||typeof obj.entries!=='object'||Array.isArray(obj.entries))throw 0;const incoming=validated(obj.entries);const fresh=Object.keys(incoming).filter(id=>!Object.hasOwn(shelf,id));if(!fresh.length){toast('No new passages in this backup');return;}change(()=>{for(const id of fresh)shelf[id]=incoming[id];},'Added '+fresh.length+' from backup');}catch(e){toast('Choose a valid notebook backup');}
 }
 function followThread(origin){
- const part=el('div','sw-thread'), related=window.stillwaterRelated?.(origin,[...byId.values()])||[];
+ const part=el('div','sw-thread'), related=window.stillwaterRelated?.(origin,[...byId.values()].filter(eligibleForReflection))||[];
  part.append(el('p','sw-muted','Read the original beside another perspective. What changes when you read them together?'));
  const compare=el('div','sw-compare'), initial=card(origin,'related'), next=el('div','sw-related-next');
  compare.append(initial,next);
