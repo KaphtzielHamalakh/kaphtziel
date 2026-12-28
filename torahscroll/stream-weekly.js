@@ -269,7 +269,9 @@ function inFilter(row,name){
 }
 function syncSave(b,id){b.replaceChildren(icon('Saved'),el('span',Object.hasOwn(saved,id)?'Saved':'Save'));b.setAttribute('aria-pressed',String(Object.hasOwn(saved,id)))}
 const settingsToggle=$('#inline-video');
-let optIn=get('inline-video',true)!==false, videoFocus=null, liveVideo=null, videoFrame=0, ytPromise=null;
+let optIn=get('inline-video-opt-in-v2',false)===true, videoFocus=null, liveVideo=null, videoFrame=0, ytPromise=null;
+// Keep canonical video attempts for this page session, even when cards are refreshed/rebuilt. Manual replay remains available.
+const videoStartedIDs=new Set();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'), videoStages=new Set();
 settingsToggle.checked=optIn;
 function refreshVideoSettings(){
@@ -277,7 +279,7 @@ function refreshVideoSettings(){
  if(!optIn){videoFocus=null;stopPlayer();}
  queueVideos();
 }
-settingsToggle.addEventListener('change',()=>{optIn=settingsToggle.checked;put('inline-video',optIn);refreshVideoSettings();});
+settingsToggle.addEventListener('change',()=>{optIn=settingsToggle.checked;put('inline-video-opt-in-v2',optIn);refreshVideoSettings();});
 function stageVideo(title,id){
  const outer=el('div',null,'video-card'), stage=el('div',null,'video-stage'), preview=el('div',null,'video-preview');
  const play=el('button','Play here');play.type='button';
@@ -359,12 +361,14 @@ function playMuted(entry,target){
 function visiblePlayer(stage){
  const b=stage.getBoundingClientRect();
  const effectiveHeight=window.visualViewport?.height||innerHeight, effectiveWidth=window.visualViewport?.width||innerWidth;
- const top=Math.max(0,$('.top')?.getBoundingClientRect().bottom||0), dock=$('.dock')?.getBoundingClientRect().top??effectiveHeight;
+ const top=Math.max(0,$('.top')?.getBoundingClientRect().bottom||0,$('#weekly-top')?.getBoundingClientRect().bottom||0), dock=$('.roller-bottom')?.getBoundingClientRect().top??$('.dock')?.getBoundingClientRect().top??effectiveHeight;
  const width=Math.max(0,Math.min(effectiveWidth,b.right)-Math.max(0,b.left));
  const height=Math.max(0,Math.min(effectiveHeight,dock,b.bottom)-Math.max(top,b.top));
  return b.width>=200&&b.height>=200?(width*height)/(b.height*b.width):0;
 }
 async function startPlayer(info){
+ // Count an attempted inline start; don't repeatedly auto-load unavailable or previously watched IDs.
+ videoStartedIDs.add(info.id);
  stopPlayer();
  const frame=el('iframe');frame.title=info.title+' (YouTube video)';
  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
@@ -390,7 +394,7 @@ async function startPlayer(info){
     playbackHint(session,'Tap Play muted to start this video.');
    },
    onStateChange:e=>{if(liveVideo===session&&e.data===1){info.retry.hidden=true;info.status.hidden=true;}},
-   onError:e=>failVideo(session,[100,101,150,153].includes(e?.data))
+   onError:e=>{if(e?.data===153){failVideo(session,false);info.text.textContent='YouTube could not identify the inline player. Try again or watch on YouTube below.';}else failVideo(session,[100,101,150].includes(e?.data));}
   }});
  }catch{nativeVideoFallback(session);}
 }
@@ -403,10 +407,12 @@ function scanVideos(){
  }
  videoFocus=null;
  if(!optIn||reduce.matches||$('#search').value.trim()){stopPlayer();return;}
+ // Keep the single current auto player while mostly visible; otherwise seek only unseen IDs.
+ if(liveVideo?.info.stage.isConnected&&visiblePlayer(liveVideo.info.stage)>.53)return;
  let best=null, score=.53;
  for(const info of videoStages){
   if(!info.stage.isConnected){videoStages.delete(info);continue;}
-  if(info.failed)continue;
+  if(info.failed||videoStartedIDs.has(info.id))continue;
   const current=visiblePlayer(info.stage);
   if(current>score){score=current;best=info;}
  }
