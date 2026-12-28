@@ -152,6 +152,28 @@
         "url": "https://soundcloud.com/rabbi-ben-newman/zohar-ammud-yomi-267b",
         "embedVerified": true
       }
+    ],
+    "mishpatim": [
+      {
+        "title": "Neshamah Project Episode 105: The Hidden Ledger",
+        "date": "2026-02-11",
+        "url": "https://soundcloud.com/rabbi-ben-newman/neshamah-project-epsiode-105",
+        "embedVerified": true
+      },
+      {
+        "title": "Zohar Ammud Yomi 2:94b",
+        "date": "2016-06-27",
+        "url": "https://soundcloud.com/rabbi-ben-newman/zohar-ammud-yomi-294b",
+        "embedVerified": true
+      }
+    ],
+    "terumah": [
+      {
+        "title": "Neshamah Project Episode 106: Taking the Infinite Home",
+        "date": "2026-02-19",
+        "url": "https://soundcloud.com/rabbi-ben-newman/the-neshamah-project-epsiode",
+        "embedVerified": true
+      }
     ]
   }
 }
