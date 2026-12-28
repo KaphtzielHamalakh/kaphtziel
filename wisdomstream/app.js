@@ -762,7 +762,7 @@ function shareCard(c){
  const box=el('input');box.type='checkbox';
  if(note){const label=el('label','sw-check');label.append(box,document.createTextNode('Include my reflection'));panel.append(label);}
  const preview=el('textarea');preview.readOnly=true;preview.setAttribute('aria-label','Message preview');
- const txt=()=>shareText(c)+(url?'\n'+url:'')+(box.checked&&note?'\n\nMy reflection:\n'+note:'');
+ const txt=()=>(url?url+'\n\n':'')+shareText(c)+(box.checked&&note?'\n\nMy reflection:\n'+note:'');
  const sms=el('a','small secondary','Text'), mail=el('a','small secondary','Email');
  function update(){const value=txt();preview.value=value;const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(value.length<1800){sms.href=(apple?'sms:&body=':'sms:?body=')+encodeURIComponent(value);mail.href='mailto:?subject='+encodeURIComponent('A passage from Wisdom Stream')+'&body='+encodeURIComponent(value);sms.hidden=mail.hidden=false;}else{sms.hidden=mail.hidden=true;}}
  box.onchange=update;update();
