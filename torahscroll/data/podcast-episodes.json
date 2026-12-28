@@ -128,6 +128,30 @@
         "url": "https://soundcloud.com/rabbi-ben-newman/neshamah-project-podcast-episode-52",
         "embedVerified": true
       }
+    ],
+    "bo": [
+      {
+        "title": "Neshamah Project Podcast Episode 64",
+        "date": "2025-01-28",
+        "url": "https://soundcloud.com/rabbi-ben-newman/neshamah-project-podcast-episode-64",
+        "embedVerified": true
+      }
+    ],
+    "beshalach": [
+      {
+        "title": "Neshamah Project Podcast Episode 65",
+        "date": "2025-02-03",
+        "url": "https://soundcloud.com/rabbi-ben-newman/neshamah-project-podcast-episode-65",
+        "embedVerified": true
+      }
+    ],
+    "yitro": [
+      {
+        "title": "Zohar Ammud Yomi 2:67b",
+        "date": "2016-05-04",
+        "url": "https://soundcloud.com/rabbi-ben-newman/zohar-ammud-yomi-267b",
+        "embedVerified": true
+      }
     ]
   }
 }
