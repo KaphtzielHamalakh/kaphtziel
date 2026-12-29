@@ -718,11 +718,33 @@ function gateCandidates(){
    unique.add(key);return true;
  });
 }
-// Daily passages use current catalog records; untranslated JPS excerpts remain in the browse catalog.
+// The daily practice alternates modern teachers with the older traditions.
+// Stable round-robin shelves keep authors diverse without repeating a passage
+// before its pool has been exhausted (for a fixed catalog).
+function dailyRotation(items,key){
+ const shelves=new Map();
+ const rank=id=>{let h=2166136261;for(const ch of id)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0;};
+ for(const c of items){const k=key(c);if(!shelves.has(k))shelves.set(k,[]);shelves.get(k).push(c);}
+ const keys=[...shelves.keys()].sort();
+ for(const q of shelves.values())q.sort((a,b)=>rank(a.id)-rank(b.id)||a.id.localeCompare(b.id));
+ const result=[];let remaining=true;
+ while(remaining){remaining=false;for(const k of keys){const q=shelves.get(k);if(q.length){result.push(q.shift());remaining=true;}}}
+ return result;
+}
+function isModernReading(c){
+ return c.group==='Modern thinkers'||['rabbi menachem mendel schneerson','thich nhat hanh'].includes(creatorKey(c.author));
+}
 function dailyPassage(now=new Date()){
  const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
- const pool=gateCandidates().map(c=>byId.get(c.id)||c).filter(c=>c.credit!=='JPS 1917 English translation');
- return pool.length?pool[((day%pool.length)+pool.length)%pool.length]:null;
+ const offset=day-Math.floor(Date.UTC(2026,11,29)/86400000);
+ const pool=gateCandidates().map(c=>byId.get(c.id)||c).filter(c=>eligibleForReflection(c)&&c.credit!=='JPS 1917 English translation');
+ const modern=dailyRotation(pool.filter(isModernReading),c=>creatorKey(c.author)||c.id);
+ const traditional=dailyRotation(pool.filter(c=>!isModernReading(c)),c=>c.group||c.id);
+ const mod=(n,base)=>((n%base)+base)%base;
+ const modernDay=mod(offset,3)===0,mIndex=Math.floor(offset/3);
+ const selected=modernDay&&modern.length?modern:(!modernDay&&traditional.length?traditional:modern.length?modern:traditional);
+ const index=selected===modern?mIndex:offset-mIndex-1;
+ return selected.length?selected[mod(index,selected.length)]:null;
 }
 function drawGate(){
  const pool=gateCandidates();
