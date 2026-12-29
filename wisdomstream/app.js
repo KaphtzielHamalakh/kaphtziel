@@ -579,6 +579,14 @@ function reconcileCatalog(){
 }
 const glyphs={'All':'≋','Mishnah':'מ','Talmud':'ת','Kabbalah':'✡','Mussar':'מ','Early Buddhism':'◉','Mahāyāna':'✺','Tibetan Buddhism':'❖','Zen':'◯','Sufism':'☾','Vedanta':'ॐ','Poetry':'✒','Modern thinkers':'✦','Looking':'⊙'};
 function glyph(type){return glyphs[type]||'•';}
+function sourceLink(c){
+ if(!c.url||!safeSource(c.url))return null;
+ const anchor=el('a','source-link');anchor.href=c.url;anchor.target='_blank';anchor.rel='noopener noreferrer';
+ anchor.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 14 4-4m-7 2-2 2a3.5 3.5 0 0 0 5 5l3-3m-2-8 3-3a3.5 3.5 0 0 1 5 5l-2 2"/></svg>';
+ const host=new URL(c.url).hostname.replace(/^www[.]/,'');
+ anchor.append(el('span',null,c.video?'Open on YouTube':(c.art||c.kind==='Manuscript source')?'View source':'Read source'),el('small',null,host));
+ return anchor;
+}
 function card(c,mode='feed'){
  const n=el('article','card');n.dataset.theme=c.theme;n.dataset.card=c.id;n.tabIndex=-1;
  const head=el('header','post-header');
@@ -597,12 +605,7 @@ function card(c,mode='feed'){
  if(mode!=='related'&&!c.video&&eligibleForReflection(c))actions.append(btn('Sit with this','action',()=>sitWith(c),'spark'),btn('Follow the thread','action',()=>followThread(c)));
  inner.append(actions);
  const a=el('p','attribution');a.append(el('span','context',c.source));if(c.credit)a.append(el('span','context credit',c.credit));if(c.coherenceStatus==='archival-context-hold')a.append(el('span','context credit','Archived for source study; excluded from automatic passages.'));inner.append(a);
- if(c.url){
-   const anchor=el('a','source-link');anchor.href=c.url;anchor.target='_blank';anchor.rel='noopener noreferrer';
-   anchor.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 14 4-4m-7 2-2 2a3.5 3.5 0 0 0 5 5l3-3m-2-8 3-3a3.5 3.5 0 0 1 5 5l-2 2"/></svg>';
-   const host=new URL(c.url).hostname.replace(/^www[.]/,'');
-   anchor.append(el('span',null,c.video?'Open on YouTube':(c.art||c.kind==='Manuscript source')?'View source':'Read source'),el('small',null,host));inner.append(anchor);
- }
+ const source=sourceLink(c);if(source)inner.append(source);
  if(mode==='notes'&&shelf[c.id]?.note)inner.append(el('p','note-preview sw-lines',shelf[c.id].note));
  if(mode==='notes'&&shelf[c.id]?.history?.length){const details=el('details','sw-history');details.append(el('summary',null,'Earlier reflections'));for(const h of shelf[c.id].history){details.append(el('p','sw-date',new Date(h.at).toLocaleDateString()),el('p','sw-lines',h.note));}inner.append(details);}
  n.append(inner);return n;
@@ -779,7 +782,25 @@ function promptImport(){
  const f=el('form'), l=el('label',null,'Paste the card code, link, or shared message.'), t=el('input'), msg=el('p'), b=el('button','small primary','Add to notebook');l.htmlFor='shareInput';t.id='shareInput';t.type='text';t.autocapitalize='none';t.placeholder='SW-tarfon';b.type='submit';msg.setAttribute('role','status');f.append(l,t,b,msg);
  f.addEventListener('submit',ev=>{ev.preventDefault();const c=parseCode(t.value);if(!c){msg.textContent='That card code isn’t in this version of Wisdom Stream.';return;} $('modal').close();keep(c);});dialog('Add a shared card',f);t.focus();
 }
-function openShared(){if(!location.hash.startsWith('#card='))return;const c=parseCode(location.hash);if(!c)return;const part=el('div');if(c.art)part.append(makeArtwork(c,'artwork'));if(c.video)part.append(videoCard(c,false));part.append(el('blockquote','passage',c.text),el('p',null,c.kind+' · '+c.author+' · '+c.source),btn('Save to notebook','small primary',()=>{$('modal').close();keep(c);switchTab('notes');},'save'));part.append(btn('Reflect','small secondary',()=>editNote(c),'pen'),btn('Sit with this','small secondary',()=>sitWith(c),'spark'),btn('Follow the thread','small secondary',()=>followThread(c)));dialog(c.video?'A shared video':c.art?'Shared artwork':'A shared passage',part);}
+function openShared(){
+ if(!location.hash.startsWith('#card='))return;
+ const c=parseCode(location.hash);if(!c)return;
+ const part=el('div');
+ if(c.art)part.append(makeArtwork(c,'artwork'));
+ if(c.video)part.append(videoCard(c,false));
+ part.append(el('blockquote','passage',c.text));
+ const attribution=el('p','attribution');
+ attribution.append(el('span','context',c.kind+' · '+c.author+' · '+c.source));
+ if(c.credit)attribution.append(el('span','context credit',c.credit));
+ if(c.coherenceStatus==='archival-context-hold')attribution.append(el('span','context credit','Archived for source study; excluded from automatic passages.'));
+ part.append(attribution);
+ const source=sourceLink(c);if(source)part.append(source);
+ const actions=el('div','row');
+ actions.append(btn('Save to notebook','small primary',()=>{$('modal').close();keep(c);switchTab('notes');},'save'),btn('Share','small secondary',()=>shareCard(c),'share'),btn('Reflect','small secondary',()=>editNote(c),'pen'));
+ if(!c.video&&eligibleForReflection(c))actions.append(btn('Sit with this','small secondary',()=>sitWith(c),'spark'),btn('Follow the thread','small secondary',()=>followThread(c)));
+ part.append(actions);
+ dialog(c.video?'A shared video':c.art?'Shared artwork':'A shared passage',part);
+}
 function exportBackup(){
 
  const blob=new Blob([JSON.stringify({app:'Stillwater',version:1,entries:shelf},null,2)],{type:'application/json'}), url=URL.createObjectURL(blob), a=el('a');
