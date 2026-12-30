@@ -779,7 +779,7 @@ function reflectionForm(c,finish,asNew=false){
 }
 function inlineReflect(c,n){const above=n.querySelector('.sw-reflection');if(above){above.querySelector('textarea').focus();return;}const trigger=document.activeElement;const {f,t}=reflectionForm(c,()=>{f.remove();if(trigger?.isConnected)trigger.focus();});n.querySelector('.card-inner').append(f);t.focus();}
 function editNote(c,asNew=false){const part=el('div');if(asNew&&shelf[c.id]?.note)part.append(el('p','note-preview sw-lines',shelf[c.id].note));const {f,t}=reflectionForm(c,()=>$('modal').close(),asNew);part.append(f);dialog(asNew?'Add a new reflection':'Reflection',part);t.focus();}
-function shareText(c){return c.text+'\n\n'+c.kind+' · '+c.author+' · '+c.source+(c.url?'\n'+c.url:'')+'\n\nWisdom Stream card: SW-'+c.id;}
+function shareText(c){return c.text+'\n\n'+c.kind+' · '+c.author+' · '+c.source+(c.credit?'\n'+c.credit:'')+(c.url?'\n'+c.url:'')+'\n\nWisdom Stream card: SW-'+c.id;}
 function deepLink(c){return 'https://kaphtziel.com/wisdomstream/#card='+encodeURIComponent(c.id);}
 async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copied');}catch(e){const part=el('div');const t=el('textarea');t.readOnly=true;t.value=text;part.append(el('p',null,'Select the text below to copy it.'),t);dialog('Copy passage',part);t.focus();t.select();}}
 function shareCard(c){
