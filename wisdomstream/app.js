@@ -551,9 +551,9 @@ function reconcileCatalog(){
  const oldDaily=modalGate?byId.get(modalGate.dataset.card):null;
  catalog=composeCatalog();
  for(const c of catalog)byId.set(c.id,c);
- const newDaily=oldDaily?byId.get(oldDaily.id):null;
- if(newDaily&&!eligibleForReflection(newDaily)){const replacement=dailyPassage();if(replacement)showGateCard(replacement,'Today’s passage');else $('modal').close();}
- else if(newDaily&&(newDaily.text!==oldDaily.text||newDaily.credit!==oldDaily.credit))showGateCard(newDaily,'Today’s passage');
+ const newDaily=oldDaily?dailyPassage():null;
+ if(oldDaily&&!newDaily)$('modal').close();
+ else if(newDaily&&['id','text','credit','source','url','author','kind'].some(k=>newDaily[k]!==oldDaily[k]))showGateCard(newDaily,'Today’s passage');
  const root=$('feed'), q=activeCatalogQuery();
  const safeTop=tab==='feed'&&window.scrollY<=24&&!$('modal').open&&!document.activeElement?.closest('.card')&&!document.hidden;
  if(!q)for(const node of [...root.children]){const current=byId.get(node.dataset.card);if(current&&!eligibleForDiscovery(current))node.remove();}
@@ -734,17 +734,70 @@ function dailyRotation(items,key){
 function isModernReading(c){
  return c.group==='Modern thinkers'||['rabbi menachem mendel schneerson','thich nhat hanh'].includes(creatorKey(c.author));
 }
+// A short editorial schedule keeps all clients on the same local-day card.
+// Afterwards, rotate the bundled approved snapshot; network-only additions
+// remain discoverable but cannot reshuffle daily passages. New bundled voices
+// can enter after this short freeze. A same-day pin survives reloads/updates.
+const DAILY_EPOCH=Math.floor(Date.UTC(2026,11,29)/86400000);
+const DAILY_FREEZE=["watts","sw-431c7a892e4c","sw-note-steiner-agency","sw-20261229-modern-hooks-action","ws-gospel-john-4-13-15","sw-99878b88e54b","threshold","sw-20261227-quran-39-53","ws-34998ed5ae627ec42c","remember","ws-48a7c4f927a5e4456c","ws-8852a28f69bccba619","recovery","ws-extragospel-truth-pages-35-36-fullness","bell","sw-20261229-modern-kornfield-tender","ws-01dbb0bf43094624c2","world","sw-20261229-modern-goldstein-tension","heart","lib-0-1-15","sw-20261229-modern-palmer-listening","tide","sw-d63a7fd1c9c7","sw-20261229-modern-pema-wake","sw-note-spiritualism-grief","ws-b922212260a5dca2f5","sw-20261229-modern-heschel-time","lib-4-49-13","lib-2-berakhot-58a"];
+const DAILY_PIN_KEY='wisdom-daily-passage-pin-v1';
+let dailyPin=null, dailyCatalogSource=null, dailyContext=null;
+const dailyDay=now=>Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+const dailyMod=(n,b)=>((n%b)+b)%b;
+function dailyEligible(c){
+ return !!c&&!c.art&&!c.video&&typeof c.text==='string'&&!!c.text.trim()&&eligibleForReflection(c)&&c.credit!=='JPS 1917 English translation';
+}
+function dailyShelves(){
+ if(dailyCatalogSource===catalog&&dailyContext)return dailyContext;
+ dailyCatalogSource=catalog;
+ const current=new Map(catalog.filter(dailyEligible).map(c=>[c.id,c]));
+ const seen=new Set(), stable=[];
+ for(const snapshot of window.STILL_CARDS){
+   const c=current.get(snapshot.id);
+   if(!dailyEligible(snapshot)||!c)continue;
+   const fingerprint=snapshot.text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+   if(!fingerprint||seen.has(fingerprint))continue;
+   seen.add(fingerprint);stable.push(snapshot);
+ }
+ const modern=dailyRotation(stable.filter(isModernReading),c=>creatorKey(c.author)||c.id).map(c=>current.get(c.id)).filter(isModernReading);
+ const traditional=dailyRotation(stable.filter(c=>!isModernReading(c)),c=>c.group||c.id).map(c=>current.get(c.id)).filter(c=>!isModernReading(c));
+ // Re-safety-check scheduled/pinned IDs directly, not through text-deduped
+ // gateCandidate ordering, which another card with matching text could change.
+ dailyContext={current,modern,traditional};return dailyContext;
+}
 function dailyPassage(now=new Date()){
- const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
- const offset=day-Math.floor(Date.UTC(2026,11,29)/86400000);
- const pool=gateCandidates().map(c=>byId.get(c.id)||c).filter(c=>eligibleForReflection(c)&&c.credit!=='JPS 1917 English translation');
- const modern=dailyRotation(pool.filter(isModernReading),c=>creatorKey(c.author)||c.id);
- const traditional=dailyRotation(pool.filter(c=>!isModernReading(c)),c=>c.group||c.id);
- const mod=(n,base)=>((n%base)+base)%base;
- const modernDay=mod(offset,3)===0,mIndex=Math.floor(offset/3);
- const selected=modernDay&&modern.length?modern:(!modernDay&&traditional.length?traditional:modern.length?modern:traditional);
- const index=selected===modern?mIndex:offset-mIndex-1;
- return selected.length?selected[mod(index,selected.length)]:null;
+ const day=dailyDay(now),offset=day-DAILY_EPOCH,modernDay=dailyMod(offset,3)===0;
+ const actual=day===dailyDay(new Date()),{current,modern,traditional}=dailyShelves();
+ const appropriate=c=>dailyEligible(c)&&isModernReading(c)===modernDay;
+ if(actual){
+   if(dailyPin?.day!==day){
+     dailyPin=null;
+     try{const p=JSON.parse(localStorage.getItem(DAILY_PIN_KEY)||'null');if(p?.day===day&&typeof p.id==='string')dailyPin=p;}catch{}
+   }
+   const pinned=dailyPin&&current.get(dailyPin.id);
+   if(appropriate(pinned))return pinned;
+ }
+ const pickList=modernDay?modern:traditional;
+ const opposite=modernDay?traditional:modern;
+ let choice=offset>=0&&offset<DAILY_FREEZE.length?current.get(DAILY_FREEZE[offset]):null;
+ if(!appropriate(choice)){
+   const index=modernDay?Math.floor(offset/3):offset-Math.floor(offset/3)-1;
+   let ordered=pickList;
+   if(offset>=0){
+     // Start with the remaining author shelves after the freeze. A revised
+     // frozen/held date uses a stable eligible alternative, not a later slot.
+     const frozen=new Set(DAILY_FREEZE);
+     ordered=pickList.filter(c=>!frozen.has(c.id)).concat(pickList.filter(c=>frozen.has(c.id)));
+   }
+   const slot=offset>=DAILY_FREEZE.length?index-(modernDay?10:20):index;
+   choice=ordered.length?ordered[dailyMod(slot,ordered.length)]:null;
+   if(!choice)choice=[...current.values()].filter(appropriate).sort((a,b)=>a.id.localeCompare(b.id))[0]||opposite[0]||null;
+ }
+ if(actual&&choice){
+   dailyPin={day,id:choice.id};
+   try{localStorage.setItem(DAILY_PIN_KEY,JSON.stringify(dailyPin));}catch{}
+ }
+ return choice;
 }
 function drawGate(){
  const pool=gateCandidates();
